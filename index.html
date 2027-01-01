@@ -1862,7 +1862,7 @@ body.theme-chat .listen-sub-row.is-speaking {
   'use strict';
 
   const STORAGE_KEY = 'hola_es_mvp_v1';
-  const APP_VERSION = '1.1.0';
+  const APP_VERSION = '1.1.1';
   const SW_UPDATED_FLAG_KEY = 'hola_es_sw_updated_v1';
   const SW_SEEN_VERSION_KEY = 'hola_es_seen_version_v1';
 
@@ -9831,8 +9831,105 @@ body.theme-chat .listen-sub-row.is-speaking {
     unavailableType: '', // 'denied' | 'no-device' | 'unsupported'
     unavailableReason: '',
     blobUrl: null,
+    blob: null,
     audioEl: null,
     playFailed: false,
+    // WebAudio playback path (default). iOS Safari blocks HTMLAudio.play() once the
+    // user-gesture context is lost (e.g. after awaiting TTS). An AudioContext that was
+    // resumed + unlocked inside a tap keeps playing later, so recordings are decoded
+    // and played as AudioBuffers; HTMLAudio is only a fallback.
+    audioCtx: null,
+    decodedBuffer: null,
+    decodePromise: null,
+    sourceNode: null,
+    primedEl: null,
+    playSeq: 0,
+    _stopCurrent: null,
+    _getCtx() {
+      if (this.audioCtx) return this.audioCtx;
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      try { this.audioCtx = new AC(); } catch (e) { this.audioCtx = null; }
+      return this.audioCtx;
+    },
+    // Must be called synchronously inside a user gesture (tap handler, before any await).
+    unlockAudio() {
+      const ctx = this._getCtx();
+      if (!ctx) return null;
+      try {
+        if (ctx.state !== 'running') {
+          const p = ctx.resume();
+          if (p && typeof p.catch === 'function') p.catch(() => {});
+        }
+      } catch (e) {}
+      try {
+        const silent = ctx.createBuffer(1, 1, 22050);
+        const src = ctx.createBufferSource();
+        src.buffer = silent;
+        src.connect(ctx.destination);
+        src.start(0);
+      } catch (e) {}
+      return ctx;
+    },
+    ensureDecoded() {
+      if (this.decodedBuffer) return Promise.resolve(this.decodedBuffer);
+      if (this.decodePromise) return this.decodePromise;
+      const blob = this.blob;
+      const ctx = this._getCtx();
+      if (!blob || !ctx || typeof ctx.decodeAudioData !== 'function') return Promise.resolve(null);
+      const readBlob = () => (typeof blob.arrayBuffer === 'function')
+        ? blob.arrayBuffer()
+        : new Promise((res, rej) => {
+          const fr = new FileReader();
+          fr.onload = () => res(fr.result);
+          fr.onerror = () => rej(fr.error);
+          fr.readAsArrayBuffer(blob);
+        });
+      const decode = (ab) => new Promise((res, rej) => {
+        let p;
+        try { p = ctx.decodeAudioData(ab, res, rej); } catch (e) { rej(e); return; }
+        if (p && typeof p.then === 'function') p.then(res, rej);
+      });
+      const promise = readBlob()
+        .then(decode)
+        .then(buf => {
+          if (this.blob !== blob) return null;
+          this.decodedBuffer = buf || null;
+          return this.decodedBuffer;
+        })
+        .catch(() => null);
+      this.decodePromise = promise;
+      return promise;
+    },
+    // Fallback only: start a muted HTMLAudio element inside the gesture so iOS lets
+    // it play later. Skipped when the WebAudio buffer is already decoded.
+    primeFallback() {
+      if (this.decodedBuffer || !this.blobUrl) return;
+      if (this.primedEl && this.primedEl._srcUrl === this.blobUrl) return;
+      this.discardPrimed();
+      try {
+        const a = new Audio(this.blobUrl);
+        a._srcUrl = this.blobUrl;
+        a.muted = true;
+        a.setAttribute('playsinline', '');
+        this.primedEl = a;
+        const p = a.play();
+        if (p && typeof p.then === 'function') {
+          p.then(() => {
+            if (this.primedEl === a) {
+              try { a.pause(); a.currentTime = 0; } catch (e) {}
+            }
+          }).catch(() => {});
+        }
+      } catch (e) {
+        this.primedEl = null;
+      }
+    },
+    discardPrimed() {
+      if (!this.primedEl) return;
+      try { this.primedEl.pause(); } catch (e) {}
+      this.primedEl = null;
+    },
     hasLiveStream() {
       if (!this.stream || typeof this.stream.getAudioTracks !== 'function') return false;
       const tracks = this.stream.getAudioTracks();
@@ -9863,6 +9960,10 @@ body.theme-chat .listen-sub-row.is-speaking {
       this.stopPlayback();
       this.playFailed = false;
       this.lastDurationSec = 0;
+      this.discardPrimed();
+      this.blob = null;
+      this.decodedBuffer = null;
+      this.decodePromise = null;
       if (this.blobUrl) {
         try { URL.revokeObjectURL(this.blobUrl); } catch (e) {}
         this.blobUrl = null;
@@ -9870,6 +9971,13 @@ body.theme-chat .listen-sub-row.is-speaking {
     },
     stopPlayback() {
       this.playingMine = false;
+      this.playSeq += 1;
+      const stopCb = this._stopCurrent;
+      this._stopCurrent = null;
+      if (this.sourceNode) {
+        try { this.sourceNode.onended = null; this.sourceNode.stop(); } catch (e) {}
+        this.sourceNode = null;
+      }
       if (this.audioEl) {
         try {
           this.audioEl.pause();
@@ -9877,6 +9985,8 @@ body.theme-chat .listen-sub-row.is-speaking {
         } catch (e) {}
         this.audioEl = null;
       }
+      // A deliberate stop is not a playback failure.
+      if (stopCb) stopCb();
     },
     async start(onDone) {
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === 'undefined') {
@@ -9924,7 +10034,12 @@ body.theme-chat .listen-sub-row.is-speaking {
           this.lastDurationSec = Math.round(elapsed * 10) / 10;
           const type = (mr.mimeType || mime || 'audio/webm');
           const blob = new Blob(this.chunks, { type });
+          this.blob = blob;
+          this.decodedBuffer = null;
+          this.decodePromise = null;
           this.blobUrl = URL.createObjectURL(blob);
+          // Decode in the background so the next tap can play via WebAudio immediately.
+          this.ensureDecoded();
           if (onDone) onDone(true);
         };
         mr.start();
@@ -9992,37 +10107,143 @@ body.theme-chat .listen-sub-row.is-speaking {
         this.stream = null;
       }
     },
-    playMine() {
+    // Resolves 'ok' | 'stopped' | 'fail'
+    _playBuffer(buf, seq) {
       return new Promise(resolve => {
-        if (!this.blobUrl) {
-          this.playFailed = true;
-          this.playingMine = false;
-          return resolve(false);
-        }
-        this.stopPlayback();
-        const audio = new Audio(this.blobUrl);
-        this.audioEl = audio;
-        this.playingMine = true;
+        const ctx = this.audioCtx;
+        if (!ctx || !buf) return resolve('fail');
         let settled = false;
-        const done = (ok) => {
+        let watchdog = null;
+        let safety = null;
+        let src = null;
+        const fin = (r) => {
           if (settled) return;
           settled = true;
-          this.audioEl = null;
-          this.playingMine = false;
-          this.playFailed = !ok;
-          resolve(ok);
+          if (watchdog) clearTimeout(watchdog);
+          if (safety) clearTimeout(safety);
+          if (this.sourceNode === src) this.sourceNode = null;
+          if (this._stopCurrent === stopCb) this._stopCurrent = null;
+          resolve(r);
         };
-        audio.onended = () => done(true);
-        audio.onerror = () => done(false);
-        try {
-          const p = audio.play();
-          if (p && typeof p.then === 'function') {
-            p.then(() => { this.playFailed = false; }).catch(() => done(false));
+        const stopCb = () => fin('stopped');
+        this._stopCurrent = stopCb;
+        const start = () => {
+          if (settled) return;
+          if (seq !== this.playSeq) return fin('stopped');
+          if (ctx.state !== 'running') return fin('fail');
+          try {
+            src = ctx.createBufferSource();
+            src.buffer = buf;
+            src.connect(ctx.destination);
+            src.onended = () => fin('ok');
+            this.sourceNode = src;
+            const t0 = ctx.currentTime;
+            src.start(0);
+            // iOS can report 'running' while the clock is frozen (audio session
+            // interrupted). If time does not advance, treat it as a real failure.
+            watchdog = setTimeout(() => {
+              if (!settled && ctx.currentTime <= t0) {
+                try { src.onended = null; src.stop(); } catch (e) {}
+                fin('fail');
+              }
+            }, 1200);
+            safety = setTimeout(() => fin('ok'), Math.ceil(buf.duration * 1000) + 2500);
+          } catch (e) {
+            fin('fail');
           }
-        } catch (e) {
-          done(false);
+        };
+        if (ctx.state === 'running') {
+          start();
+        } else {
+          // After TTS, Safari may leave the context 'interrupted'/'suspended'. It was
+          // unlocked by the tap, so resume() outside the gesture is permitted.
+          let resumeTimer = setTimeout(() => { resumeTimer = null; start(); }, 1500);
+          try {
+            Promise.resolve(ctx.resume()).catch(() => {}).then(() => {
+              if (resumeTimer) { clearTimeout(resumeTimer); resumeTimer = null; start(); }
+            });
+          } catch (e) {
+            if (resumeTimer) { clearTimeout(resumeTimer); resumeTimer = null; }
+            start();
+          }
         }
       });
+    },
+    // Resolves 'ok' | 'stopped' | 'fail'
+    _playElement(seq) {
+      return new Promise(resolve => {
+        if (!this.blobUrl || seq !== this.playSeq) return resolve(seq !== this.playSeq ? 'stopped' : 'fail');
+        let audio;
+        if (this.primedEl && this.primedEl._srcUrl === this.blobUrl) {
+          audio = this.primedEl;
+          this.primedEl = null;
+        } else {
+          audio = new Audio(this.blobUrl);
+          audio.setAttribute('playsinline', '');
+        }
+        audio.muted = false;
+        try { audio.currentTime = 0; } catch (e) {}
+        this.audioEl = audio;
+        let settled = false;
+        const fin = (r) => {
+          if (settled) return;
+          settled = true;
+          audio.onended = null;
+          audio.onerror = null;
+          if (this.audioEl === audio) this.audioEl = null;
+          if (this._stopCurrent === stopCb) this._stopCurrent = null;
+          resolve(r);
+        };
+        const stopCb = () => fin('stopped');
+        this._stopCurrent = stopCb;
+        audio.onended = () => fin('ok');
+        audio.onerror = () => fin('fail');
+        try {
+          const p = audio.play();
+          if (p && typeof p.then === 'function') p.catch(() => fin('fail'));
+        } catch (e) {
+          fin('fail');
+        }
+      });
+    },
+    // Call directly from a tap handler: the synchronous part (unlock + prime) runs
+    // inside the gesture. Pass { prepared: true } when prepareGesture() was already
+    // called in the same tap (e.g. compare: TTS first, then this recording).
+    async playMine(opts) {
+      const prepared = Boolean(opts && opts.prepared);
+      if (!this.blobUrl) {
+        this.playFailed = true;
+        this.playingMine = false;
+        return false;
+      }
+      this.stopPlayback();
+      const seq = ++this.playSeq;
+      this.playingMine = true;
+      this.playFailed = false;
+      if (!prepared) {
+        this.unlockAudio();
+        this.primeFallback();
+      }
+      let result = 'fail';
+      const buf = await this.ensureDecoded();
+      if (seq !== this.playSeq) return true; // superseded by another play/stop
+      if (buf) result = await this._playBuffer(buf, seq);
+      if (result === 'fail' && seq === this.playSeq) result = await this._playElement(seq);
+      if (seq !== this.playSeq) return true;
+      this.playingMine = false;
+      if (result === 'fail') {
+        this.playFailed = true;
+        return false;
+      }
+      this.playFailed = false;
+      return true;
+    },
+    // Synchronous gesture-time preparation for deferred playback of the recording.
+    prepareGesture() {
+      this.playFailed = false;
+      this.unlockAudio();
+      this.primeFallback();
+      this.ensureDecoded();
     }
   };
   if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
@@ -14198,7 +14419,8 @@ body.theme-chat .listen-sub-row.is-speaking {
       }
       case 'play-mine': {
         if (!ui.loop) return;
-        const playPromise = recorder.playMine();
+        ui.loop.shadowPlayFailed = false;
+        const playPromise = recorder.playMine(); // sync part unlocks audio inside this tap
         render();
         const ok = await playPromise;
         if (!ok) {
@@ -14216,6 +14438,11 @@ body.theme-chat .listen-sub-row.is-speaking {
         const startIdx = ui.loop.shadowIdx;
         const item = resolveChunk(dayObj.chunks[startIdx]);
         const myToken = ++ui.loop.compareToken;
+        // Same gesture chain: unlock WebAudio (resume + silent buffer), prime the
+        // HTMLAudio fallback and start decoding NOW, before the first await.
+        // The recording is then played from the already-unlocked context after TTS.
+        recorder.stopPlayback();
+        recorder.prepareGesture();
         ui.loop.shadowPlayFailed = false;
         ui.loop.shadowComparePhase = '1/2 원음 재생 중...';
         render();
@@ -14226,12 +14453,14 @@ body.theme-chat .listen-sub-row.is-speaking {
         }
         ui.loop.shadowComparePhase = '2/2 내 녹음 재생 중...';
         render();
-        const played = await recorder.playMine();
+        const played = await recorder.playMine({ prepared: true });
         if (ui.view === 'loop' && ui.loop && ui.loop.compareToken === myToken && ui.loop.shadowIdx === startIdx) {
           ui.loop.shadowComparePhase = '';
           if (!played) {
             ui.loop.shadowPlayFailed = true;
-            showToast('자동 재생이 제한되었어요. "▶️ 내 녹음 직접 재생" 버튼을 눌러 들어보세요.', 'warn');
+            showToast('내 녹음을 재생하지 못했어요. "▶️ 내 녹음 직접 재생" 버튼을 눌러 들어보세요.', 'warn');
+          } else {
+            ui.loop.shadowPlayFailed = false;
           }
           render();
         }

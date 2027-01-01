@@ -1,7 +1,7 @@
 'use strict';
 
 // Bump APP_VERSION (together with index.html) whenever deploying a new release.
-const APP_VERSION = '1.1.0';
+const APP_VERSION = '1.1.1';
 const CACHE_PREFIX = 'hola-es-app-';
 const CACHE_NAME = `${CACHE_PREFIX}${APP_VERSION}`;
 const PRECACHE_URLS = [
