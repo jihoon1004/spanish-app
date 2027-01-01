@@ -413,6 +413,14 @@ body.theme-chat .is-speaking {
   box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.32);
 }
 
+.day-nav-btn {
+  width: 44px; height: 44px; flex: 0 0 auto; border-radius: 14px;
+  background: rgba(255,255,255,0.08); border: 1px solid var(--border);
+  color: #fff; font-size: 1.15rem; font-weight: 800; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.day-nav-btn:active { transform: scale(0.96); }
+.day-nav-btn:disabled { opacity: 0.28; cursor: default; transform: none; }
 .icon-btn {
   width: 44px;
   height: 44px;
@@ -2119,7 +2127,7 @@ body.theme-chat .listen-sub-row.is-speaking {
   'use strict';
 
   const STORAGE_KEY = 'hola_es_mvp_v1';
-  const APP_VERSION = '1.2.4';
+  const APP_VERSION = '1.2.5';
   const SW_UPDATED_FLAG_KEY = 'hola_es_sw_updated_v1';
   const SW_SEEN_VERSION_KEY = 'hola_es_seen_version_v1';
 
@@ -17881,6 +17889,7 @@ body.theme-chat .listen-sub-row.is-speaking {
     libraryLimit: 30, // render library in pages; all-at-once crashes iOS Safari
     // Home collapsible sections (default collapsed for streamlined focus)
     homeFolds: { course: false, extras: false },
+    homeBrowseDay: null, // Day card preview only; never touches progress/completedDays
     // Vocabulary explanation toggle states
     vocabOpen: {}, // panelUid -> vocabKey
     vocabAllOpen: {}, // panelUid -> boolean
@@ -19477,6 +19486,10 @@ body.theme-chat .listen-sub-row.is-speaking {
     const nextDayNum = getNextUncompletedDay(DAYS.length);
     const active = state.progress.activeSession;
     const targetDay = DAYS.find(d => d.day === (active ? active.day : nextDayNum)) || DAYS[0];
+    const browseDay = DAYS.find(d => d.day === ui.homeBrowseDay) || targetDay;
+    const isBrowsing = browseDay.day !== targetDay.day;
+    const browseDone = completed.includes(browseDay.day);
+    const browseActive = Boolean(active && active.day === browseDay.day);
     const compact = Boolean(state.profile.compactMode);
     const fast = isFastMode();
     const is10s = isTeenMode();
@@ -19644,8 +19657,8 @@ body.theme-chat .listen-sub-row.is-speaking {
         ` : `
           <div class="glass-strong card col" style="gap:12px;" data-section="today-loop">
             <div class="row-between wrap" style="gap:6px;">
-              <span class="pill ${active ? 'badge-friends' : doneToday ? 'badge-safe' : ''}" style="${!active && !doneToday ? 'background:rgba(255,255,255,0.16); color:#fff;' : ''}">
-                ${active ? `⏸️ 진행 중 · Day ${targetDay.day}` : doneToday ? `✅ 오늘 학습 완료! · 다음 Day ${targetDay.day}` : `🔥 오늘의 루프 · Day ${targetDay.day}`}
+              <span class="pill ${browseActive ? 'badge-friends' : (browseDone || (!isBrowsing && doneToday)) ? 'badge-safe' : ''}" style="${!browseActive && !browseDone && (isBrowsing || !doneToday) ? 'background:rgba(255,255,255,0.16); color:#fff;' : ''}">
+                ${browseActive ? `⏸️ 진행 중 · Day ${browseDay.day}` : isBrowsing ? `${browseDone ? '✅ 완료한 Day' : '👀 미리보기'} · Day ${browseDay.day} / ${DAYS.length}` : doneToday ? `✅ 오늘 학습 완료! · 다음 Day ${browseDay.day}` : `🔥 오늘의 루프 · Day ${browseDay.day}`}
               </span>
               <div class="row" style="gap:6px;">
                 ${dueSummary.dueCount > 0 ? `<span class="pill badge-friends">🔁 복습 ${dueSummary.dueCount}개</span>` : ''}
@@ -19653,29 +19666,32 @@ body.theme-chat .listen-sub-row.is-speaking {
               </div>
             </div>
 
-            <div class="row" style="gap:12px;">
-              <div style="font-size:2rem;">${dayIcon(targetDay)}</div>
-              <div class="grow">
-                <div class="title-lg">Day ${targetDay.day}. ${esc(dayTitle(targetDay))}</div>
-                <div class="muted">${esc(targetDay.subtitle)} · ${targetDay.chunks.length}표현</div>
+            <div class="row" style="gap:10px; align-items:center;">
+              <button class="day-nav-btn" data-action="browse-day" data-dir="-1" aria-label="이전 Day 보기" ${browseDay.day <= DAYS[0].day ? 'disabled' : ''}>◀</button>
+              <div style="font-size:2rem;">${dayIcon(browseDay)}</div>
+              <div class="grow" style="min-width:0;">
+                <div class="title-lg">Day ${browseDay.day}. ${esc(dayTitle(browseDay))}</div>
+                <div class="muted">${esc(browseDay.subtitle)} · ${browseDay.chunks.length}표현</div>
               </div>
+              <button class="day-nav-btn" data-action="browse-day" data-dir="1" aria-label="다음 Day 보기" ${browseDay.day >= DAYS[DAYS.length - 1].day ? 'disabled' : ''}>▶</button>
             </div>
 
             <div class="today-steps-strip" aria-label="오늘 진행 단계">
               ${previewSteps.map((s, idx) => {
-                const cls = active
+                const cls = browseActive
                   ? (idx < activeStepIdx ? 'done' : idx === activeStepIdx ? 'current' : '')
                   : (idx === 0 ? 'current' : '');
-                return `<span class="today-step-chip ${cls}">${active && idx < activeStepIdx ? '✓' : idx + 1}. ${esc(s.label)}</span>`;
+                return `<span class="today-step-chip ${cls}">${browseActive && idx < activeStepIdx ? '✓' : idx + 1}. ${esc(s.label)}</span>`;
               }).join('')}
             </div>
 
-            <div class="tip-box">🎯 ${esc(formatText(concept === 'romance' ? targetDay.storyRomance : targetDay.storyChat))}</div>
+            <div class="tip-box">🎯 ${esc(formatText(concept === 'romance' ? browseDay.storyRomance : browseDay.storyChat))}</div>
 
-            <button class="btn btn-primary" data-action="start-day" data-day="${targetDay.day}" data-resume="${active ? active.stepId : ''}">
-              ${active ? `${esc(resumeSummary)}부터 이어하기 ▶` : `Day ${targetDay.day} 오늘 학습 시작하기 ▶`}
+            <button class="btn btn-primary" data-action="start-day" data-day="${browseDay.day}" data-resume="${browseActive ? active.stepId : ''}">
+              ${browseActive ? `${esc(resumeSummary)}부터 이어하기 ▶` : isBrowsing ? `Day ${browseDay.day} ${browseDone ? '다시 학습하기' : '학습 시작하기'} ▶` : `Day ${browseDay.day} 오늘 학습 시작하기 ▶`}
             </button>
-            ${active ? `<button class="btn btn-ghost btn-sm" style="width:100%;" data-action="start-day" data-day="${targetDay.day}" data-resume="">Day ${targetDay.day} 처음부터 다시</button>` : ''}
+            ${browseActive ? `<button class="btn btn-ghost btn-sm" style="width:100%;" data-action="start-day" data-day="${browseDay.day}" data-resume="">Day ${browseDay.day} 처음부터 다시</button>` : ''}
+            ${isBrowsing ? `<button class="btn btn-ghost btn-sm" style="width:100%;" data-action="browse-day-today">↩️ 오늘 Day ${targetDay.day}로 돌아가기</button>` : ''}
           </div>
         `}
 
@@ -21537,6 +21553,22 @@ body.theme-chat .listen-sub-row.is-speaking {
           showToast(`${m.short} 선택됨 · 오늘의 표현·대답하기·복습이 ${m.desc}으로 맞춰져요`, 'good');
           render();
         }
+        break;
+      }
+      case 'browse-day': {
+        const dir = Number(btn.dataset.dir) || 0;
+        const activeSess = state.progress.activeSession;
+        const baseDay = ui.homeBrowseDay || (activeSess ? activeSess.day : getNextUncompletedDay(DAYS.length));
+        const nums = DAYS.map(d => d.day);
+        const idx = nums.indexOf(baseDay);
+        const nextIdx = Math.min(nums.length - 1, Math.max(0, (idx < 0 ? 0 : idx) + dir));
+        ui.homeBrowseDay = nums[nextIdx];
+        render();
+        break;
+      }
+      case 'browse-day-today': {
+        ui.homeBrowseDay = null;
+        render();
         break;
       }
       case 'toggle-home-fold': {
