@@ -238,6 +238,14 @@ body.theme-chat .top-home-btn.active {
   -webkit-backdrop-filter: blur(18px);
   border-radius: var(--radius-xl);
 }
+/* Library list: hundreds of backdrop-blur cards crash iOS Safari (WebContent OOM).
+   Keep the look, drop the blur, and let the browser skip off-screen rendering. */
+.glass.lib-card, .glass-strong.lib-card {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 150px;
+}
 
 .glass-strong {
   background: var(--bg-elev-strong);
@@ -2111,7 +2119,7 @@ body.theme-chat .listen-sub-row.is-speaking {
   'use strict';
 
   const STORAGE_KEY = 'hola_es_mvp_v1';
-  const APP_VERSION = '1.2.3';
+  const APP_VERSION = '1.2.4';
   const SW_UPDATED_FLAG_KEY = 'hola_es_sw_updated_v1';
   const SW_SEEN_VERSION_KEY = 'hola_es_seen_version_v1';
 
@@ -17870,6 +17878,7 @@ body.theme-chat .listen-sub-row.is-speaking {
     libraryLevelFilter: 'all',
     libraryShowRegional: false,
     libraryQuery: '',
+    libraryLimit: 30, // render library in pages; all-at-once crashes iOS Safari
     // Home collapsible sections (default collapsed for streamlined focus)
     homeFolds: { course: false, extras: false },
     // Vocabulary explanation toggle states
@@ -19135,7 +19144,7 @@ body.theme-chat .listen-sub-row.is-speaking {
   function renderRegionalTipCard(rt, dayNum) {
     if (!rt) return '';
     return `
-      <div class="glass-strong card col" style="gap:12px;">
+      <div class="glass-strong card col lib-card" style="gap:12px;">
         <div class="row-between">
           <span class="pill badge-a2">🌍 스페인 본토 vs 중남미 차이 팁${dayNum ? ' · Day ' + dayNum : ''}</span>
           <span class="pill badge-verified">✓ 검증됨</span>
@@ -20005,9 +20014,12 @@ body.theme-chat .listen-sub-row.is-speaking {
           </div>
         `;
       }
+      const regLimit = ui.libraryLimit || 30;
       return `
         <div class="col" style="gap:12px;">
-          ${filteredReg.map(r => renderRegionalTipCard(r.tip, r.day)).join('')}
+          <div class="dim" style="padding:0 2px;">총 ${filteredReg.length}개 팁 중 ${Math.min(regLimit, filteredReg.length)}개 표시</div>
+          ${filteredReg.slice(0, regLimit).map(r => renderRegionalTipCard(r.tip, r.day)).join('')}
+          ${filteredReg.length > regLimit ? `<button class="btn btn-glass" data-action="lib-more">더 보기 (${filteredReg.length - regLimit}개 남음) ▼</button>` : ''}
         </div>
       `;
     }
@@ -20029,16 +20041,17 @@ body.theme-chat .listen-sub-row.is-speaking {
       `;
     }
 
+    const limit = ui.libraryLimit || 30;
     return `
       <div class="col" style="gap:10px;">
-        <div class="dim" style="padding:0 2px;">총 ${filtered.length}개 표현${q ? ` · "${esc(ui.libraryQuery.trim())}" 검색 결과` : ''}</div>
-        ${filtered.map(it => {
+        <div class="dim" style="padding:0 2px;">총 ${filtered.length}개 표현 중 ${Math.min(limit, filtered.length)}개 표시${q ? ` · "${esc(ui.libraryQuery.trim())}" 검색 결과` : ''}</div>
+        ${filtered.slice(0, limit).map(it => {
           const srs = state.srs[it.id];
           const srsTag = srs
             ? (srs.skippedKnown ? '⚡ 알고 넘김(저빈도)' : srs.lastWrong ? '🔴 복습 필요' : srs.box >= 3 ? '🟢 숙련' : `🟡 학습 ${srs.seen}회`)
             : '⚪ 미학습';
           return `
-            <div class="glass card col" style="gap:8px; padding:14px 16px;">
+            <div class="glass card col lib-card" style="gap:8px; padding:14px 16px;">
               <div class="row-between">
                 <span class="dim">Day ${it.day} ${it.isStreet ? '· 🔥 스트리트' : it.level === 'A2-preview' ? '· ✨ A2 미리보기' : it.level === 'A2' ? '· 🌿 A2 실전' : it.level === 'B1' ? '· 🔥 B1 실전' : it.level === 'B1-chunk' ? '· 🌟 B1 덩어리' : ''}</span>
                 <span class="dim">${srsTag}</span>
@@ -20056,6 +20069,7 @@ body.theme-chat .listen-sub-row.is-speaking {
             </div>
           `;
         }).join('')}
+        ${filtered.length > limit ? `<button class="btn btn-glass" data-action="lib-more">더 보기 (${filtered.length - limit}개 남음) ▼</button>` : ''}
       </div>
     `;
   }
@@ -21336,6 +21350,7 @@ body.theme-chat .listen-sub-row.is-speaking {
       libSearchInput.oninput = (e) => {
         const prevEmpty = !ui.libraryQuery;
         ui.libraryQuery = e.target.value;
+        ui.libraryLimit = 30;
         const nowEmpty = !ui.libraryQuery;
         const resultsEl = document.getElementById('lib-results');
         if (resultsEl) {
@@ -21998,8 +22013,15 @@ body.theme-chat .listen-sub-row.is-speaking {
       }
 
       // Library filters
+      case 'lib-more': {
+        ui.libraryLimit = (ui.libraryLimit || 30) + 30;
+        const resultsEl = document.getElementById('lib-results');
+        if (resultsEl) resultsEl.innerHTML = renderLibraryResultsHtml();
+        break;
+      }
       case 'lib-clear-search': {
         ui.libraryQuery = '';
+        ui.libraryLimit = 30;
         render();
         const inp = document.getElementById('lib-search-input');
         if (inp) inp.focus();
@@ -22007,22 +22029,26 @@ body.theme-chat .listen-sub-row.is-speaking {
       }
       case 'lib-day': {
         ui.libraryDayFilter = btn.dataset.val;
+        ui.libraryLimit = 30;
         render();
         break;
       }
       case 'lib-safety': {
         ui.librarySafetyFilter = btn.dataset.val;
+        ui.libraryLimit = 30;
         render();
         break;
       }
       case 'lib-level': {
         ui.libraryLevelFilter = btn.dataset.val;
         ui.libraryShowRegional = false;
+        ui.libraryLimit = 30;
         render();
         break;
       }
       case 'lib-toggle-regional': {
         ui.libraryShowRegional = !ui.libraryShowRegional;
+        ui.libraryLimit = 30;
         render();
         break;
       }
@@ -22032,6 +22058,7 @@ body.theme-chat .listen-sub-row.is-speaking {
         ui.libraryLevelFilter = 'all';
         ui.libraryShowRegional = false;
         ui.libraryQuery = '';
+        ui.libraryLimit = 30;
         render();
         break;
       }
