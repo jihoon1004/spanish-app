@@ -2017,6 +2017,55 @@ body.theme-chat .listen-sub-row.is-speaking {
   flex-shrink: 0;
   vertical-align: middle;
 }
+/* Korean translation toggle (roleplay bubbles, options, listening subtitles) */
+.ko-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 6px;
+  padding: 3px 10px;
+  min-height: 26px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: inherit;
+  font-size: 0.74rem;
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+}
+.ko-toggle-btn[aria-expanded="true"] {
+  background: rgba(255, 255, 255, 0.2);
+}
+.bubble-user .ko-toggle-btn {
+  background: rgba(0, 0, 0, 0.12);
+  border-color: rgba(0, 0, 0, 0.2);
+}
+.ko-reveal {
+  margin-top: 6px;
+  padding: 7px 10px;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.18);
+  border-left: 3px solid var(--accent);
+  font-size: 0.86rem;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+.bubble-user .ko-reveal {
+  background: rgba(0, 0, 0, 0.12);
+  border-left-color: rgba(0, 0, 0, 0.35);
+  color: inherit;
+}
+.rp-option-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+}
+.rp-option-wrap > .option-btn { width: 100%; }
+.rp-option-wrap > .ko-toggle-btn { margin-left: 6px; }
+.rp-option-wrap > .ko-reveal { width: 100%; }
 .app-version-footer {
   text-align: center;
   font-size: 0.76rem;
@@ -2047,7 +2096,7 @@ body.theme-chat .listen-sub-row.is-speaking {
   'use strict';
 
   const STORAGE_KEY = 'hola_es_mvp_v1';
-  const APP_VERSION = '1.2.1';
+  const APP_VERSION = '1.2.2';
   const SW_UPDATED_FLAG_KEY = 'hola_es_sw_updated_v1';
   const SW_SEEN_VERSION_KEY = 'hola_es_seen_version_v1';
 
@@ -2333,7 +2382,9 @@ body.theme-chat .listen-sub-row.is-speaking {
       roleplay: {
         turns: [
           {
+            partnerChatKo: "안녕! 잘 지내? 난 {name}이야. 이름이 뭐고 어디서 왔어?",
             partnerChat: '¡Hola! ¿Qué tal? Soy {name}. ¿Cómo te llamas y de dónde eres?',
+            partnerRomanceKo: "안녕! 여기서 만나다니 신기하다. 난 {name}이야. 어디서 왔어?",
             partnerRomance: '¡Hola! Qué coincidencia encontrarnos aquí. Soy {name}. ¿De dónde eres?',
             hintKo: '상대가 인사와 함께 어디 출신인지 물어봤어요.',
             options: [
@@ -2343,6 +2394,7 @@ body.theme-chat .listen-sub-row.is-speaking {
             ]
           },
           {
+            partnerByBranchKo: { korea: "좋다! 한국 정말 매력적인 나라 같아. 스페인어는 오래 했어?", learning: "정말 잘하는데! 걱정 마, 나 천천히 말할게. 마드리드는 마음에 들어?" },
             partnerByBranch: {
               korea: '¡Qué bien! Corea del Sur me parece fascinante. ¿Hablas español desde hace mucho?',
               learning: '¡Lo haces genial! Y tranquilo, yo hablo despacio. ¿Te está gustando Madrid?'
@@ -2355,6 +2407,7 @@ body.theme-chat .listen-sub-row.is-speaking {
             ]
           },
           {
+            partnerByBranchKo: { clear: "내가 더 고맙지! 있잖아, 너랑 얘기해서 정말 즐거웠어.", slow: "물론이지, 천천히 해! 내 도시를 좋아해 줘서 정말 기뻐." },
             partnerByBranch: {
               clear: '¡Gracias a ti! Oye, me lo he pasado muy bien hablando contigo.',
               slow: '¡Claro que sí, sin prisa! Qué alegría que te guste mi ciudad.'
@@ -2369,7 +2422,9 @@ body.theme-chat .listen-sub-row.is-speaking {
         ],
         surpriseTurn: {
           titleKo: '갑자기 한국어를 궁금해하는 돌발 질문!',
+          partnerChatKo: "아, 잠깐 하나만 빨리 물어볼게! 마드리드에서 제일 먼저 가보고 싶은 곳이 어디야?",
           partnerChat: '¡Oye, espera una pregunta rápida! ¿Qué sitio de Madrid tienes más ganas de visitar primero?',
+          partnerRomanceKo: "잠깐, 마지막으로 하나만! 마드리드에서 나랑 제일 같이 보고 싶은 곳이 어디야?",
           partnerRomance: '¡Espera, una última pregunta! ¿Qué rincón de Madrid te hace más ilusión ver conmigo?',
           hintKo: '상대가 갑자기 마드리드에서 가장 가보고 싶은 곳을 물어봤어요! 자연스럽게 대답해 보세요.',
           options: [
@@ -2378,7 +2433,9 @@ body.theme-chat .listen-sub-row.is-speaking {
             { es: 'La cuenta, por favor, con tarjeta.', ko: '계산서 주세요, 카드로 할게요.', correct: false, reason: '돌발 질문은 가보고 싶은 장소예요! 마드리드 명소로 답해 보세요.' }
           ]
         },
+        closingChatKo: "또 봐! 내일은 내가 진짜 스페인식 커피 한 잔 살게.",
         closingChat: '¡Hasta pronto! Mañana te invito a un café español de verdad.',
+        closingRomanceKo: "또 봐! 벌써 내일 또 너랑 얘기하고 싶어.",
         closingRomance: '¡Hasta pronto! Ya tengo ganas de volver a hablar contigo mañana.'
       },
       street: {
@@ -2476,7 +2533,9 @@ body.theme-chat .listen-sub-row.is-speaking {
       roleplay: {
         turns: [
           {
+            partnerChatKo: "좋은 아침이에요! 말씀하세요, 오늘은 뭐 드릴까요?",
             partnerChat: '¡Buenos días! Dime, ¿qué te pongo hoy?',
+            partnerRomanceKo: "좋은 아침! 직원분 벌써 오신다. 뭐 시킬 거야?",
             partnerRomance: '¡Buenos días! El camarero ya viene. ¿Qué vas a pedir?',
             hintKo: '무엇을 주문할지 묻고 있어요. 원하는 음료를 골라 말해보세요.',
             options: [
@@ -2486,6 +2545,7 @@ body.theme-chat .listen-sub-row.is-speaking {
             ]
           },
           {
+            partnerByBranchKo: { coffee: "카페 콘 레체 아이스 하나 나갑니다! 여기서 드실 건가요, 포장인가요?", tea: "네, 귀리 우유 있고 차는 금방 나와요. 여기서 드실 건가요, 포장인가요?" },
             partnerByBranch: {
               coffee: '¡Marchando un café con leche con hielo! ¿Es para tomar aquí o para llevar?',
               tea: 'Sí, tenemos de avena y el té sale enseguida. ¿Para tomar aquí o para llevar?'
@@ -2498,6 +2558,7 @@ body.theme-chat .listen-sub-row.is-speaking {
             ]
           },
           {
+            partnerByBranchKo: { here: "좋아요, 4유로 20센트예요. 결제는 어떻게 하시겠어요?", togo: "네, 포장으로 준비해 드릴게요. 3유로 50센트예요." },
             partnerByBranch: {
               here: 'Perfecto, son cuatro euros con veinte. ¿Cómo prefieres pagar?',
               togo: 'Vale, te lo preparo para llevar. Son tres euros con cincuenta.'
@@ -2512,7 +2573,9 @@ body.theme-chat .listen-sub-row.is-speaking {
         ],
         surpriseTurn: {
           titleKo: '돌발 상황! 카페에 일반 우유가 다 떨어졌어요!',
+          partnerChatKo: "어, 이런! 직원 말로는 일반 우유가 다 떨어졌대. 귀리 우유로 할래, 아니면 에스프레소로 할래?",
           partnerChat: '¡Uy, qué sorpresa! Dice el camarero que se acabó la leche normal. ¿Prefieres leche de avena o un café solo?',
+          partnerRomanceKo: "어머, 봐! 일반 우유가 다 떨어졌대. 귀리 우유로 바꿀까, 아니면 에스프레소로 할래?",
           partnerRomance: '¡Ay, mira! Se les ha acabado la leche normal. ¿Cambiamos a leche de avena o prefieres un café solo?',
           hintKo: '갑자기 일반 우유가 품절됐어요! 귀리우유(avena)나 아메리카노(café solo) 중 편하게 골라보세요.',
           options: [
@@ -2521,7 +2584,9 @@ body.theme-chat .listen-sub-row.is-speaking {
             { es: 'Gira a la izquierda en el semáforo.', ko: '신호등에서 왼쪽으로 도세요.', correct: false, reason: '길 안내 표현이에요! 우유 대체 메뉴를 골라보세요.' }
           ]
         },
+        closingChatKo: "완전 진짜 마드리드 사람처럼 주문했네! 그 커피 진짜 맛있다.",
         closingChat: '¡Lo has pedido como un auténtico madrileño! Ese café está buenísimo.',
+        closingRomanceKo: "정말 잘했어! 이제 같이 여유롭게 커피 즐기자.",
         closingRomance: '¡Qué bien lo has hecho! Ahora disfrutemos del café juntos sin prisa.'
       },
       street: {
@@ -2601,7 +2666,9 @@ body.theme-chat .listen-sub-row.is-speaking {
       roleplay: {
         turns: [
           {
+            partnerChatKo: "안녕하세요! 그럼요, 말씀하세요. 뭘 찾고 계세요?",
             partnerChat: '¡Hola! Claro, dime, ¿qué estás buscando?',
+            partnerRomanceKo: "말해 봐! 지금 어디쯤이야? 길 찾는 거 도와줄게.",
             partnerRomance: '¡Dime! ¿Por dónde andas? Te ayudo a encontrar el camino.',
             hintKo: '어디로 가는지 물어봤어요. 광장이나 지하철역 가는 길을 물어보세요.',
             options: [
@@ -2611,6 +2678,7 @@ body.theme-chat .listen-sub-row.is-speaking {
             ]
           },
           {
+            partnerByBranchKo: { plaza: "어디 보자, 이 길로 쭉 직진하다가 모퉁이에서 오른쪽으로 도세요.", metro: "아주 쉬워요. 쭉 직진하다가 왼쪽으로 돌면 공원 맞은편에 있어요." },
             partnerByBranch: {
               plaza: 'A ver, sigue todo recto por esta calle y gira a la derecha en la esquina.',
               metro: 'Muy fácil: sigue todo recto y después gira a la izquierda, está enfrente del parque.'
@@ -2623,6 +2691,7 @@ body.theme-chat .listen-sub-row.is-speaking {
             ]
           },
           {
+            partnerByBranchKo: { distance: "전혀요! 걸어서 5분밖에 안 걸리고 찾기 쉬워요.", near: "네! 공원 바로 맞은편이라 5분이면 도착해요." },
             partnerByBranch: {
               distance: '¡Qué va! Son solo cinco minutos a pie, no tiene pérdida.',
               near: '¡Sí! Está justo enfrente del parque, llegas en cinco minutos.'
@@ -2637,7 +2706,9 @@ body.theme-chat .listen-sub-row.is-speaking {
         ],
         surpriseTurn: {
           titleKo: '돌발 상황! 갑자기 소나기가 떨어지기 시작해요!',
+          partnerChatKo: "어, 갑자기 비가 오기 시작해! 우산 있어, 아니면 지하철 탈까?",
           partnerChat: '¡Oye, empieza a llover de repente! ¿Llevas paraguas o mejor cogemos el metro?',
+          partnerRomanceKo: "어머, 갑자기 웬 비야! 우산 있어, 아니면 안 젖게 같이 지하철 타고 갈까?",
           partnerRomance: '¡Uy, qué lluvia tan repentina! ¿Tienes paraguas o vamos juntos en metro para no mojarnos?',
           hintKo: '갑자기 비가 와요! 우산이 있다고 하거나 지하철을 타자고 재치 있게 답해보세요.',
           options: [
@@ -2646,7 +2717,9 @@ body.theme-chat .listen-sub-row.is-speaking {
             { es: '¿Cuánto cuesta esta camiseta?', ko: '이 티셔츠 얼마예요?', correct: false, reason: '갑작스러운 비 상황에 맞게 우산이나 지하철로 대답해 보세요!' }
           ]
         },
+        closingChatKo: "천만에요! 그 정도 방향 감각이면 어디서도 길 안 잃겠어요.",
         closingChat: '¡De nada! Con esa orientación no te pierdes en ningún sitio.',
+        closingRomanceKo: "좋아! 벌써 여기서 너 오는 게 보인다.",
         closingRomance: '¡Genial! Ya te veo venir desde aquí.'
       },
       street: {
@@ -2727,7 +2800,9 @@ body.theme-chat .listen-sub-row.is-speaking {
       roleplay: {
         turns: [
           {
+            partnerChatKo: "있잖아, 내일 오후에 만날까? 몇 시가 괜찮아?",
             partnerChat: 'Oye, ¿quedamos mañana por la tarde? ¿A qué hora te viene bien?',
+            partnerRomanceKo: "있잖아, 내일 너 정말 보고 싶어. 몇 시가 괜찮아?",
             partnerRomance: 'Oye, tengo muchas ganas de verte mañana. ¿A qué hora te viene bien?',
             hintKo: '내일 오후에 몇 시가 괜찮은지 물어봤어요.',
             options: [
@@ -2737,6 +2812,7 @@ body.theme-chat .listen-sub-row.is-speaking {
             ]
           },
           {
+            partnerByBranchKo: { six: "좋아! 그럼 6시로 하자. 정확히 어디서 만날까?", busy: "괜찮아, 6시가 우리 둘 다 더 낫겠다. 어디서 만날까?" },
             partnerByBranch: {
               six: '¡Estupendo! A las seis entonces. ¿Dónde quedamos exactamente?',
               busy: 'No pasa nada, a las seis nos viene mejor a los dos. ¿Dónde quedamos?'
@@ -2749,6 +2825,7 @@ body.theme-chat .listen-sub-row.is-speaking {
             ]
           },
           {
+            partnerByBranchKo: { museum: "그 계획 너무 좋다! 늦을 것 같으면 알려 줘.", park: "좋아, 거기서 만나자! 출발할 때 알려 줘." },
             partnerByBranch: {
               museum: '¡Me encanta el plan! Avísame si ves que vas con prisa.',
               park: '¡Perfecto, ahí nos encontramos! Avísame cuando salgas.'
@@ -2763,7 +2840,9 @@ body.theme-chat .listen-sub-row.is-speaking {
         ],
         surpriseTurn: {
           titleKo: '돌발 상황! 상대가 15분 늦을 것 같대요!',
+          partnerChatKo: "잠깐, 방금 보니까 차가 엄청 막혀! 15분 늦게 만나도 괜찮아?",
           partnerChat: '¡Espera, acabo de ver que hay mucho tráfico! ¿Te importa si quedamos quince minutos más tarde?',
+          partnerRomanceKo: "미안, 차가 엄청 막혀! 15분 늦게 만나도 될까? 커피는 내가 살게.",
           partnerRomance: '¡Perdona, hay un atasco enorme! ¿Podemos vernos quince minutos más tarde? Te invito al café.',
           hintKo: '상대가 교통 체증 때문에 15분만 늦춰도 될지 급히 물어봤어요! 여유롭게 OK 해보세요.',
           options: [
@@ -2772,7 +2851,9 @@ body.theme-chat .listen-sub-row.is-speaking {
             { es: 'Soy de Corea del Sur, encantado.', ko: '한국에서 왔어요, 반가워요.', correct: false, reason: '약속 시간 변경 요청이에요! 괜찮다고 여유 있게 답해 보세요.' }
           ]
         },
+        closingChatKo: "좋아, 정했다! 내일 6시에 박물관 입구에서 보자.",
         closingChat: '¡Venga, hecho! Mañana a las seis en la puerta del museo.',
+        closingRomanceKo: "좋아, 정했다! 내일 6시에 너 볼 생각에 너무 설레.",
         closingRomance: '¡Venga, hecho! Me hace mucha ilusión verte mañana a las seis.'
       },
       street: {
@@ -2870,7 +2951,9 @@ body.theme-chat .listen-sub-row.is-speaking {
       roleplay: {
         turns: [
           {
+            partnerChatKo: "안녕하세요, 좋은 아침이에요! 부담 없이 들어와서 구경하세요. 특별히 찾는 거 있으세요?",
             partnerChat: '¡Hola, buenos días! Pasa y mira sin compromiso. ¿Buscas algo en especial?',
+            partnerRomanceKo: "이 가판대 예쁜 거 진짜 많다! 상인분께 뭐라고 할래?",
             partnerRomance: '¡Mira qué cosas tan bonitas tienen en este puesto! ¿Qué le dices al vendedor?',
             hintKo: '가게 주인이 말을 걸었어요. 구경 중이라고 하거나 티셔츠 가격을 물어보세요.',
             options: [
@@ -2880,6 +2963,7 @@ body.theme-chat .listen-sub-row.is-speaking {
             ]
           },
           {
+            partnerByBranchKo: { price: "이 티셔츠는 18유로예요, 아주 좋은 면이에요. 사이즈 뭐 입으세요?", try: "그럼요! 편하게 입어 보세요. 작으면 다른 사이즈도 있어요." },
             partnerByBranch: {
               price: 'Esta camiseta cuesta dieciocho euros, es de algodón muy bueno. ¿Qué talla usas?',
               try: '¡Claro que sí! Pruébatela sin problema. Si te queda justa, tengo más tallas.'
@@ -2892,6 +2976,7 @@ body.theme-chat .listen-sub-row.is-speaking {
             ]
           },
           {
+            partnerByBranchKo: { size: "네, 여기 더 큰 거 있어요! 15유로에 드릴게요. 가져가실래요?", buy: "좋아요! 15유로예요. 봉투 필요하세요, 아니면 더 필요한 거 있으세요?" },
             partnerByBranch: {
               size: '¡Sí, aquí tienes una más grande! Y te la dejo en quince euros. ¿Te la llevas?',
               buy: '¡Estupendo! Son quince euros. ¿Necesitas bolsa o algo más?'
@@ -2906,7 +2991,9 @@ body.theme-chat .listen-sub-row.is-speaking {
         ],
         surpriseTurn: {
           titleKo: '돌발 상황! 카드 단말기가 잠깐 먹통이에요!',
+          partnerChatKo: "어, 운이 없네! 지금 카드 단말기가 안 돼. 현금 좀 있어, 아니면 옆에 ATM 갈까?",
           partnerChat: '¡Huy, qué mala suerte! Ahora mismo no funciona el datáfono. ¿Llevas algo de efectivo o vamos al cajero de al lado?',
+          partnerRomanceKo: "이런, 하필 지금 카드 기계가 고장 났네! 현금 있어, 아니면 모퉁이 ATM까지 같이 가 줄까?",
           partnerRomance: '¡Vaya, justo ahora falla la máquina de tarjeta! ¿Tienes efectivo o te acompaño al cajero de la esquina?',
           hintKo: '시장에서 카드 단말기가 잠시 안 돼요! 현금이 있다고 하거나 옆 ATM에 다녀오겠다고 답해보세요.',
           options: [
@@ -2915,7 +3002,9 @@ body.theme-chat .listen-sub-row.is-speaking {
             { es: 'El domingo quiero ir a pasear por el parque.', ko: '일요일에 공원 산책하러 가고 싶어.', correct: false, reason: '결제 돌발 상황이에요! 현금(efectivo)이나 ATM(cajero)으로 대처해 보세요.' }
           ]
         },
+        closingChatKo: "쇼핑 진짜 잘했다! 이제 스페인 시장은 완전 정복이네.",
         closingChat: '¡Qué compra tan buena! Ya dominas los mercados españoles.',
+        closingRomanceKo: "너한테 너무 잘 어울려! 오늘 진짜 즐거웠다.",
         closingRomance: '¡Te queda increíble! Qué bien nos lo hemos pasado hoy.'
       },
       street: {
@@ -2996,7 +3085,9 @@ body.theme-chat .listen-sub-row.is-speaking {
       roleplay: {
         turns: [
           {
+            partnerChatKo: "자리 잡았다! 뭐 마시고 뭐 먹고 싶어? 매운 거 좋아해?",
             partnerChat: '¡Ya tenemos mesa! ¿Qué te apetece beber y comer? ¿Te gusta el picante?',
+            partnerRomanceKo: "자리 정말 아늑하다! 말해 봐, 오늘 뭐 시키고 싶어?",
             partnerRomance: '¡Qué mesa tan acogedora! Cuéntame, ¿qué te apetece pedir hoy?',
             hintKo: '먹고 싶은 메뉴나 취향(매운맛 등)을 말해보세요.',
             options: [
@@ -3006,6 +3097,7 @@ body.theme-chat .listen-sub-row.is-speaking {
             ]
           },
           {
+            partnerByBranchKo: { bravas: "완전 좋은 선택! 그거 나눠 먹게 시키고 음료 두 잔 시키자. (음식 도착) 맛 어때?", mild: "알겠어, 안 매운 걸로! 하몽, 올리브, 토르티야 시켜서 나눠 먹자. (음식 도착) 마음에 들어?" },
             partnerByBranch: {
               bravas: '¡Buenísima elección! Pedimos eso para compartir y dos bebidas. (Llega la comida) ¿Qué tal está?',
               mild: '¡Anotado, nada picante! Pedimos jamón, aceitunas y tortilla para compartir. (Llega la comida) ¿Te gusta?'
@@ -3018,6 +3110,7 @@ body.theme-chat .listen-sub-row.is-speaking {
             ]
           },
           {
+            partnerByBranchKo: { yum: "네가 좋아할 줄 알았어! 언제든 말하면 계산서 달라고 하자.", round: "좋지, 한 잔만 더 하고 계산하자! 정말 최고의 밤이었어." },
             partnerByBranch: {
               yum: '¡Sabía que te iba a encantar! Cuando quieras, pedimos la cuenta.',
               round: '¡Claro, una más y luego pedimos la cuenta! Ha sido una noche genial.'
@@ -3032,7 +3125,9 @@ body.theme-chat .listen-sub-row.is-speaking {
         ],
         surpriseTurn: {
           titleKo: '돌발 상황! 사장님이 서비스 타파스를 주셨어요!',
+          partnerChatKo: "이거 봐, 센스 있다! 서비스로 파타타스 브라바스를 갖다 줬어. 매운 거 괜찮아, 아니면 알레르기 있어?",
           partnerChat: '¡Mira qué detalle! Nos han traído unas patatas bravas de cortesía. ¿Te gusta el picante o tienes alguna alergia?',
+          partnerRomanceKo: "깜짝이야, 파타타스 브라바스를 서비스로 준대! 매운 거 먹을 수 있어, 아니면 알레르기 있어?",
           partnerRomance: '¡Qué sorpresa, nos invitan a unas patatas bravas! ¿Puedes comer picante o tienes alguna alergia?',
           hintKo: '사장님이 매콤한 파타타스 브라바스를 서비스로 주셨어요! 매운 음식 취향이나 알레르기 여부를 답해보세요.',
           options: [
@@ -3041,7 +3136,9 @@ body.theme-chat .listen-sub-row.is-speaking {
             { es: '¿Dónde está la estación de metro más cercana?', ko: '가장 가까운 지하철역이 어디예요?', correct: false, reason: '식당에서 매운 음식·알레르기 질문이에요! 취향에 맞게 답해보세요.' }
           ]
         },
+        closingChatKo: "너랑 타파스 먹어서 즐거웠어! 이제 음식 얘기는 현지인처럼 하네.",
         closingChat: '¡Un placer tapear contigo! Ya hablas de comida como un local.',
+        closingRomanceKo: "잊지 못할 밤이었어. 너랑 이런 순간을 나누는 게 정말 좋아!",
         closingRomance: 'Ha sido una noche inolvidable. ¡Me encanta compartir estos momentos contigo!'
       },
       street: {
@@ -3120,7 +3217,9 @@ body.theme-chat .listen-sub-row.is-speaking {
       roleplay: {
         turns: [
           {
+            partnerChatKo: "드디어 금요일! 이번 주말에 뭐 할 거야?",
             partnerChat: '¡Por fin viernes! ¿Qué vas a hacer este fin de semana?',
+            partnerRomanceKo: "드디어 금요일이다! 이번 주말에 나랑 뭐 하고 싶어?",
             partnerRomance: '¡Por fin llegó el viernes! ¿Qué te apetece hacer conmigo este finde?',
             hintKo: '주말 계획을 물어봤어요. 쉬고 싶거나 근교 나들이를 제안해 보세요.',
             options: [
@@ -3130,6 +3229,7 @@ body.theme-chat .listen-sub-row.is-speaking {
             ]
           },
           {
+            partnerByBranchKo: { chill: "여유로운 계획이네! 토요일 날씨가 어떨지 보자. 비 오면 어떡하지?", trip: "완전 좋은 계획이다! 나도 무조건 낄래. 날씨 어떨지 보자, 비 오면 어떡하지?" },
             partnerByBranch: {
               chill: '¡Qué plan tan relajado! A ver qué tiempo hace el sábado, ¿y si llueve?',
               trip: '¡Qué planazo! Me apunto seguro. A ver qué tiempo hace, ¿y si llueve?'
@@ -3142,6 +3242,7 @@ body.theme-chat .listen-sub-row.is-speaking {
             ]
           },
           {
+            partnerByBranchKo: { weather: "다 생각해 뒀구나! 벌써 스페인어로 말하는 거 너무 멋지다.", museum: "좋아, 너랑 새로운 곳 가는 거 정말 좋아!" },
             partnerByBranch: {
               weather: '¡Lo tienes todo pensado! Me encanta cómo hablas ya en español.',
               museum: '¡Genial, me encanta descubrir sitios nuevos contigo!'
@@ -3156,7 +3257,9 @@ body.theme-chat .listen-sub-row.is-speaking {
         ],
         surpriseTurn: {
           titleKo: '돌발 상황! 주말에 친구 한 명이 더 합류해도 될까요?',
+          partnerChatKo: "아, 막판에 하나만! 내 친구도 그 새로 생긴 곳 가보고 싶대. 같이 가도 괜찮아?",
           partnerChat: '¡Oye, pregunta de última hora! Un amigo mío también quiere venir a probar ese sitio nuevo. ¿Te importa si se apunta?',
+          partnerRomanceKo: "잠깐, 막판에 떠오른 생각인데! 노을 보이는 테라스 자리도 같이 예약할까?",
           partnerRomance: '¡Espera, una idea de última hora! ¿Te gustaría que también reservemos mesa en la terraza con vistas al atardecer?',
           hintKo: '마지막 돌발 제안이에요! 흔쾌히 좋다고 멋지게 답해보세요.',
           options: [
@@ -3165,7 +3268,9 @@ body.theme-chat .listen-sub-row.is-speaking {
             { es: 'Perdona, ¿dónde está el baño?', ko: '실례합니다, 화장실이 어디예요?', correct: false, reason: '주말 계획 돌발 제안에 긍정적으로 답해보세요!' }
           ]
         },
+        closingChatKo: "축하해! 7일 동안 진짜 스페인어로 말하기를 완주했어. 이제 B1을 향해 가자!",
         closingChat: '¡Enhorabuena! Has completado los 7 días hablando español de verdad. ¡A por el B1!',
+        closingRomanceKo: "너랑 보낸 정말 특별한 한 주였어! 스페인어 정말 멋지게 했어, 앞으로도 함께하자!",
         closingRomance: '¡Qué semana tan especial contigo! Has hablado un español increíble, ¡seguimos juntos!'
       },
       street: {
@@ -3261,7 +3366,9 @@ body.theme-chat .listen-sub-row.is-speaking {
       roleplay: {
         turns: [
           {
+            partnerChatKo: "안녕하세요, 호텔에 오신 걸 환영합니다. 예약하셨나요?",
             partnerChat: 'Buenas tardes, bienvenido al hotel. ¿Tiene reserva con nosotros?',
+            partnerRomanceKo: "안녕하세요, 어서 오세요. 오늘 밤 예약하셨나요?",
             partnerRomance: 'Buenas tardes, bienvenidos. ¿Tienen una reserva para esta noche?',
             hintKo: '호텔 직원이 예약 여부를 물어봤어요. 예약 확인과 여권을 건네보세요.',
             options: [
@@ -3271,6 +3378,7 @@ body.theme-chat .listen-sub-row.is-speaking {
             ]
           },
           {
+            partnerByBranchKo: { passport: "좋습니다, 모두 확인됐어요. 객실은 304호입니다. 더 필요한 안내 있으세요?", patio: "네, 여기 있네요! 안뜰 쪽으로 난 아주 조용한 방으로 배정해 드렸어요. 궁금한 점 있으세요?" },
             partnerByBranch: {
               passport: 'Perfecto, todo está en orden. Su habitación es la 304. ¿Necesita alguna información más?',
               patio: '¡Claro, aquí la tengo! Le he asignado una habitación muy tranquila que da al patio. ¿Alguna pregunta?'
@@ -3283,6 +3391,7 @@ body.theme-chat .listen-sub-row.is-speaking {
             ]
           },
           {
+            partnerByBranchKo: { floor: "3층이고 엘리베이터는 바로 오른쪽에 있어요. 조식은 7시부터 10시까지예요.", breakfast: "조식은 7시부터 10시까지 1층에서 드시고, 와이파이 비밀번호는 카드에 적혀 있어요." },
             partnerByBranch: {
               floor: 'Está en la tercera planta y el ascensor queda justo a la derecha. El desayuno es de siete a diez.',
               breakfast: 'El desayuno es de siete a diez en la planta baja, y la clave del wifi está escrita en la tarjeta.'
@@ -3297,7 +3406,9 @@ body.theme-chat .listen-sub-row.is-speaking {
         ],
         surpriseTurn: {
           titleKo: '돌발 상황! 객실 에어컨이 잘 안 나오면 어떻게 말할까요?',
+          partnerChatKo: "그리고 객실에 문제가 있으면 프런트에 알려 주세요. 에어컨이 잘 안 되면 저희에게 어떻게 말씀하시겠어요?",
           partnerChat: 'Por cierto, si nota cualquier problema en la habitación, avísenos en recepción. ¿Cómo nos lo diría si el aire acondicionado no funcionara bien?',
+          partnerRomanceKo: "어, 들어오자마자 보니까 에어컨에서 이상한 소리가 나! 프런트에 알리자, 뭐라고 말할까?",
           partnerRomance: '¡Oye, justo al entrar veo que el aire acondicionado hace un ruido raro! Vamos a avisar en recepción, ¿qué les decimos?',
           hintKo: '방 에어컨이 잘 안 된다거나, 빈방이 있으면 바꿀 수 있는지 정중하게 말해 보세요!',
           options: [
@@ -3306,7 +3417,9 @@ body.theme-chat .listen-sub-row.is-speaking {
             { es: 'Quiero recargar la tarjeta de transporte.', ko: '교통카드를 충전하고 싶어요.', correct: false, reason: '객실 에어컨 문제를 프런트에 정중하게 알리는 표현을 골라보세요!' }
           ]
         },
+        closingChatKo: "체크인을 전문가처럼 해냈네! 방이 정말 편하다.",
         closingChat: '¡Registro superado como un experto! Qué habitación tan cómoda nos ha tocado.',
+        closingRomanceKo: "프런트에서 정말 잘했어! 이제 짐 풀고 같이 오후를 즐기자.",
         closingRomance: '¡Qué bien lo has hecho en recepción! Ahora a dejar las maletas y disfrutar de la tarde juntos.'
       },
       street: {
@@ -3402,7 +3515,9 @@ body.theme-chat .listen-sub-row.is-speaking {
       roleplay: {
         turns: [
           {
+            partnerChatKo: "지하철 입구에 도착했어. 표 있어, 아니면 먼저 충전할까?",
             partnerChat: 'Ya estamos en la entrada del metro. ¿Tienes billete o recargamos primero?',
+            partnerRomanceKo: "비 안 와서 다행이다! 표 사야 해, 아니면 카드 충전할까?",
             partnerRomance: '¡Qué bien que no llueve! ¿Necesitas comprar billete o recargamos la tarjeta?',
             hintKo: '지하철역 입구예요. 표 사는 곳을 묻거나 교통카드를 충전하자고 답해 보세요.',
             options: [
@@ -3412,6 +3527,7 @@ body.theme-chat .listen-sub-row.is-speaking {
             ]
           },
           {
+            partnerByBranchKo: { card: "바로 개찰구 옆에 있어. 됐다, 이제 10회권 생겼어. 몇 호선 타는지 알아?", ticket: "모퉁이에 있는 저 빨간 기계야. 좋아, 샀다! 시내 가는 노선 찾아볼까?" },
             partnerByBranch: {
               card: 'Justo ahí al lado de los tornos. Listo, ya tienes diez viajes. ¿Sabes qué línea cogemos?',
               ticket: 'En esa máquina roja de la esquina. ¡Genial, ya lo tienes! ¿Miramos qué línea va al centro?'
@@ -3424,6 +3540,7 @@ body.theme-chat .listen-sub-row.is-speaking {
             ]
           },
           {
+            partnerByBranchKo: { sol: "응, 1호선 타고 솔에서 갈아타면 돼. 봐, 벌써 지하철 소리 들린다!", anden: "왼쪽 두 번째 승강장이야, 쿠아트로 카미노스 방면. 봐, 벌써 온다!" },
             partnerByBranch: {
               sol: 'Sí, cogemos la línea uno y en Sol cambiamos. ¡Mira, ya se oye el metro!',
               anden: 'Es el segundo andén a la izquierda, dirección Cuatro Caminos. ¡Mira, ya llega!'
@@ -3438,7 +3555,9 @@ body.theme-chat .listen-sub-row.is-speaking {
         ],
         surpriseTurn: {
           titleKo: '돌발 상황! 지하철이 붐벼서 내려야 하는데 앞사람이 막고 있어요!',
+          partnerChatKo: "야, 다음이 우리 내릴 역인데 칸이 꽉 찼어! 앞사람한테 같이 내리는지 물어봐.",
           partnerChat: '¡Oye, la próxima es nuestra parada y el vagón está llenísimo! Pregúntale a la persona de delante si baja también.',
+          partnerRomanceKo: "어, 다음이 우리 역인데 문 근처에 사람이 많아! 지나갈 수 있게 정중하게 말해 봐.",
           partnerRomance: '¡Uy, nuestra parada es la siguiente y hay mucha gente cerca de la puerta! Diles con educación para poder pasar.',
           hintKo: '앞사람에게 다음 역에서 내리는지 정중하게 물어보세요!',
           options: [
@@ -3447,7 +3566,9 @@ body.theme-chat .listen-sub-row.is-speaking {
             { es: '¿Cuál es la clave del wifi?', ko: '와이파이 비밀번호가 뭐예요?', correct: false, reason: '붐비는 지하철에서 하차할 때 앞사람에게 양해를 구하는 표현을 골라보세요!' }
           ]
         },
+        closingChatKo: "이제 마드리드 지하철 마스터네! 이거면 길 안 잃고 시내 어디든 다닐 수 있어.",
         closingChat: '¡Ya dominas el metro de Madrid! Con esto te mueves por toda la ciudad sin perderte.',
+        closingRomanceKo: "지하철 정말 능숙하게 탄다! 이제 시내 도착했으니 여유롭게 산책하자.",
         closingRomance: '¡Qué ágil eres en el metro! Ya estamos en el centro, vamos a pasear tranquilos.'
       },
       street: {
@@ -3543,7 +3664,9 @@ body.theme-chat .listen-sub-row.is-speaking {
       roleplay: {
         turns: [
           {
+            partnerChatKo: "안녕! 벌써 밖에 나갔어? 오늘 너 있는 쪽 날씨 어때?",
             partnerChat: '¡Hola! ¿Has salido ya a la calle? ¿Qué tiempo hace hoy por tu zona?',
+            partnerRomanceKo: "좋은 아침! 만나기 전에 말해 줘, 오늘 거기 날씨 어때?",
             partnerRomance: '¡Buenos días! Antes de quedar, cuéntame, ¿qué tiempo hace hoy ahí?',
             hintKo: '상대가 오늘 날씨가 어떤지 물어봤어요. 맑거나 흐린 날씨를 설명해 보세요.',
             options: [
@@ -3553,6 +3676,7 @@ body.theme-chat .listen-sub-row.is-speaking {
             ]
           },
           {
+            partnerByBranchKo: { sunny: "좋겠다! 근데 밤에는 좀 쌀쌀해져. 오늘 뭐 입었어?", cloudy: "와, 날씨가 확 바뀌었네! 게다가 이따 분명 쌀쌀해질 거야. 오늘 뭐 입었어? 우산 챙겼어?" },
             partnerByBranch: {
               sunny: '¡Qué suerte! Eso sí, luego por la noche refresca un poco. ¿Qué ropa llevas hoy?',
               cloudy: '¡Vaya, qué cambio de tiempo! Además luego refresca seguro. ¿Qué ropa llevas hoy? ¿Llevas paraguas?'
@@ -3565,6 +3689,7 @@ body.theme-chat .listen-sub-row.is-speaking {
             ]
           },
           {
+            partnerByBranchKo: { jacket: "잘 생각했다! 마드리드는 날씨가 빨리 바뀌거든. 제일 좋아하는 계절이 뭐야?", hope: "분명 비 안 오고 버텨 줄 거야! 그건 그렇고, 어느 계절을 제일 좋아해?" },
             partnerByBranch: {
               jacket: '¡Muy bien pensado! En Madrid el tiempo cambia rápido. ¿Cuál es tu estación favorita?',
               hope: '¡Seguro que nos aguanta sin llover! Por cierto, ¿qué estación del año te gusta más?'
@@ -3579,7 +3704,9 @@ body.theme-chat .listen-sub-row.is-speaking {
         ],
         surpriseTurn: {
           titleKo: '돌발 상황! 내일 기온이 갑자기 뚝 떨어진대요!',
+          partnerChatKo: "야, 방금 일기 예보 봤는데! 내일 기온이 확 떨어져서 살을 에는 듯 춥대. 뭐 할까?",
           partnerChat: '¡Oye, acabo de ver el pronóstico! Mañana bajarán mucho las temperaturas y hará un frío que pela. ¿Qué plan hacemos?',
+          partnerRomanceKo: "휴대폰 봐, 내일 기온이 갑자기 5도나 떨어진대! 그렇게 추우면 뭐 하고 싶어?",
           partnerRomance: '¡Mira el móvil, mañana bajan cinco grados de golpe! Si hace tanto frío, ¿qué te apetece hacer?',
           hintKo: '내일 추워진다는 소식에 옷차림이나 따뜻한 실내 플랜으로 자연스럽게 대처해 보세요!',
           options: [
@@ -3588,7 +3715,9 @@ body.theme-chat .listen-sub-row.is-speaking {
             { es: 'Quiero recargar la tarjeta de transporte.', ko: '교통카드를 충전하고 싶어요.', correct: false, reason: '내일 추위 예보에 맞춘 옷차림이나 실내 계획을 답해 보세요!' }
           ]
         },
+        closingChatKo: "완벽해! 이제 엘리베이터에서 날씨 얘기하는 진짜 마드리드 사람 같아.",
         closingChat: '¡Perfecto! Ya hablas del tiempo como un auténtico madrileño en el ascensor.',
+        closingRomanceKo: "해가 뜨든 비가 오든, 너랑 하는 계획은 뭐든 완벽해. 이따 봐!",
         closingRomance: 'Haga sol o llueva, cualquier plan contigo me parece perfecto. ¡Nos vemos luego!'
       },
       street: {
@@ -3684,7 +3813,9 @@ body.theme-chat .listen-sub-row.is-speaking {
       roleplay: {
         turns: [
           {
+            partnerChatKo: "안녕하세요, 약국입니다. 오늘 어디가 불편하세요? 무엇을 도와드릴까요?",
             partnerChat: 'Buenos días, bienvenido a la farmacia. ¿Qué le ocurre hoy? ¿En qué puedo ayudarle?',
+            partnerRomanceKo: "약국 도착했어. 약사님께 오늘 몸이 어떤지 말씀드려 봐.",
             partnerRomance: 'Ya estamos en la farmacia. Cuéntale al farmacéutico cómo te encuentras hoy.',
             hintKo: '약사에게 오늘 몸 상태와 증상(두통·목 통증·기침·감기)을 설명해 보세요.',
             options: [
@@ -3694,6 +3825,7 @@ body.theme-chat .listen-sub-row.is-speaking {
             ]
           },
           {
+            partnerByBranchKo: { headache: "그렇군요, 날씨가 바뀌면서 그런 분들이 많아요. 열이나 알레르기도 있으세요?", throat: "네, 목이랑 기침에는 아주 좋은 알약하고 순한 시럽이 있어요. 열이나 알레르기 있으세요?" },
             partnerByBranch: {
               headache: 'Entiendo, con el cambio de tiempo hay mucha gente igual. ¿Tiene también fiebre o alguna alergia?',
               throat: 'Claro, para la garganta y la tos tengo unas pastillas muy buenas y un jarabe suave. ¿Tiene fiebre o alguna alergia?'
@@ -3706,6 +3838,7 @@ body.theme-chat .listen-sub-row.is-speaking {
             ]
           },
           {
+            partnerByBranchKo: { fever: "네, 이 일반 의약품이 통증과 열에 아주 잘 들을 거예요.", recipe: "처방전은 필요 없어요, 처방 없이 살 수 있는 순한 약이에요." },
             partnerByBranch: {
               fever: 'Sí, estas pastillas sin receta le irán muy bien para el dolor y la fiebre.',
               recipe: 'No hace falta receta médica, es un medicamento suave de venta libre.'
@@ -3720,7 +3853,9 @@ body.theme-chat .listen-sub-row.is-speaking {
         ],
         surpriseTurn: {
           titleKo: '돌발 상황! 친구가 오늘 저녁에 만나자고 연락이 왔어요!',
+          partnerChatKo: "어, 약국에서 나오자마자 오늘 밤에 외식하러 갈 거냐고 문자가 왔네! 뭐라고 답할래?",
           partnerChat: '¡Oye, justo saliendo de la farmacia te llega un mensaje preguntando si vamos a cenar fuera esta noche! ¿Qué respondes?',
+          partnerRomanceKo: "있잖아, 피곤하면 오늘 밤 약속은 취소해도 괜찮아. 어떻게 하고 싶어?",
           partnerRomance: 'Oye, si te sientes cansado podemos cancelar el plan de esta noche sin problema. ¿Qué prefieres hacer?',
           hintKo: '몸 상태가 안 좋으니 오늘은 쉬고 물을 많이 마시겠다고 자연스럽게 말해보세요!',
           options: [
@@ -3729,7 +3864,9 @@ body.theme-chat .listen-sub-row.is-speaking {
             { es: '¡Venga, corre, que viene el tren!', ko: '어서 뛰어, 열차가 오고 있어!', correct: false, reason: '몸이 안 좋은 날 휴식을 선택하는 자연스러운 대답을 골라보세요!' }
           ]
         },
+        closingChatKo: "약국에서 설명 정말 잘했다! 이제 몸조리 잘하면 내일은 괜찮을 거야.",
         closingChat: '¡Muy bien explicado en la farmacia! Ahora a cuidarse mucho y mañana estarás genial.',
+        closingRomanceKo: "설명 정말 잘했어! 이제 따뜻한 차 한 잔 타 줄 테니까 푹 쉬어.",
         closingRomance: '¡Qué bien te has explicado! Ahora te preparo una infusión calentita y a descansar.'
       },
       street: {
@@ -3825,7 +3962,9 @@ body.theme-chat .listen-sub-row.is-speaking {
       roleplay: {
         turns: [
           {
+            partnerChatKo: "있잖아, 한 번도 안 물어봤네. 시간 날 때 뭐 하는 거 좋아해?",
             partnerChat: 'Oye, nunca te lo he preguntado: ¿qué te gusta hacer en tu tiempo libre?',
+            partnerRomanceKo: "너를 더 잘 알고 싶어. 시간 날 때 뭐 하는 거 좋아해?",
             partnerRomance: 'Quiero conocerte todavía mejor. ¿Qué te gusta hacer en tu tiempo libre?',
             hintKo: '상대가 여가 시간에 뭐 하는지 물어봤어요. 운동이나 취미를 말해 보세요.',
             options: [
@@ -3835,6 +3974,7 @@ body.theme-chat .listen-sub-row.is-speaking {
             ]
           },
           {
+            partnerByBranchKo: { sport: "자기 관리 대단하다! 나도 헬스장 다녀. 다른 운동도 해, 아니면 새로 생긴 취미 있어?", chill: "여유로운 생활이네! 나도 사진 찍는 거 정말 좋아해. 요즘 하는 운동 있어?" },
             partnerByBranch: {
               sport: '¡Qué disciplina! Yo también voy al gimnasio. ¿Practicas algún otro deporte o tienes una afición nueva?',
               chill: '¡Qué plan tan relajado! A mí también me encanta hacer fotos. ¿Y practicas algún deporte ahora?'
@@ -3847,6 +3987,7 @@ body.theme-chat .listen-sub-row.is-speaking {
             ]
           },
           {
+            partnerByBranchKo: { yoga: "요가 멋지다! 퇴근하고 하면 엄청 힐링 된다더라.", guitar: "기타 친다니 대박! 언젠가 한 곡 꼭 들려줘." },
             partnerByBranch: {
               yoga: '¡Qué guay lo del yoga! Dicen que relaja muchísimo después de trabajar.',
               guitar: '¡Qué pasada que toques la guitarra! Algún día tienes que tocar una canción.'
@@ -3861,7 +4002,9 @@ body.theme-chat .listen-sub-row.is-speaking {
         ],
         surpriseTurn: {
           titleKo: '돌발 상황! 내일 아침 같이 러닝 갈래요?',
+          partnerChatKo: "아, 방금 생각났는데! 내일 아침에 레티로 공원에서 가볍게 달리기할 건데, 같이 할래?",
           partnerChat: '¡Oye, se me acaba de ocurrir! Mañana por la mañana salgo a correr suave por el Retiro. ¿Te apuntas?',
+          partnerRomanceKo: "좋은 생각이 있어! 내일 아침에 자전거 빌려서 공원 한 바퀴 돌까? 어때?",
           partnerRomance: '¡Tengo una idea genial! Mañana por la mañana podríamos alquilar unas bicis y dar una vuelta por el parque. ¿Qué dices?',
           hintKo: '갑작스러운 운동 제안에 신나게 호응하며 답해 보세요!',
           options: [
@@ -3870,7 +4013,9 @@ body.theme-chat .listen-sub-row.is-speaking {
             { es: '¿Necesito receta médica para esto?', ko: '이 약은 처방전이 필요한가요?', correct: false, reason: '내일 아침 운동/자전거 제안에 활기차게 답해 보세요!' }
           ]
         },
+        closingChatKo: "최고야! 내일 같이 운동하고 나면 맛있는 아침 먹을 자격 충분하지.",
         closingChat: '¡A tope! Mañana entrenamos juntos y luego nos hemos ganado un buen desayuno.',
+        closingRomanceKo: "취미까지 같이 할 수 있다니 너무 설렌다! 내일 정말 재밌을 거야.",
         closingRomance: '¡Qué ilusión compartir también nuestras aficiones! Mañana nos lo vamos a pasar genial.'
       },
       street: {
@@ -3966,7 +4111,9 @@ body.theme-chat .listen-sub-row.is-speaking {
       roleplay: {
         turns: [
           {
+            partnerChatKo: "있잖아, 너희 가족 얘기 좀 해 줘. 형제자매 있어?",
             partnerChat: 'Oye, cuéntame un poco de tu familia. ¿Tienes hermanos o hermanas?',
+            partnerRomanceKo: "한국에서의 네 삶을 더 알고 싶어. 형제자매 있어?",
             partnerRomance: 'Me encanta saber más de tu vida en Corea. ¿Tienes hermanos o hermanas?',
             hintKo: '가족 구성원(형제자매, 부모님)을 자연스럽게 소개해 보세요.',
             options: [
@@ -3976,6 +4123,7 @@ body.theme-chat .listen-sub-row.is-speaking {
             ]
           },
           {
+            partnerByBranchKo: { siblings: "가족이 정말 화목하다! 여기도 가족끼리 모이는 걸 정말 좋아해. 그럼 서울 집은 어때?", close: "그렇게 사이가 좋다니 너무 좋다! 그럼 거기 집이랑 동네는 어때?" },
             partnerByBranch: {
               siblings: '¡Qué familia tan bonita! Aquí también nos encanta reunirnos en familia. ¿Y cómo es tu piso en Seúl?',
               close: '¡Qué bien que estéis tan unidos! Oye, ¿y cómo es tu casa y tu barrio allí?'
@@ -3988,6 +4136,7 @@ body.theme-chat .listen-sub-row.is-speaking {
             ]
           },
           {
+            partnerByBranchKo: { bright: "엄청 아늑하겠다! 식물이 그렇게 많으면 분명 지내기 너무 좋을 거야.", quiet: "조용하고 교통 좋은 동네라니 완전 좋다! 그러면 집에 가는 게 즐겁지." },
             partnerByBranch: {
               bright: '¡Suena súper acogedor! Seguro que con tantas plantas se está de maravilla.',
               quiet: '¡Qué lujo vivir en un barrio tranquilo y bien comunicado! Así da gusto volver a casa.'
@@ -4002,7 +4151,9 @@ body.theme-chat .listen-sub-row.is-speaking {
         ],
         surpriseTurn: {
           titleKo: '돌발 상황! 상대가 이사한 지 얼마나 됐는지 물어봤어요!',
+          partnerChatKo: "아, 궁금한 게 있는데! 그 집에서 오래 살았어, 아니면 최근에 이사했어?",
           partnerChat: '¡Ah, una curiosidad! ¿Llevas mucho tiempo viviendo en ese piso o te mudaste hace poco?',
+          partnerRomanceKo: "와, 동네 정말 좋은 것 같다! 그 집에서 오래 살았어?",
           partnerRomance: '¡Oye, qué bonito suena tu barrio! ¿Vives en ese piso desde hace mucho tiempo?',
           hintKo: '작년에 지하철 근처 이 집으로 이사했다고 자연스럽게 대답해 보세요!',
           options: [
@@ -4011,7 +4162,9 @@ body.theme-chat .listen-sub-row.is-speaking {
             { es: 'Parece que va a llover esta tarde.', ko: '오늘 오후에 비가 올 것 같아요.', correct: false, reason: '이사 시기와 이유를 묻는 질문이에요! 이사(me mudé) 표현으로 답해 보세요.' }
           ]
         },
+        closingChatKo: "정말 가까워진 대화였다! 이제 서로 가족이랑 집에 대해 엄청 많이 알게 됐네.",
         closingChat: '¡Qué conversación tan cercana! Ya sabemos muchísimo de nuestras familias y casas.',
+        closingRomanceKo: "언젠가 서울에 있는 네 집에 가서 가족분들께 인사드릴 수 있으면 좋겠다. 정말 멋진 계획이지!",
         closingRomance: 'Ojalá algún día pueda conocer tu casa en Seúl y saludar a tu familia. ¡Qué bonito plan!'
       },
       street: {
@@ -4107,7 +4260,9 @@ body.theme-chat .listen-sub-row.is-speaking {
       roleplay: {
         turns: [
           {
+            partnerChatKo: "좋은 아침, 챔피언! 오늘은 마드리드 미션의 큰날이야. 컨디션 어때, 어디부터 시작할까?",
             partnerChat: '¡Buenos días, campeón! Hoy es nuestro gran día de misión en Madrid. ¿Cómo te encuentras y por dónde empezamos?',
+            partnerRomanceKo: "좋은 아침! 너랑 이 특별한 하루 보내길 정말 기다렸어. 컨디션 어때, 뭐부터 할까?",
             partnerRomance: '¡Buenos días! Qué ganas tenía de pasar este día especial contigo. ¿Cómo te encuentras y cómo empezamos?',
             hintKo: '오늘 컨디션이 좋다고 답하며 호텔 짐 보관과 시내 이동 순서를 제안해 보세요.',
             options: [
@@ -4117,6 +4272,7 @@ body.theme-chat .listen-sub-row.is-speaking {
             ]
           },
           {
+            partnerByBranchKo: { hotel_metro: "완벽한 계획이다! 이제 시내에 왔는데 슬슬 배고프다. 지금 뭐 하고 싶어?", coffee_walk: "아침 정말 맛있었다! 이제 마요르 광장 근처야. 오후엔 뭐 할까?" },
             partnerByBranch: {
               hotel_metro: '¡Qué organización tan perfecta! Ya estamos en el centro y entra un poco de hambre. ¿Qué te apetece hacer ahora?',
               coffee_walk: '¡Qué desayuno tan rico! Ya estamos cerca de la plaza mayor. ¿Cómo seguimos la tarde?'
@@ -4129,6 +4285,7 @@ body.theme-chat .listen-sub-row.is-speaking {
             ]
           },
           {
+            partnerByBranchKo: { tapas: "완벽한 하루다! 겨우 14일 만에 이렇게 늘다니 정말 감동이야.", gift: "가족분들이 그 선물 분명 좋아하실 거야! 대화를 처음부터 끝까지 정말 훌륭하게 이끌었어." },
             partnerByBranch: {
               tapas: '¡Qué día tan redondo! Me impresiona todo lo que has mejorado en solo catorce días.',
               gift: '¡Seguro que a tu familia le encanta el detalle! Has llevado toda la conversación de maravilla.'
@@ -4143,7 +4300,9 @@ body.theme-chat .listen-sub-row.is-speaking {
         ],
         surpriseTurn: {
           titleKo: '최종 돌발 질문! A1 14일을 마친 지금, 스페인어 어때요?',
+          partnerChatKo: "졸업 축하 전에 마지막 깜짝 질문! 14일이 지난 지금, 마드리드에서 스페인어로 말하는 네 모습 어때?",
           partnerChat: '¡Última pregunta sorpresa antes de celebrar la graduación! Después de estos catorce días, ¿qué tal te ves hablando español en Madrid?',
+          partnerRomanceKo: "네 졸업 축하 건배 전에 마지막 질문! 2주 동안 함께한 지금, 스페인어로 말하는 기분이 어때?",
           partnerRomance: '¡Una última pregunta antes de brindar por tu graduación! Después de estas dos semanas juntos, ¿cómo te sientes hablando español?',
           hintKo: '14일 완주 소감과 앞으로의 자신감을 스페인어로 멋지게 표현해 보세요!',
           options: [
@@ -4152,7 +4311,9 @@ body.theme-chat .listen-sub-row.is-speaking {
             { es: 'Perdone, ¿me puede dar otra toalla?', ko: '실례지만 수건 하나 더 주실 수 있나요?', correct: false, reason: '14일 완주 소감과 자신감을 멋지게 말해 보세요!' }
           ]
         },
+        closingChatKo: "축하해! 진짜 스페인어로 말하며 A1 과정 14일을 완주했어. 이제 A2로 가자!",
         closingChat: '¡Enhorabuena! Has completado los 14 días del curso A1 hablando español de verdad. ¡A por el A2!',
+        closingRomanceKo: "너와 함께한 잊지 못할 2주였어! 스페인어 정말 예쁘게 했어, 앞으로도 같이 배우자!",
         closingRomance: '¡Qué dos semanas tan inolvidables contigo! Has hablado un español precioso, ¡seguimos aprendiendo juntos!'
       },
       street: {
@@ -4248,7 +4409,9 @@ body.theme-chat .listen-sub-row.is-speaking {
       roleplay: {
         turns: [
           {
+            partnerChatKo: "안녕! 어제 결국 얘기 못 했네. 하루 어땠어? 뭐 했어?",
             partnerChat: "¡Hola! Ayer al final no hablamos. ¿Qué tal te fue el día? ¿Qué hiciste?",
+            partnerRomanceKo: "좋은 아침! 어제 네 생각 많이 났어. 어제 어땠고 뭐 했어?",
             partnerRomance: "¡Buenos días! Ayer me acordé mucho de ti. ¿Qué tal te fue y qué hiciste?",
             hintKo: "어제 하루가 어땠는지 단순과거 덩어리로 대답해 보세요.",
             options: [
@@ -4258,6 +4421,7 @@ body.theme-chat .listen-sub-row.is-speaking {
             ]
           },
           {
+            partnerByBranchKo: { busy: "와, 정말 바쁜 하루였네. 그래서 저녁은 편하게 먹었어, 아니면 늦게 끝났어?", center: "좋은 계획이었네! 그래서 거기 어땠어? 사람 많았어?" },
             partnerByBranch: {
               busy: "Vaya, qué día más intenso. ¿Y al final pudiste cenar tranquilo o saliste tarde?",
               center: "¡Qué buen plan! ¿Y qué tal estaba el sitio? ¿Había mucha gente?"
@@ -4270,6 +4434,7 @@ body.theme-chat .listen-sub-row.is-speaking {
             ]
           },
           {
+            partnerByBranchKo: { good_vibe: "듣기만 해도 좋다! 그렇게 하루를 마무리하면 기분 좋지. 그럼 오늘 아침은 어떻게 시작했어?", relax: "정말 다행이다, 가끔은 좀 쉬어 줘야 해. 그럼 오늘은 어때?" },
             partnerByBranch: {
               good_vibe: "¡Qué bien suena eso! Así da gusto terminar el día. ¿Y hoy cómo has empezado la mañana?",
               relax: "Me alegro mucho, de vez en cuando hace falta parar un poco. ¿Y qué tal hoy?"
@@ -4284,7 +4449,9 @@ body.theme-chat .listen-sub-row.is-speaking {
         ],
         surpriseTurn: {
           titleKo: "돌발 질문! 어제 하루 중 가장 좋았던 순간은?",
+          partnerChatKo: "잠깐, 빨리 하나만 물어볼게! 어제 중에 한 순간만 고른다면 제일 좋았던 게 뭐야?",
           partnerChat: "¡Espera, una pregunta rápida! Si tuvieras que elegir un momento de ayer, ¿qué fue lo mejor del día?",
+          partnerRomanceKo: "계속하기 전에! 어제 제일 좋았던 순간이 뭐였는지 말해 줘.",
           partnerRomance: "¡Antes de seguir! Cuéntame cuál fue tu momento favorito de ayer.",
           hintKo: "어제 가장 좋았던 순간을 과거 시제로 간단하고 자연스럽게 답해 보세요!",
           options: [
@@ -4293,7 +4460,9 @@ body.theme-chat .listen-sub-row.is-speaking {
             { es: "¿Dónde está la estación de tren?", ko: "기차역이 어디에 있나요?", correct: false, reason: "어제 가장 좋았던 순간(lo mejor de ayer)을 말해 보세요!" }
           ]
         },
+        closingChatKo: "좋아! 이제 과거형을 정말 자연스럽게 쓰네. A2에서도 이대로 계속 가자!",
         closingChat: "¡Genial! Ya manejas el pasado con muchísima naturalidad. ¡A seguir así en el A2!",
+        closingRomanceKo: "네 하루가 어땠는지 스페인어로 듣는 게 너무 좋아. 내일은 더 많이 얘기해 줘!",
         closingRomance: "Me encanta escuchar cómo fue tu día en español. ¡Mañana me cuentas aún más!"
       },
       street: {
@@ -4389,7 +4558,9 @@ body.theme-chat .listen-sub-row.is-speaking {
       roleplay: {
         turns: [
           {
+            partnerChatKo: "드디어 금요일! 있잖아, 이번 주말에 뭐 할 거야? 벌써 계획 있어?",
             partnerChat: "¡Por fin viernes! Oye, ¿qué vas a hacer este finde? ¿Ya tienes planes?",
+            partnerRomanceKo: "너랑 보낼 주말 너무 기대된다! 이번 토요일이랑 일요일에 뭐 하고 싶어?",
             partnerRomance: "¡Qué ganas de finde contigo! ¿Qué te apetece hacer este sábado y domingo?",
             hintKo: "이번 주말 계획을 근접미래(voy a)나 단순미래(iré/haremos)로 말해 보세요.",
             options: [
@@ -4399,6 +4570,7 @@ body.theme-chat .listen-sub-row.is-speaking {
             ]
           },
           {
+            partnerByBranchKo: { chill: "좋다! 그럼 토요일 오후에 만나서 한잔할 수 있을까?", trip: "완전 좋은 계획이다! 아주 일찍 출발해야 할까, 아니면 여유 있게 갈까?" },
             partnerByBranch: {
               chill: "¡Suena genial! Oye, ¿y a ver si podemos quedar el sábado por la tarde para tomar algo?",
               trip: "¡Menudo planazo! ¿Habrá que salir muy temprano o vamos tranquilos?"
@@ -4411,6 +4583,7 @@ body.theme-chat .listen-sub-row.is-speaking {
             ]
           },
           {
+            partnerByBranchKo: { reserve: "완벽해! 정말 좋은 생각이야. 시간은 언제 확정해 줄래?", train: "물론이지! 분명 날씨 좋고 재밌을 거야. 그래서 결국 어떻게 만날까?" },
             partnerByBranch: {
               reserve: "¡Perfecto! Me parece una idea estupenda. ¿Cuándo me confirmas la hora?",
               train: "¡Claro que sí! Seguro que hace sol y lo pasamos genial. ¿Cómo quedamos al final?"
@@ -4425,7 +4598,9 @@ body.theme-chat .listen-sub-row.is-speaking {
         ],
         surpriseTurn: {
           titleKo: "돌발 상황! 일요일에 갑자기 비 예보가 떴대요!",
+          partnerChatKo: "어, 방금 날씨 봤는데! 일요일에 비가 좀 올 수도 있대. 비 오면 뭐 할까?",
           partnerChat: "¡Uy, acabo de mirar el tiempo! Dice que el domingo puede llover un poco. ¿Qué hacemos si llueve?",
+          partnerRomanceKo: "야, 휴대폰 봐! 일요일에 비 올지도 모른대. 플랜 B 있어?",
           partnerRomance: "¡Oye, mira el móvil! Dicen que el domingo quizá llueve. ¿Tienes plan B?",
           hintKo: "비가 올 경우의 플랜 B(영화관, 카페, 상황 봐서 결정)를 스페인어로 제안해 보세요!",
           options: [
@@ -4434,7 +4609,9 @@ body.theme-chat .listen-sub-row.is-speaking {
             { es: "Ayer compré unas zapatillas nuevas.", ko: "어제 새 운동화를 샀어요.", correct: false, reason: "일요일 비 예보에 대비한 대안 계획을 말해보세요!" }
           ]
         },
+        closingChatKo: "계획 정말 잘 짰다! 플랜 A랑 플랜 B까지 있으니까 이번 주말은 완벽하겠어.",
         closingChat: "¡Qué bien organizado todo! Con plan A y plan B, este finde va a ser redondo.",
+        closingRomanceKo: "너랑 보낼 이번 주말 정말 설렌다! 해가 뜨든 비가 오든 즐거울 거야.",
         closingRomance: "¡Qué ilusión me hace este finde contigo! Haga sol o llueva, lo pasaremos genial."
       },
       street: {
@@ -4530,7 +4707,9 @@ body.theme-chat .listen-sub-row.is-speaking {
       roleplay: {
         turns: [
           {
+            partnerChatKo: "좋은 아침입니다! 제시간에 접속해 줘서 고마워요. 팀 회의 시작할까요?",
             partnerChat: "¡Buenos días! Gracias por conectarte puntual. ¿Empezamos la reunión de equipo?",
+            partnerRomanceKo: "안녕! 컴퓨터 앞에서 엄청 바빠 보이네. 이번 주 일은 어떻게 돼 가?",
             partnerRomance: "¡Hola! Ya veo que estás con el ordenador a tope. ¿Qué tal llevas la semana de trabajo?",
             hintKo: "회의 주요 안건부터 보자고 이끌거나 이번 주 업무 상황을 공유해 보세요.",
             options: [
@@ -4540,6 +4719,7 @@ body.theme-chat .listen-sub-row.is-speaking {
             ]
           },
           {
+            partnerByBranchKo: { agenda: "좋아요. 고객이 목요일에 진행 상황을 보고 싶어 해요. 슬라이드는 누가 준비하죠?", busy_week: "엄청 바쁘구나! 도움 필요하면 말해. 일은 어떻게 나눠서 맡았어?" },
             partnerByBranch: {
               agenda: "Estupendo. El cliente quiere ver los avances el jueves. ¿Quién prepara las diapositivas?",
               busy_week: "¡Vaya ritmo! Si necesitas una mano con algo, dímelo. ¿Cómo os habéis repartido las tareas?"
@@ -4552,6 +4732,7 @@ body.theme-chat .listen-sub-row.is-speaking {
             ]
           },
           {
+            partnerByBranchKo: { slides: "정말 고마워요! 지금 바로 파일 보내 드릴게요. 다음 점검은 언제 할까요?", question: "좋은 질문이에요, 그 숫자는 차분히 다시 확인해 봅시다. 오늘 회의는 이만 마칠까요?" },
             partnerByBranch: {
               slides: "¡Mil gracias! Te paso el archivo ahora mismo. ¿Cuándo hacemos el próximo repaso?",
               question: "Buena pregunta, revisemos ese número con calma. ¿Cerramos ya la reunión de hoy?"
@@ -4566,7 +4747,9 @@ body.theme-chat .listen-sub-row.is-speaking {
         ],
         surpriseTurn: {
           titleKo: "돌발 상황! 화상회의에서 내 소리가 잠깐 끊겼대요!",
+          partnerChatKo: "어, 잠깐만요! 화상 통화에서 소리가 끊겼어요... 이제 잘 들리세요?",
           partnerChat: "¡Oye, espera un segundo! Se ha cortado tu audio en la videollamada... ¿Me oyes ahora bien?",
+          partnerRomanceKo: "어, 화상 통화 화면이 멈췄어! 이제 잘 들려?",
           partnerRomance: "¡Uy, se ha quedado congelada la pantalla de la videollamada! ¿Me escuchas bien ahora?",
           hintKo: "화상회의 연결이 복구되었음을 알리고 자연스럽게 대화를 이어가 보세요!",
           options: [
@@ -4575,7 +4758,9 @@ body.theme-chat .listen-sub-row.is-speaking {
             { es: "Quiero devolver esta camiseta.", ko: "이 티셔츠를 반품하고 싶어요.", correct: false, reason: "화상회의 소리가 다시 잘 들린다고 자연스럽게 답해 보세요!" }
           ]
         },
+        closingChatKo: "정말 생산적인 회의였어요! 업무 주제에서도 아주 자신 있게 말하네요.",
         closingChat: "¡Reunión súper productiva! Hablas con mucha seguridad incluso en temas de trabajo.",
+        closingRomanceKo: "스페인어로 말하니까 완전 프로 같다! 이제 진짜 컴퓨터 끄고 오후를 즐기자.",
         closingRomance: "¡Qué profesional suenas en español! Ahora sí, cierra el ordenador y a disfrutar de la tarde."
       },
       street: {
@@ -4671,7 +4856,9 @@ body.theme-chat .listen-sub-row.is-speaking {
       roleplay: {
         turns: [
           {
+            partnerChatKo: "여보세요? 엘 올리보 레스토랑입니다, 안녕하세요. 무엇을 도와드릴까요?",
             partnerChat: "¿Dígame? Restaurante El Olivo, buenas tardes. ¿En qué le puedo ayudar?",
+            partnerRomanceKo: "안녕! 방금 부재중 전화 봤어. 오늘 저녁 약속에 무슨 일 있어?",
             partnerRomance: "¡Hola! Acabo de ver tu llamada perdida. ¿Ha pasado algo con la cena de hoy?",
             hintKo: "예약을 변경하려고 전화했다고 부드럽게 용건을 꺼내 보세요.",
             options: [
@@ -4681,6 +4868,7 @@ body.theme-chat .listen-sub-row.is-speaking {
             ]
           },
           {
+            partnerByBranchKo: { change: "괜찮습니다, 말씀하세요. 어느 날짜나 시간으로 바꾸고 싶으세요?", late: "알려 주셔서 감사합니다. 대략 얼마나 늦으실 것 같으세요?" },
             partnerByBranch: {
               change: "Sin problema, dígame. ¿Para qué día u hora le gustaría cambiarla?",
               late: "Gracias por avisar. ¿Cuánto tiempo calcula que van a tardar aproximadamente?"
@@ -4693,6 +4881,7 @@ body.theme-chat .listen-sub-row.is-speaking {
             ]
           },
           {
+            partnerByBranchKo: { other_day: "한번 볼게요... 네, 목요일 8시 반에 빈자리가 있어요. 확정해 드릴까요?", keep_15: "물론이죠, 15분까지 자리 맡아 두겠습니다. 더 필요하신 건 있으세요?" },
             partnerByBranch: {
               other_day: "Déjeme mirar... Sí, el jueves a las ocho y media tenemos mesa libre. ¿Se la confirmo?",
               keep_15: "Claro que sí, les guardamos la mesa sin problema hasta y cuarto. ¿Necesita algo más?"
@@ -4707,7 +4896,9 @@ body.theme-chat .listen-sub-row.is-speaking {
         ],
         surpriseTurn: {
           titleKo: "돌발 상황! 전화 소리가 갑자기 뚝뚝 끊겨요!",
+          partnerChatKo: "죄송한데 성함을 못 알아들었어요... 전화가 좀 끊기네요. 다시 말씀해 주시겠어요?",
           partnerChat: "Perdone, no le he entendido el apellido... se está cortando un poco la llamada. ¿Me lo puede repetir?",
+          partnerRomanceKo: "잠깐, 소리가 끊겨서 들려! 지하철 들어가는 중인가 봐. 뭐라고 했어?",
           partnerRomance: "¡Espera, te oigo entrecortado! Creo que estás entrando en el metro. ¿Qué decías?",
           hintKo: "신호가 약하다고 알리고 천천히 다시 말해 달라고 하거나 다시 전화하겠다고 답하세요!",
           options: [
@@ -4716,7 +4907,9 @@ body.theme-chat .listen-sub-row.is-speaking {
             { es: "Me encanta correr por el parque.", ko: "공원에서 달리는 걸 좋아해요.", correct: false, reason: "통화 끊김/신호 약함 상황에 맞게 대처해 보세요!" }
           ]
         },
+        closingChatKo: "훌륭해요! 스페인어로 전화하는 건 처음엔 긴장되는데 완벽하게 해냈어요.",
         closingChat: "¡Estupendo! Hablar por teléfono en español da respeto al principio y lo has resuelto de diez.",
+        closingRomanceKo: "이제 스페인어로 전화도 정말 잘한다! 곧 레스토랑에서 보자.",
         closingRomance: "¡Qué bien te manejas ya por teléfono en español! Nos vemos enseguida en el restaurante."
       },
       street: {
@@ -4812,7 +5005,9 @@ body.theme-chat .listen-sub-row.is-speaking {
       roleplay: {
         turns: [
           {
+            partnerChatKo: "안녕하세요, 은행 지점에 오신 걸 환영합니다. 오늘 무엇을 도와드릴까요?",
             partnerChat: "Buenos días, bienvenido a la oficina bancaria. ¿En qué puedo ayudarle hoy?",
+            partnerRomanceKo: "있잖아, 은행이랑 벼룩시장에 도착했어. 뭐부터 해야 했지?",
             partnerRomance: "Oye, ya hemos llegado al banco y al mercadillo. ¿Qué necesitabas hacer primero?",
             hintKo: "환전이나 현금 출금·수수료 문의를 스페인어로 시작해 보세요.",
             options: [
@@ -4822,6 +5017,7 @@ body.theme-chat .listen-sub-row.is-speaking {
             ]
           },
           {
+            partnerByBranchKo: { exchange: "네, 오늘 환율은 화면에 나와 있고 추가 수수료는 없어요. 소액권으로 드릴까요?", atm: "고객님 카드는 안쪽 ATM에서 수수료가 없어요. 나중에 카드로 결제하세요, 아니면 현금으로 하세요?" },
             partnerByBranch: {
               exchange: "Claro, hoy el tipo de cambio está publicado en pantalla y no tiene comisión adicional. ¿Quiere billetes pequeños?",
               atm: "Con su tarjeta no hay comisión en el cajero de dentro. ¿Paga después con tarjeta o en efectivo?"
@@ -4834,6 +5030,7 @@ body.theme-chat .listen-sub-row.is-speaking {
             ]
           },
           {
+            partnerByBranchKo: { receipt: "여기 유로랑 영수증이에요. 금액 확인해 주세요.", cash: "정말 좋은 생각이다! 이제 현금도 생겼으니까 오늘 비용은 어떻게 나눌까?" },
             partnerByBranch: {
               receipt: "Aquí tiene sus euros y el recibo. Compruebe la cantidad, por favor.",
               cash: "¡Muy buena idea! Ahora que ya tenemos efectivo, ¿cómo dividimos los gastos de hoy?"
@@ -4848,7 +5045,9 @@ body.theme-chat .listen-sub-row.is-speaking {
         ],
         surpriseTurn: {
           titleKo: "돌발 상황! 카페에서 카드 비접촉 결제가 안 찍혀요!",
+          partnerChatKo: "어, 죄송해요, 단말기에 결제가 안 됐다고 나오네요. 다시 해 보시겠어요, 아니면 다른 방법으로 하시겠어요?",
           partnerChat: "Uy, perdone, el datáfono dice que la operación no ha pasado. ¿Quiere probar otra vez o con otro método?",
+          partnerRomanceKo: "이런, 단말기가 카드를 못 읽나 봐! 직원분께 뭐라고 할까?",
           partnerRomance: "¡Vaya, parece que el lector no lee la tarjeta! ¿Qué le decimos al camarero?",
           hintKo: "비접촉 결제가 안 되는 것 같다며 현금이나 다른 방식으로 결제하겠다고 침착하게 말해보세요!",
           options: [
@@ -4857,7 +5056,9 @@ body.theme-chat .listen-sub-row.is-speaking {
             { es: "Necesito una receta médica.", ko: "처방전이 필요해요.", correct: false, reason: "결제 오류 상황에서 현금이나 재시도 제안을 해 보세요!" }
           ]
         },
+        closingChatKo: "좋아! 이제 스페인에서 은행, ATM, 환전, 결제까지 긴장하지 않고 해결할 수 있네.",
         closingChat: "¡Genial! Ya sabes resolver banco, cajero, cambio y pagos en España sin ponerte nervioso.",
+        closingRomanceKo: "너랑 여행하면 마음이 놓여! 이제 은행이랑 결제까지 스페인어로 완전 정복했네.",
         closingRomance: "¡Qué tranquilidad viajar contigo! Ya dominas hasta el banco y los pagos en español."
       },
       street: {
@@ -4953,7 +5154,9 @@ body.theme-chat .listen-sub-row.is-speaking {
       roleplay: {
         turns: [
           {
+            partnerChatKo: "센트로 미용실입니다, 안녕하세요, 말씀하세요?",
             partnerChat: "Peluquería Centro, buenos días, ¿dígame?",
+            partnerRomanceKo: "안녕! 오늘은 전화 두 통 해야 해. 먼저 미용실, 그다음 보건소. 연습하자, 내가 접수 직원 할게. 센트로 미용실입니다, 말씀하세요?",
             partnerRomance: "¡Hola! Hoy te tocan dos llamadas: primero la peluquería y luego el centro de salud. Ensayamos: yo hago de recepcionista. Peluquería Centro, ¿dígame?",
             hintKo: "① 미용실 통화예요. 이번 주 커트 예약을 잡고 싶다고 말해보세요.",
             options: [
@@ -4963,6 +5166,7 @@ body.theme-chat .listen-sub-row.is-speaking {
             ]
           },
           {
+            partnerByBranchKo: { salon: "수요일 5시 반에 자리가 있어요. 원하시는 특별한 스타일 있으세요?", salon_wed: "수요일 5시 반에 자리가 하나 있어요. 어떻게 해 드릴까요?" },
             partnerByBranch: {
               salon: "Tenemos hueco el miércoles a las cinco y media. ¿Quiere algún estilo especial?",
               salon_wed: "El miércoles tengo un hueco a las cinco y media. ¿Qué le hacemos?"
@@ -4975,6 +5179,7 @@ body.theme-chat .listen-sub-row.is-speaking {
             ]
           },
           {
+            partnerByBranchKo: { salon_ok: "자, 다 됐어요! 거울 한번 보세요. 어떻게 나왔는지 마음에 드세요?" },
             partnerByBranch: {
               salon_ok: "¡Listo, ya hemos terminado! Mírese en el espejo, por favor. ¿Qué le parece cómo ha quedado?"
             },
@@ -4988,7 +5193,9 @@ body.theme-chat .listen-sub-row.is-speaking {
         ],
         surpriseTurn: {
           titleKo: "돌발 상황! 허리가 아파서 이번엔 보건소에 따로 전화해요!",
+          partnerChatKo: "라스 레트라스 보건소입니다, 안녕하세요, 말씀하세요? 어떤 일로 예약하시나요?",
           partnerChat: "Centro de Salud Las Letras, buenos días, ¿dígame? ¿Para qué necesita la cita?",
+          partnerRomanceKo: "또 허리 아파? 지금 보건소에 전화해 봐. 내가 접수 직원 할게. 라스 레트라스 보건소입니다, 말씀하세요?",
           partnerRomance: "¿Otra vez te duele la espalda? Llama ahora al centro de salud; yo hago de recepcionista. Centro de Salud Las Letras, ¿dígame?",
           hintKo: "③ 보건소 통화예요. 주치의 예약을 잡고 증상·기간을 말하거나 준비물을 물어보세요!",
           options: [
@@ -4997,7 +5204,9 @@ body.theme-chat .listen-sub-row.is-speaking {
             { es: "Solo quiero cortar un poco las puntas.", ko: "끝부분만 조금 다듬고 싶어요.", correct: false, reason: "이번엔 보건소 통화예요! 증상과 기간을 말해 보세요." }
           ]
         },
+        closingChatKo: "훌륭해! 이제 현지 주민처럼 미용실이랑 보건소 예약도 할 수 있어.",
         closingChat: "¡Fenomenal! Ya puedes pedir cita en la peluquería y en el centro de salud como un residente más.",
+        closingRomanceKo: "새 머리 너무 잘 어울린다! 게다가 스페인어도 정말 술술 하네.",
         closingRomance: "¡Qué bien te queda el nuevo corte! Y además hablando español con tanta soltura."
       },
       street: {
@@ -5093,7 +5302,9 @@ body.theme-chat .listen-sub-row.is-speaking {
       roleplay: {
         turns: [
           {
+            partnerChatKo: "오늘 문화생활 너무 하고 싶다! 영화관 갈래, 아니면 박물관 새 전시 볼래?",
             partnerChat: "¡Qué ganas de plan cultural hoy! ¿Prefieres ir al cine o ver la nueva exposición del museo?",
+            partnerRomanceKo: "영화 보기 딱 좋은 밤이다! 오늘 무슨 영화 보고 싶어?",
             partnerRomance: "¡Qué noche tan buena para el cine! ¿Qué película te apetece ver hoy?",
             hintKo: "영화나 전시 중 원하는 문화 계획을 고르고 원어 자막판이나 내용을 물어보세요.",
             options: [
@@ -5103,6 +5314,7 @@ body.theme-chat .listen-sub-row.is-speaking {
             ]
           },
           {
+            partnerByBranchKo: { cinema: "8시에 정말 재밌는 스페인 코미디를 해. 지금 표 끊을까?", museum: "스페인 현대 회화랑 사진 전시야. 게다가 오늘은 할인 입장이래!" },
             partnerByBranch: {
               cinema: "Ponen una comedia española muy buena a las ocho. ¿Sacamos ya las entradas?",
               museum: "Es sobre pintura contemporánea española y fotografía. ¡Además hoy tiene entrada reducida!"
@@ -5115,6 +5327,7 @@ body.theme-chat .listen-sub-row.is-speaking {
             ]
           },
           {
+            partnerByBranchKo: { tickets: "영화관에서 나왔다! 난 너무 좋았어. 넌 영화 어땠어?", discuss: "정말 알찬 문화생활이었다! 결국 전시는 어땠어?" },
             partnerByBranch: {
               tickets: "¡Ya salimos del cine! A mí me ha encantado. ¿A ti qué te ha parecido la película?",
               discuss: "¡Qué buena tarde cultural! ¿Qué te ha parecido la exposición al final?"
@@ -5129,7 +5342,9 @@ body.theme-chat .listen-sub-row.is-speaking {
         ],
         surpriseTurn: {
           titleKo: "돌발 질문! 친구에게 한국 영화나 드라마 하나 추천해 달래요!",
+          partnerChatKo: "아, 영화 얘기 나온 김에! 이번 주말에 볼 한국 영화나 드라마 하나 추천해 줄래?",
           partnerChat: "¡Oye, ya que hablamos de cine! ¿Me recomiendas una película o serie coreana para ver este finde?",
+          partnerRomanceKo: "이번 주에 같이 한국 영화 보고 싶어. 너라면 뭐 추천할래?",
           partnerRomance: "Me encantaría ver juntos una película coreana esta semana. ¿Cuál me recomiendas tú?",
           hintKo: "줄거리가 몰입된다거나 꼭 보라고 추천하는 표현을 써서 답해 보세요!",
           options: [
@@ -5138,7 +5353,9 @@ body.theme-chat .listen-sub-row.is-speaking {
             { es: "Perdone, no tengo cobertura.", ko: "죄송한데 전화 신호가 안 터져요.", correct: false, reason: "영화 추천 질문에 신나게 답해 보세요!" }
           ]
         },
+        closingChatKo: "대박! 이제 A2 상급답게 영화랑 문화 얘기를 스페인어로 섬세하게 하네.",
         closingChat: "¡Brutal! Ya comentas cine y cultura en español con matices propios de un A2 avanzado.",
+        closingRomanceKo: "너랑 한 최고의 문화생활이었어! 같이 영화 보고 나서 얘기 나누는 거 정말 좋아.",
         closingRomance: "¡Qué planazo cultural contigo! Me encanta compartir películas y charlar luego sobre ellas."
       },
       street: {
@@ -5234,7 +5451,9 @@ body.theme-chat .listen-sub-row.is-speaking {
       roleplay: {
         turns: [
           {
+            partnerChatKo: "경기장 도착했다! 있잖아, 시작하기 전에 묻는 건데, 어느 팀 응원하고 누가 이길 것 같아?",
             partnerChat: "¡Ya estamos en el estadio! Oye, antes de que empiece, ¿de qué equipo eres y quién crees que va a ganar?",
+            partnerRomanceKo: "관중석 분위기 완전 최고다! 축구나 농구 경기 직관 자주 해?",
             partnerRomance: "¡Qué ambientazo hay en la grada! ¿Sueles ver partidos de fútbol o baloncesto en directo?",
             hintKo: "응원하는 스포츠나 경기 분위기를 자연스럽게 이야기해 보세요.",
             options: [
@@ -5244,6 +5463,7 @@ body.theme-chat .listen-sub-row.is-speaking {
             ]
           },
           {
+            partnerByBranchKo: { fan: "저 플레이 봐! 거의 들어갈 뻔했어! 지금 스코어 어떻게 돼?", vibe: "와, 후반전 완전 긴장된다! 오늘 골키퍼가 다 막아 내네, 그렇지?" },
             partnerByBranch: {
               fan: "¡Mira esa jugada! ¡Casi entra! ¿Cómo vamos ahora en el marcador?",
               vibe: "¡Uf, qué tensión en esta segunda parte! El portero está parándolo todo hoy, ¿verdad?"
@@ -5256,6 +5476,7 @@ body.theme-chat .listen-sub-row.is-speaking {
             ]
           },
           {
+            partnerByBranchKo: { tie: "고오오올! 추가 시간에! 결국 2대 1로 이겼어! 어땠어?", foul: "프리킥 진짜 미쳤다! 골대 구석에 바로 꽂히는 원더골! 대단한 경기 봤다!" },
             partnerByBranch: {
               tie: "¡GOOOOL! ¡En el tiempo añadido! ¡Al final han ganado dos a uno! ¿Qué te ha parecido?",
               foul: "¡Qué tiro libre tan increíble! ¡Golazo directo a la escuadra! ¡Qué partido hemos visto!"
@@ -5270,7 +5491,9 @@ body.theme-chat .listen-sub-row.is-speaking {
         ],
         surpriseTurn: {
           titleKo: "돌발 상황! 옆자리 현지 팬이 경기 소감을 물어봐요!",
+          partnerChatKo: "이봐요, 옆자리 친구! 경기 재밌었어요? 마지막 1초까지 완전 피 말렸네요!",
           partnerChat: "¡Oye, compañero de grada! ¿Te ha gustado el partido? ¡Menudo sufrimiento hasta el último segundo!",
+          partnerRomanceKo: "관중석 전체가 정말 행복해 보여! 한 팬이 우리한테 경기 어땠냐고 물어봐.",
           partnerRomance: "¡Mira qué feliz está toda la grada! Un aficionado nos pregunta qué nos ha parecido el partido.",
           hintKo: "현지 팬에게 역대급 경기였다고 스페인 본토 감탄사로 호응해 보세요!",
           options: [
@@ -5279,7 +5502,9 @@ body.theme-chat .listen-sub-row.is-speaking {
             { es: "Llamaba para cambiar una reserva.", ko: "예약을 변경하려고 전화드렸어요.", correct: false, reason: "옆자리 팬에게 경기 소감을 반갑게 답해 보세요!" }
           ]
         },
+        closingChatKo: "완전 명경기였다! 이제 스페인 어느 경기장에 가도 현지 팬처럼 응원할 수 있겠어.",
         closingChat: "¡Qué partidazo! Ya puedes ir a cualquier estadio de España y animar como uno más.",
+        closingRomanceKo: "경기장에서 잊지 못할 오후였어! 이제 맛있는 타파스로 축하하러 가자.",
         closingRomance: "¡Qué tarde tan inolvidable en el estadio! Ahora vamos a celebrar con unas buenas tapas."
       },
       street: {
@@ -5375,7 +5600,9 @@ body.theme-chat .listen-sub-row.is-speaking {
       roleplay: {
         turns: [
           {
+            partnerChatKo: "주방에 온 걸 환영해! 오늘은 집에서 만드는 감자 토르티야를 만들 거야. 시작할까?",
             partnerChat: "¡Bienvenido a la cocina! Hoy preparamos tortilla de patatas casera. ¿Empezamos?",
+            partnerRomanceKo: "정말 포근하고 예쁜 계획이다! 같이 요리하자. 레시피 뭐부터 시작할까?",
             partnerRomance: "¡Qué plan más casero y bonito! Vamos a cocinar juntos. ¿Cómo empezamos con la receta?",
             hintKo: "필요한 재료를 묻거나 채소 손질·올리브유 두르기부터 시작해 보세요.",
             options: [
@@ -5385,6 +5612,7 @@ body.theme-chat .listen-sub-row.is-speaking {
             ]
           },
           {
+            partnerByBranchKo: { ingred: "감자, 달걀, 양파, 올리브유가 있어. 그런데 넌 양파 넣은 게 좋아, 뺀 게 좋아?", prep: "됐다! 벌써 주방에 냄새가 끝내준다. 불에 얼마나 둘까?" },
             partnerByBranch: {
               ingred: "Tenemos patatas, huevos, cebolla y aceite de oliva. Por cierto, ¿tú la prefieres con o sin cebolla?",
               prep: "¡Hecho! Ya huele de maravilla la cocina. ¿Cuánto tiempo lo dejamos en el fuego?"
@@ -5397,6 +5625,7 @@ body.theme-chat .listen-sub-row.is-speaking {
             ]
           },
           {
+            partnerByBranchKo: { cook: "완벽해, 뒤집었는데 하나도 안 부서졌어! 자, 한 조각 먹어 봐.", flip: "동그랗고 노릇하게 잘 나왔다! 냄새 정말 좋다! 먹어 보고 간이 어떤지 말해 줘." },
             partnerByBranch: {
               cook: "¡Perfecto, ya le hemos dado la vuelta y no se ha roto nada! A ver, prueba un trocito.",
               flip: "¡Salió redonda y dorada! ¡Qué bien huele! Pruébala y dime cómo está de sal."
@@ -5411,7 +5640,9 @@ body.theme-chat .listen-sub-row.is-speaking {
         ],
         surpriseTurn: {
           titleKo: "돌발 질문! 다음엔 한국 요리도 같이 만들어 보자고 하네요!",
+          partnerChatKo: "와, 요리 정말 잘한다! 다음 주말엔 간단한 한국 요리 하나 가르쳐 줄래? 뭐 만들까?",
           partnerChat: "¡Oye, qué bien cocinas! El próximo finde podrías enseñarme una receta coreana sencilla. ¿Cuál haríamos?",
+          partnerRomanceKo: "너랑 요리해서 정말 좋았어. 다음엔 어떤 한국 요리 만드는 법 가르쳐 줄 거야?",
           partnerRomance: "Me ha encantado cocinar contigo. ¿Qué plato coreano me enseñarías a preparar la próxima vez?",
           hintKo: "다음에 같이 만들 한국 요리와 간단한 조리 팁을 스페인어로 신나게 답해 보세요!",
           options: [
@@ -5420,7 +5651,9 @@ body.theme-chat .listen-sub-row.is-speaking {
             { es: "El árbitro ha pitado falta.", ko: "심판이 파울을 불었어요.", correct: false, reason: "다음에 함께 만들 한국 요리 제안에 즐겁게 답해 보세요!" }
           ]
         },
+        closingChatKo: "완전 셰프다! 이제 재료, 불 조절, 간 맞추기, 요리 요령까지 스페인어로 마스터했어.",
         closingChat: "¡Chef total! Ya dominas ingredientes, fuego, sazón y trucos de cocina en español.",
+        closingRomanceKo: "우리 같이 정말 맛있는 저녁 만들었다! 너랑 있으면 집에서 요리하는 것도 최고의 데이트야.",
         closingRomance: "¡Qué cena tan deliciosa hemos hecho juntos! Contigo hasta cocinar en casa es un planazo."
       },
       street: {
@@ -5516,7 +5749,9 @@ body.theme-chat .listen-sub-row.is-speaking {
       roleplay: {
         turns: [
           {
+            partnerChatKo: "이번 여행 계획 짜는 거 너무 기대된다! 어디 가고 싶고, 어떻게 이동할까?",
             partnerChat: "¡Qué ganas de organizar esta escapada! ¿A dónde te gustaría ir y cómo nos movemos?",
+            partnerRomanceKo: "우리 여행 계획 짜 보자! 어느 여행지가 제일 끌리고, 어떻게 여행하고 싶어?",
             partnerRomance: "¡Vamos a planear nuestra escapada! ¿Qué destino te apetece más y cómo prefieres viajar?",
             hintKo: "여행 기간·방향과 기차/렌터카/항공편 비교를 제안해 보세요.",
             options: [
@@ -5526,6 +5761,7 @@ body.theme-chat .listen-sub-row.is-speaking {
             ]
           },
           {
+            partnerByBranchKo: { transport: "세비야나 코르도바 가려면 고속열차가 정말 편해. 그럼 숙소는 어떤 걸로 찾을까?", compare: "좋은 생각이다! 그러면 꽤 아낄 수 있겠어. 호텔이랑 관광은 어떤 조건이면 좋겠어?" },
             partnerByBranch: {
               transport: "Para ir a Sevilla o Córdoba, el tren de alta velocidad es comodísimo. ¿Y qué tipo de alojamiento buscamos?",
               compare: "¡Genial idea! Así ahorramos bastante. ¿Qué condiciones quieres para el hotel y las visitas?"
@@ -5538,6 +5774,7 @@ body.theme-chat .listen-sub-row.is-speaking {
             ]
           },
           {
+            partnerByBranchKo: { hotel: "완전 동의해! 시내 중심에 일정 변경도 자유로운 곳으로. 그럼 짐이랑 예산은 어떻게 할까?", pace: "바로 그거야! 그래야 서두르지 않고 제대로 즐기지. 예산이랑 짐은 어떻게 정리할까?" },
             partnerByBranch: {
               hotel: "¡Totalmente de acuerdo! Céntrico y flexible. ¿Y qué llevamos de equipaje y presupuesto?",
               pace: "¡Exacto! Así disfrutamos de verdad sin correr. ¿Cómo organizamos el presupuesto y el equipaje?"
@@ -5552,7 +5789,9 @@ body.theme-chat .listen-sub-row.is-speaking {
         ],
         surpriseTurn: {
           titleKo: "돌발 상황! 친구가 하루 더 연차를 낼 수 있게 됐대요!",
+          partnerChatKo: "빅뉴스! 방금 휴가 하루 더 승인받았어. 하룻밤 더 묵을까, 아니면 근처 작은 마을에 갈까?",
           partnerChat: "¡Notición! Me acaban de aprobar un día libre más. ¿Añadimos una noche extra o vamos a un pueblo cercano?",
+          partnerRomanceKo: "운이 좋다! 결국 우리 여행에 하루가 더 생겼어. 그 넷째 날은 어떻게 보낼까?",
           partnerRomance: "¡Qué suerte! Al final tenemos un día extra para nuestra escapada. ¿Cómo aprovechamos ese cuarto día?",
           hintKo: "하루가 더 생겼을 때 여유롭게 즐기거나 근교 도시를 추가하자고 답해 보세요!",
           options: [
@@ -5561,7 +5800,9 @@ body.theme-chat .listen-sub-row.is-speaking {
             { es: "Me han dado cita para el viernes.", ko: "금요일로 예약을 잡아줬어요.", correct: false, reason: "하루 늘어난 여행 일정을 어떻게 활용할지 즐겁게 답해 보세요!" }
           ]
         },
+        closingChatKo: "여행사 프로 수준이다! 교통, 호텔, 입장권, 예산까지 스페인어로 다 짰어.",
         closingChat: "¡Agencia de viajes nivel pro! Has organizado transporte, hotel, entradas y presupuesto en español.",
+        closingRomanceKo: "너랑 이 여행 가는 거 정말 기대돼! 스트레스 없이 정성껏 다 계획했다.",
         closingRomance: "¡Qué ganas tengo de hacer esta escapada contigo! Todo planeado con cariño y sin estrés."
       },
       street: {
@@ -5657,7 +5898,9 @@ body.theme-chat .listen-sub-row.is-speaking {
       roleplay: {
         turns: [
           {
+            partnerChatKo: "안녕하세요, 체크인 카운터입니다. 여권 주시고, 수하물은 몇 개 부치세요?",
             partnerChat: "Buenos días, bienvenido al mostrador de facturación. ¿Su pasaporte y cuántas maletas lleva?",
+            partnerRomanceKo: "이제 우리 카운터 차례야! 짐 부치자. 직원분께 뭐라고 할까?",
             partnerRomance: "¡Ya nos toca en el mostrador! Vamos a facturar las maletas. ¿Qué le decimos a la agente?",
             hintKo: "여권과 탑승권을 건네며 위탁 수하물과 기내 수하물, 선호 좌석을 말해보세요.",
             options: [
@@ -5667,6 +5910,7 @@ body.theme-chat .listen-sub-row.is-speaking {
             ]
           },
           {
+            partnerByBranchKo: { checkin: "다 됐습니다, 창가 좌석으로 해 드렸어요. 짐은 최종 목적지까지 바로 가고, 탑승구는 B12예요.", transit: "짐은 찾으실 필요 없이 바로 도착해요. 여기 탑승권 두 장이요." },
             partnerByBranch: {
               checkin: "Todo listo, le he puesto ventanilla. Su maleta va directa y embarca por la puerta B doce.",
               transit: "Su maleta llega directa sin tener que recogerla. Aquí tiene las dos tarjetas de embarque."
@@ -5679,6 +5923,7 @@ body.theme-chat .listen-sub-row.is-speaking {
             ]
           },
           {
+            partnerByBranchKo: { security: "이 터미널에서는 액체류랑 노트북을 꺼내 두시는 게 좋아요. 시간이 빠듯하니 얼른 들어가세요!", delay: "걱정 마세요, 저희 지연으로 연결편을 놓치시면 자동으로 다른 편에 배정해 드려요. 좋은 비행 되세요!" },
             partnerByBranch: {
               security: "En esta terminal sí conviene sacar líquidos y el portátil. ¡Pase ya que va con tiempo justo!",
               delay: "No se preocupe, si se pierde la conexión por retraso nuestro, le reubicamos automáticamente. ¡Buen vuelo!"
@@ -5693,7 +5938,9 @@ body.theme-chat .listen-sub-row.is-speaking {
         ],
         surpriseTurn: {
           titleKo: "돌발 상황! 도착했는데 컨베이어 벨트에 내 캐리어가 안 나와요!",
+          partnerChatKo: "수하물 분실 센터입니다, 말씀하세요. 컨베이어 벨트에 가방이 안 나왔나요? 어떻게 생겼어요?",
           partnerChat: "Oficina de equipajes perdidos, dígame. ¿No ha aparecido su maleta en la cinta? ¿Cómo es?",
+          partnerRomanceKo: "어, 벨트가 벌써 멈췄는데 내 파란 캐리어가 안 나왔어! 수하물 카운터에 가자. 뭐라고 할까?",
           partnerRomance: "¡Uy, ya paró la cinta y mi maleta azul no ha salido! Vamos al mostrador de equipajes. ¿Qué decimos?",
           hintKo: "수하물이 안 나왔다고 알리고 가방 특징과 호텔 배송 신고를 요청해 보세요!",
           options: [
@@ -5702,7 +5949,9 @@ body.theme-chat .listen-sub-row.is-speaking {
             { es: "Dos entradas para la sesión de las ocho.", ko: "8시 상영 영화표 두 장 주세요.", correct: false, reason: "분실 수하물 특징 묘사나 신고서 작성 표현을 골라보세요!" }
           ]
         },
+        closingChatKo: "완벽한 착륙! 이제 스페인 공항에서 지연이나 짐 분실까지 해결할 수 있어.",
         closingChat: "¡Aterrizaje perfecto! Ya sabes resolver hasta retrasos y maletas perdidas en un aeropuerto español.",
+        closingRomanceKo: "공항에서 정말 침착하다! 돌발 상황에서도 스페인어로 멋지게 해결하네.",
         closingRomance: "¡Qué calma tienes en el aeropuerto! Incluso ante un imprevisto lo resuelves genial en español."
       },
       street: {
@@ -5798,7 +6047,9 @@ body.theme-chat .listen-sub-row.is-speaking {
       roleplay: {
         turns: [
           {
+            partnerChatKo: "안녕하세요, 도와드릴까요? 이 모퉁이에서 계속 두리번거리시는 것 같아서요.",
             partnerChat: "Hola, ¿necesitas ayuda? Te veo mirando hacia todos lados en esta esquina.",
+            partnerRomanceKo: "아, 이 구시가지 완전 미로다! 봐, 친절해 보이는 동네 주민이 오신다. 어떻게 물어볼까?",
             partnerRomance: "¡Ay, qué laberinto es este barrio antiguo! Mira, ahí viene un vecino amable. ¿Cómo le preguntamos?",
             hintKo: "배터리 방전이나 길을 잃었다는 상황을 설명하며 정중히 도움을 요청하세요.",
             options: [
@@ -5808,6 +6059,7 @@ body.theme-chat .listen-sub-row.is-speaking {
             ]
           },
           {
+            partnerByBranchKo: { battery: "괜찮아요, 역은 10분 거리예요. 회전교차로까지 돌아가서 횡단보도를 건넌 다음 두 번째 길에서 오른쪽으로 가세요.", wrong_way: "네, 반대 방향으로 오셨는데 멀지는 않아요. 분수 광장까지 내려가서 왼쪽으로 도세요." },
             partnerByBranch: {
               battery: "Sin problema, la estación está a diez minutos. Vuelve hasta la rotonda, cruza el paso de cebra y toma la segunda a la derecha.",
               wrong_way: "Sí, has venido en dirección contraria, pero no está lejos. Baja hasta la plaza de la fuente y gira a la izquierda."
@@ -5820,6 +6072,7 @@ body.theme-chat .listen-sub-row.is-speaking {
             ]
           },
           {
+            partnerByBranchKo: { confirm: "맞아요! 걸어서 8분쯤 가면 빨간 벽돌로 된 큰 건물이 보여요. 찾기 쉬워요.", landmark: "큰 성당이 보이고 바로 맞은편에 지하철역이 있어요. 거기서 역 간판이 보일 거예요." },
             partnerByBranch: {
               confirm: "¡Exacto! En unos ocho minutos a pie ves el edificio grande de ladrillo rojo; no tiene pérdida.",
               landmark: "Verás una iglesia grande y justo enfrente una parada de metro. Desde ahí ya ves el cartel de la estación."
@@ -5834,7 +6087,9 @@ body.theme-chat .listen-sub-row.is-speaking {
         ],
         surpriseTurn: {
           titleKo: "돌발 상황! 갑자기 소나기가 쏟아져 걷기 힘들어졌어요!",
+          partnerChatKo: "어, 비가 세차게 오기 시작하네요! 젖기 싫으면 2분 거리에 택시 승강장이 있어요. 택시 탈래요, 지하철 탈래요?",
           partnerChat: "¡Uy, empieza a llover fuerte! Si no quieres mojarte, a dos minutos hay una parada de taxi. ¿Prefieres coger taxi o metro?",
+          partnerRomanceKo: "와, 소나기가 쏟아졌어! 우리 우산도 없는데. 주민분께 뭐라고 물어볼까?",
           partnerRomance: "¡Vaya chaparrón acaba de caer! Estamos sin paraguas. ¿Qué le preguntamos al vecino?",
           hintKo: "근처 택시 승강장이나 지하철역 위치를 묻고 감사를 전하세요!",
           options: [
@@ -5843,7 +6098,9 @@ body.theme-chat .listen-sub-row.is-speaking {
             { es: "Prefiero asiento de pasillo.", ko: "복도 좌석을 선호해요.", correct: false, reason: "갑작스러운 비 때문에 가까운 택시나 지하철 위치를 물어보세요!" }
           ]
         },
+        closingChatKo: "나침반 작동 완료! 배터리도 지도도 없어도 도움을 청하고 전문가처럼 길을 찾네.",
         closingChat: "¡Brújula activada! Incluso sin batería ni mapa sabes pedir ayuda y orientarte como un experto.",
+        closingRomanceKo: "정말 재밌는 모험이었어! 너랑 같이라면 길 좀 잃는 것도 멋진 추억이 돼.",
         closingRomance: "¡Qué aventura tan divertida! Hasta perdernos un poco contigo termina siendo un gran recuerdo."
       },
       street: {
@@ -5939,7 +6196,9 @@ body.theme-chat .listen-sub-row.is-speaking {
       roleplay: {
         turns: [
           {
+            partnerChatKo: "있잖아, 살짝 토론해 볼 질문인데, 큰 도시에 사는 게 좋을까, 조용한 시골 마을에 사는 게 좋을까?",
             partnerChat: "Oye, una pregunta para debatir un poco: ¿tú crees que es mejor vivir en una gran ciudad o en un pueblo tranquilo?",
+            partnerRomanceKo: "너랑 이런 얘기하는 거 정말 좋아. 너한테는 뭐가 더 좋아? 마드리드 시내 한복판에 사는 거, 아니면 자연 가까이 사는 거?",
             partnerRomance: "Me encanta hablar de estas cosas contigo. Para ti, ¿qué es mejor: vivir en el centro de Madrid o cerca de la naturaleza?",
             hintKo: "장단점을 비교하거나 자신의 의견을 논리적으로 말해 보세요.",
             options: [
@@ -5949,6 +6208,7 @@ body.theme-chat .listen-sub-row.is-speaking {
             ]
           },
           {
+            partnerByBranchKo: { balanced: "완전 동감! 그럼 일 얘기로, 넌 재택근무가 좋아, 아니면 사무실 출근이 좋아?", culture: "정말 좋은 생각이다! 나도 비슷하게 생각해. 그럼 재택근무랑 사무실 출근은 어떻게 생각해?" },
             partnerByBranch: {
               balanced: "¡Totalmente! Y sobre el trabajo, ¿tú eres más de teletrabajar desde casa o de ir a la oficina?",
               culture: "¡Qué buena reflexión! Yo pienso parecido. ¿Y qué opinas del teletrabajo frente a la oficina?"
@@ -5961,6 +6221,7 @@ body.theme-chat .listen-sub-row.is-speaking {
             ]
           },
           {
+            partnerByBranchKo: { hybrid: "나도 완전 동의해! 유연한 게 제일이지. 그럼 여행하면서 언어 배우는 건 어떻게 생각해?", office: "바로 그거야! 사람끼리 직접 만나는 건 쉽게 대체가 안 되지. 그럼 매일 말하면서 언어 배우는 건 어때?" },
             partnerByBranch: {
               hybrid: "¡Estoy totalmente de acuerdo contigo! Lo mejor es tener flexibilidad. ¿Y qué opinas de aprender idiomas viajando?",
               office: "¡Exacto! El contacto humano no se sustituye fácilmente. ¿Y qué dices de aprender idiomas hablando cada día?"
@@ -5975,7 +6236,9 @@ body.theme-chat .listen-sub-row.is-speaking {
         ],
         surpriseTurn: {
           titleKo: "돌발 질문! 친구가 '파인애플 피자'와 '양파 없는 또르띠야'에 대해 물어요!",
+          partnerChatKo: "웃자고 하는 논쟁 질문 하나! 넌 어떻게 생각해? 감자 토르티야에 양파 넣는다, 안 넣는다?",
           partnerChat: "¡Pregunta polémica rápida para reírnos! ¿Tú qué opinas: tortilla de patatas con cebolla o sin cebolla?",
+          partnerRomanceKo: "웃으면서 마무리할 스페인의 고전 논쟁! 토르티야에 양파 넣는다, 안 넣는다?",
           partnerRomance: "¡Un debate clásico en España para terminar riéndonos! ¿Tortilla con cebolla o sin cebolla?",
           hintKo: "스페인 최대 유쾌 논쟁에 재치 있게 자기 의견을 밝혀 보세요!",
           options: [
@@ -5984,7 +6247,9 @@ body.theme-chat .listen-sub-row.is-speaking {
             { es: "El vuelo lleva una hora de retraso.", ko: "비행기가 1시간 연착됐어요.", correct: false, reason: "스페인 국민 논쟁(양파 또르띠야)에 유쾌하게 의견을 말해보세요!" }
           ]
         },
+        closingChatKo: "정말 풍성한 대화였다! 이제 탄탄한 A2답게 스페인어로 토론하고, 뉘앙스를 살리고, 의견을 변호하네.",
         closingChat: "¡Qué conversación tan rica! Ya debates, matizas y defiendes tus ideas en español como un A2 sólido.",
+        closingRomanceKo: "네 생각을 스페인어로 몇 시간이고 들을 수 있을 것 같아. 내일은 28일 차 마지막 큰 도전이 기다려!",
         closingRomance: "Podría pasar horas escuchando tus opiniones en español. ¡Mañana nos espera el gran reto final del Día 28!"
       },
       street: {
@@ -6080,7 +6345,9 @@ body.theme-chat .listen-sub-row.is-speaking {
       roleplay: {
         turns: [
           {
+            partnerChatKo: "28일 차까지 온 거 축하해! 축하하기 전에 말해 줘, 첫날이랑 비교하면 기분이 어때?",
             partnerChat: "¡Enhorabuena por llegar al Día 28! Antes de celebrar, cuéntame: ¿cómo te sientes comparado con el primer día?",
+            partnerRomanceKo: "28일 차 축하해! 우리 같이 정말 멋진 여정을 했다. 1일 차 이후로 제일 크게 달라진 게 뭐라고 느껴?",
             partnerRomance: "¡Feliz Día 28! Qué viaje tan increíble hemos hecho juntos. ¿Qué es lo que más notas que ha cambiado desde el Día 1?",
             hintKo: "지난 4주간 얻은 자신감과 달라진 점을 과거·현재완료로 말해 보세요.",
             options: [
@@ -6090,6 +6357,7 @@ body.theme-chat .listen-sub-row.is-speaking {
             ]
           },
           {
+            partnerByBranchKo: { confidence: "정말 확 느껴져! 회의, 은행, 공항, 토론까지 다 해냈잖아. 이제 스페인어로 어떤 계획이 있어?", skills: "완벽하게 해냈어! 리듬이 완전 자연스러워. A2 다음 목표는 뭐야?" },
             partnerByBranch: {
               confidence: "¡Se te nota muchísimo! Has superado reuniones, bancos, aeropuertos y debates. ¿Qué plan tienes ahora con el español?",
               skills: "¡Lo has bordado! Hablas con un ritmo súper natural. ¿Cuál es tu próximo objetivo después del A2?"
@@ -6102,6 +6370,7 @@ body.theme-chat .listen-sub-row.is-speaking {
             ]
           },
           {
+            partnerByBranchKo: { travel: "설렌다! 스페인에서 나누는 대화 하나하나가 즐거울 거야. 오늘 이 멋진 졸업 어떻게 축하할까?", study: "그게 바로 이기는 자세지! 꾸준히 하면 정말 멀리 갈 거야. 자, 28일 차 어떻게 축하할까?" },
             partnerByBranch: {
               travel: "¡Qué ilusión! Vas a disfrutar cada conversación en España. ¿Cómo celebramos hoy esta gran graduación?",
               study: "¡Esa es la actitud ganadora! Con constancia llegarás lejísimos. Bueno, ¿cómo celebramos el Día 28?"
@@ -6116,7 +6385,9 @@ body.theme-chat .listen-sub-row.is-speaking {
         ],
         surpriseTurn: {
           titleKo: "최종 돌발 미션! 마드리드 공항에 도착한 친구가 긴급 메시지를 보냈어요!",
+          partnerChatKo: "A2 마지막 깜짝 테스트! 친구한테 문자가 왔어. '나 길 잃었는데 식당에서 시간 바꾸자고 전화 왔어.' 스페인어로 뭐라고 답할래?",
           partnerChat: "¡Última prueba sorpresa de A2! Un amigo te escribe: 'Me he perdido y el restaurante me llama para cambiar la hora'. ¿Qué le respondes en español?",
+          partnerRomanceKo: "축하하기 전 마지막 깜짝 도전! 내일 우리 마드리드 여행에서 돌발 상황이 생기면 어떻게 대처할래?",
           partnerRomance: "¡Último reto sorpresa antes de celebrar! Si mañana surge un imprevisto en nuestro viaje a Madrid, ¿cómo reaccionarías?",
           hintKo: "28일간 갈고닦은 실전 자신감으로 침착하고 멋지게 대답해 보세요!",
           options: [
@@ -6125,7 +6396,9 @@ body.theme-chat .listen-sub-row.is-speaking {
             { es: "Una pizca de sal, por favor.", ko: "소금 한 꼬집 주세요.", correct: false, reason: "돌발 상황에서도 침착하게 해결하겠다는 A2 종합 대답을 골라보세요!" }
           ]
         },
+        closingChatKo: "완벽하게 해냈어! A1과 A2 28일 과정을 최고점으로 완주했어. B1 레벨에 온 걸 환영해!",
         closingChat: "¡LO HAS BORDADO! Has completado los 28 días de A1 y A2 con nota máxima. ¡Bienvenido al nivel B1!",
+        closingRomanceKo: "처음부터 끝까지 완벽했어! 너와 스페인어로 보낸 잊지 못할 28일. 이제 같이 B1으로 가자!",
         closingRomance: "¡Lo has bordado de principio a fin! 28 días inolvidables contigo en español. ¡A por el B1 juntos!"
       },
       street: {
@@ -6415,7 +6688,9 @@ body.theme-chat .listen-sub-row.is-speaking {
       "roleplay": {
         "turns": [
           {
+            "partnerChatKo": "있잖아, 넌 재택근무가 좋아, 아니면 매일 사무실 출근하는 게 좋아?",
             "partnerChat": "Oye, ¿tú prefieres trabajar desde casa o ir a la oficina todos los días?",
+            "partnerRomanceKo": "있잖아, 우리가 살 도시를 고른다면 북적이는 시내가 좋아, 아니면 좀 더 조용한 동네가 좋아?",
             "partnerRomance": "Oye, si eligiéramos ciudad para vivir, ¿prefieres el bullicio del centro o un barrio más tranquilo?",
             "hintKo": "내 관점이나 장단점을 균형 있게 비교해서 답해 보세요.",
             "options": [
@@ -6440,6 +6715,7 @@ body.theme-chat .listen-sub-row.is-speaking {
             ]
           },
           {
+            "partnerByBranchKo": { "balanced": "완전 그래. 중간 지점 찾기가 어렵지. 그럼 아주 가까이 살려고 돈을 더 내는 게 가치 있다고 생각해?", "hybrid": "좋은 입장이다! 양쪽 장점을 합치는 거 정말 좋다. 잘 살려면 돈을 많이 써야 한다고 생각해?" },
             "partnerByBranch": {
               "balanced": "Totalmente. Es difícil encontrar el punto medio. ¿Y crees que merece la pena pagar más por vivir muy cerca?",
               "hybrid": "¡Qué buena postura! Combinar lo mejor de ambos mundos suena genial. ¿Crees que hace falta gastar mucho para vivir bien?"
@@ -6467,6 +6743,7 @@ body.theme-chat .listen-sub-row.is-speaking {
             ]
           },
           {
+            "partnerByBranchKo": { "value": "네가 접근하는 방식 마음에 든다. 결국 삶의 질이 제일 중요하지, 안 그래?", "budget": "네 말이 완전 맞아, 머리를 써서 생각해야 해. 결정할 때 제일 중요한 게 뭐라고 생각해?" },
             "partnerByBranch": {
               "value": "Me gusta cómo lo enfocas. Al final la calidad de vida manda, ¿no crees?",
               "budget": "Tienes toda la razón, hay que pensar con cabeza. ¿Qué dirías que es lo más importante al decidir?"
@@ -6496,7 +6773,9 @@ body.theme-chat .listen-sub-row.is-speaking {
         ],
         "surpriseTurn": {
           "titleKo": "돌발 질문! 친구가 '요즘 사람들은 다 스마트폰만 본다'며 의견을 물었어요!",
+          "partnerChatKo": "친구가 식탁에서 툭 던져. '요즘은 휴대폰 때문에 아무도 남의 말을 안 들어.' 뉘앙스를 살려서 어떻게 대답할래?",
           "partnerChat": "Un amigo suelta en la mesa: 'Hoy nadie escucha a nadie por culpa del móvil'. ¿Cómo respondes con matices?",
+          "partnerRomanceKo": "친구가 갑자기 우리한테 물어. '기술이 우리를 가깝게 해, 멀어지게 해?' 넌 뭐라고 답할래?",
           "partnerRomance": "Un amigo nos pregunta de repente: '¿Creéis que la tecnología nos acerca o nos aleja?' ¿Qué contestas tú?",
           "hintKo": "한쪽만 단정하지 말고 느낌(Me da la impresión de que)이나 대조로 균형 있게 답해 보세요.",
           "options": [
@@ -6520,7 +6799,9 @@ body.theme-chat .listen-sub-row.is-speaking {
             }
           ]
         },
+        "closingChatKo": "논리 수준 대단하다! 이제 완전 B1 화자처럼 들려.",
         "closingChat": "¡Qué nivelazo de argumentos! Ya suenas como todo un hablante de B1.",
+        "closingRomanceKo": "네가 그렇게 명확하고 세련되게 생각을 표현하는 걸 듣는 게 정말 좋아.",
         "closingRomance": "Me encanta escucharte expresar tus ideas con tanta claridad y elegancia."
       },
       "street": {
@@ -6809,7 +7090,9 @@ body.theme-chat .listen-sub-row.is-speaking {
       "roleplay": {
         "turns": [
           {
+            "partnerChatKo": "너한테 가장 큰 영향을 준 경험 중 하나를 꼽는다면 뭐야?",
             "partnerChat": "¿Cuál dirías que ha sido una de las experiencias que más te ha marcado?",
+            "partnerRomanceKo": "너에 대해 특별한 걸 말해 줘. 과거의 어떤 경험이 삶을 보는 방식을 가장 많이 바꿨어?",
             "partnerRomance": "Cuéntame algo especial de ti: ¿qué experiencia del pasado te ha cambiado más la forma de ver la vida?",
             "hintKo": "인상 깊었던 경험을 'una de las mejores experiencias'나 'nunca se me olvidará'로 꺼내 보세요.",
             "options": [
@@ -6834,6 +7117,7 @@ body.theme-chat .listen-sub-row.is-speaking {
             ]
           },
           {
+            "partnerByBranchKo": { "travel": "용감하다! 그럼 처음에 낯선 곳에 혼자 있는 게 좀 무섭지 않았어?", "city": "대박! 도시를 옮기는 건 늘 좀 부담되잖아. 처음에 적응하기 많이 힘들었어?" },
             "partnerByBranch": {
               "travel": "¡Qué valiente! ¿Y al principio no te dio un poco de respeto estar solo en un sitio nuevo?",
               "city": "¡Qué pasada! Cambiar de ciudad siempre impone un poco. ¿Te costó mucho adaptarte al principio?"
@@ -6861,6 +7145,7 @@ body.theme-chat .listen-sub-row.is-speaking {
             ]
           },
           {
+            "partnerByBranchKo": { "adapted": "그게 바로 안전지대를 벗어나는 일의 가장 멋진 점이지. 그 시절에서 얻은 건 뭐야?", "easier": "정말 자랑스럽다! 첫걸음을 떼면 다 술술 풀리지. 비슷한 경험 또 해 볼래?" },
             "partnerByBranch": {
               "adapted": "Eso es lo más bonito de salir de la zona de confort. ¿Qué te llevas de aquella etapa?",
               "easier": "¡Qué orgullo! Cuando das el primer paso todo fluye. ¿Repetirías una experiencia parecida?"
@@ -6890,7 +7175,9 @@ body.theme-chat .listen-sub-row.is-speaking {
         ],
         "surpriseTurn": {
           "titleKo": "돌발 질문! 처음 스페인어를 배울 때 가장 기억에 남는 순간을 물었어요!",
+          "partnerChatKo": "깜짝 질문! 스페인어로 처음 진짜 대화를 나눴던 때 기억나? 어땠어?",
           "partnerChat": "¡Pregunta sorpresa! ¿Recuerdas la primera vez que mantuviste una conversación real en español? ¿Cómo fue?",
+          "partnerRomanceKo": "깜짝 질문! 돌아보면 스페인어 배우면서 제일 미소 짓게 되는 순간이 언제야?",
           "partnerRomance": "¡Pregunta sorpresa! Si miras atrás, ¿qué momento de tu aprendizaje de español te hace sonreír más?",
           "hintKo": "생각보다 쉬웠거나 잊지 못할 경험으로 자연스럽게 답해 보세요.",
           "options": [
@@ -6914,7 +7201,9 @@ body.theme-chat .listen-sub-row.is-speaking {
             }
           ]
         },
+        "closingChatKo": "정말 감동적인 이야기다! 과거 시제를 엄청 능숙하게 다루네.",
         "closingChat": "¡Qué historia tan inspiradora! Manejas los tiempos del pasado con una soltura tremenda.",
+        "closingRomanceKo": "네 경험을 들으니까 네가 더 멋져 보여. 앞으로 같이 더 많은 걸 경험하고 싶어!",
         "closingRomance": "Escuchar tus experiencias me hace admirarte todavía más. ¡Qué ganas de vivir muchas más juntos!"
       },
       "street": {
@@ -7205,7 +7494,9 @@ body.theme-chat .listen-sub-row.is-speaking {
       "roleplay": {
         "turns": [
           {
+            "partnerChatKo": "있잖아, 바르셀로나에서 3개월짜리 과정을 들을 기회가 생겼는데 너무 고민돼. 너라면 어떻게 할래?",
             "partnerChat": "Oye, me ha salido una oportunidad de hacer un curso en Barcelona de tres meses, pero dudo mucho. ¿Qué harías tú?",
+            "partnerRomanceKo": "우리가 유럽 자유 여행 2주를 얻었다고 상상해 봐. 어떤 경로든 고를 수 있다면 넌 뭐 할래?",
             "partnerRomance": "Imagina que ganamos dos semanas de viaje libre por Europa. ¿Qué harías tú si pudieras elegir cualquier ruta?",
             "hintKo": "가정법(Si pudiera / Yo en tu lugar / Si fuera tú)을 써서 답해 보세요.",
             "options": [
@@ -7230,6 +7521,7 @@ body.theme-chat .listen-sub-row.is-speaking {
             ]
           },
           {
+            "partnerByBranchKo": { "bold": "용기가 확 난다! 다만 거기 숙소가 좀 더 비싸. 그만한 가치가 있을까?", "careful": "아주 현명하다. 가격 알아봤는데 예상보다 좀 비싸지만 수준은 정말 좋아 보여. 어떻게 생각해?" },
             "partnerByBranch": {
               "bold": "¡Qué empujón de ánimo! Lo único es que el alojamiento allí es un poco más caro. ¿Crees que compensa?",
               "careful": "Muy sensato. He mirado precios y cuesta algo más de lo previsto, pero el nivel parece excelente. ¿Qué te parece?"
@@ -7257,6 +7549,7 @@ body.theme-chat .listen-sub-row.is-speaking {
             ]
           },
           {
+            "partnerByBranchKo": { "worth": "완전히 설득됐어. 당장 내일 자세한 거 다 물어볼게. 조언 고마워!", "visit": "그러면 정말 좋겠다! 주말 하루라도 거기서 만날 수 있으면 좋겠어. 결정하기 전에 마지막 조언 있어?" },
             "partnerByBranch": {
               "worth": "Me has convencido del todo. Mañana mismo pregunto todos los detalles. ¡Gracias por el consejo!",
               "visit": "¡Eso sería increíble! Ojalá coincidamos allí aunque sea un finde. ¿Algún último consejo antes de decidir?"
@@ -7286,7 +7579,9 @@ body.theme-chat .listen-sub-row.is-speaking {
         ],
         "surpriseTurn": {
           "titleKo": "돌발 질문! 친구가 '만약 1년 동안 일을 쉬며 새 취미를 배운다면?' 하고 물었어요!",
+          "partnerChatKo": "깜짝 질문! 1년 안식년을 갖고 새로운 기술을 뭐든 배울 수 있다면 뭘 할래?",
           "partnerChat": "¡Pregunta sorpresa! Si pudieras tomarte un año sabático para aprender cualquier habilidad nueva, ¿qué harías?",
+          "partnerRomanceKo": "깜짝 질문! 우리가 서두를 것 없이 꼬박 1년 동안 같이 여행하고 배울 수 있다면 제일 먼저 뭘 고를래?",
           "partnerRomance": "¡Pregunta sorpresa! Si tuviéramos un año entero sin prisas para viajar y aprender juntos, ¿qué elegirías primero?",
           "hintKo": "'Si pudiera / Si tuviera + 조건법'으로 멋진 상상을 말해보세요!",
           "options": [
@@ -7310,7 +7605,9 @@ body.theme-chat .listen-sub-row.is-speaking {
             }
           ]
         },
+        "closingChatKo": "훌륭해! 조건법이랑 'si pudiera(할 수 있다면)'가 이제 정말 자연스럽게 나오네.",
         "closingChat": "¡Brillante! El condicional y el 'si pudiera' ya te salen de forma súper natural.",
+        "closingRomanceKo": "너랑 스페인어로 꿈꾸는 거 정말 멋지다. 언젠가 그 계획들 꼭 현실로 만들자!",
         "closingRomance": "Soñar en español contigo suena maravilloso. ¡Algún día haremos realidad esos planes!"
       },
       "street": {
@@ -7598,7 +7895,9 @@ body.theme-chat .listen-sub-row.is-speaking {
       "roleplay": {
         "turns": [
           {
+            "partnerChatKo": "오늘 왜 이렇게 들뜬 얼굴이야? 무슨 일 있었는지 말해 봐!",
             "partnerChat": "¿Qué cara de emoción traes hoy? ¡Cuéntame qué te ha pasado!",
+            "partnerRomanceKo": "오늘 얼굴에 웃음이 한가득이네. 오늘 재밌는 일 있었어? 전부 말해 줘!",
             "partnerRomance": "Te noto con una sonrisa enorme. ¿Ha pasado algo divertido hoy? ¡Cuéntamelo todo!",
             "hintKo": "흥미진진하게 이야기를 시작하며 배경과 돌발 사건을 꺼내 보세요.",
             "options": [
@@ -7623,6 +7922,7 @@ body.theme-chat .listen-sub-row.is-speaking {
             ]
           },
           {
+            "partnerByBranchKo": { "rain": "어휴, 안됐다! 우산 안 갖고 있었어? 어떻게 빠져나왔어?", "keys": "세상에, 깜짝 놀랐겠다! 열쇠 없으면 진짜 짜증 나지. 그래서 어떻게 했어?" },
             "partnerByBranch": {
               "rain": "¡Qué faena! ¿Y no llevabas paraguas? ¿Cómo saliste de esa?",
               "keys": "¡Madre mía, qué susto! Quedarse sin llaves da mucha rabia. ¿Y qué hiciste entonces?"
@@ -7650,6 +7950,7 @@ body.theme-chat .listen-sub-row.is-speaking {
             ]
           },
           {
+            "partnerByBranchKo": { "twist": "말도 안 돼! 정말 엄청난 우연이다. 그래서 오후는 어떻게 끝났어?", "luck": "휴, 정말 다행이다! 운이 엄청 좋았네. 결국 다들 좀 쉴 수 있었어?" },
             "partnerByBranch": {
               "twist": "¡No me digas! Qué casualidad tan increíble. ¿Y cómo terminó la tarde?",
               "luck": "¡Uf, qué alivio tan grande! Menuda suerte tuviste. ¿Al final pudisteis relajaros?"
@@ -7679,7 +7980,9 @@ body.theme-chat .listen-sub-row.is-speaking {
         ],
         "surpriseTurn": {
           "titleKo": "돌발 질문! 친구가 '나도 비슷한 반전 겪었는데, 너라면 그런 우연 믿어?' 하고 물었어요!",
+          "partnerChatKo": "대단한 일화다! 근데 그렇게 말도 안 되는 우연이 생기면 그 순간 넌 어떻게 반응해?",
           "partnerChat": "¡Qué anécdota! Oye, cuando te pasa una casualidad así de loca, ¿cómo reaccionas en el momento?",
+          "partnerRomanceKo": "네가 이야기하는 방식 정말 좋아. 다음 여행에서 우리한테 이런 깜짝 일이 생기면 뭐라고 할래?",
           "partnerRomance": "Me encanta cómo cuentas historias. Y si nos pasara una sorpresa así en nuestro próximo viaje, ¿qué dirías?",
           "hintKo": "감정 반응과 유쾌한 스토리텔링 표현으로 자연스럽게 받아쳐 보세요.",
           "options": [
@@ -7703,7 +8006,9 @@ body.theme-chat .listen-sub-row.is-speaking {
             }
           ]
         },
+        "closingChatKo": "대단한 이야기꾼이다! 첫 문장부터 끝까지 빠져들게 만드네.",
         "closingChat": "¡Vaya narrativa! Enganchas desde la primera frase hasta el final.",
+        "closingRomanceKo": "너랑 있으면 사소한 사고도 예쁜 이야기가 돼.",
         "closingRomance": "Contigo hasta un contratiempo se convierte en una historia preciosa."
       },
       "street": {
@@ -7991,7 +8296,9 @@ body.theme-chat .listen-sub-row.is-speaking {
       "roleplay": {
         "turns": [
           {
+            "partnerChatKo": "이번 주 도시 생활비랑 교통 관련 뉴스 읽었어?",
             "partnerChat": "¿Has leído las noticias de esta semana sobre el coste de la vida y el transporte en la ciudad?",
+            "partnerRomanceKo": "오늘 신문에서 도시의 미래랑 환경 얘기를 많이 하더라. 넌 그 주제 어떻게 봐?",
             "partnerRomance": "Hoy en el periódico hablaban mucho del futuro de las ciudades y el medio ambiente. ¿Tú cómo ves el tema?",
             "hintKo": "뉴스 자료를 인용하거나 요즘 추세·우려를 말해 보세요.",
             "options": [
@@ -8016,6 +8323,7 @@ body.theme-chat .listen-sub-row.is-speaking {
             ]
           },
           {
+            "partnerByBranchKo": { "transit": "그거 정말 좋은 소식이다. 더 많은 사람이 차를 두고 나오게 하려면 뭐가 필요하다고 생각해?", "housing": "완전 그래, 지금 스페인에서 제일 걱정하는 주제 중 하나야. 그럼 환경 문제는 어떻게 생각해?" },
             "partnerByBranch": {
               "transit": "Eso es una gran noticia. ¿Qué crees que hace falta para que todavía más gente deje el coche en casa?",
               "housing": "Totalmente, es uno de los temas que más preocupan en España ahora mismo. ¿Y qué te parece el tema ambiental?"
@@ -8043,6 +8351,7 @@ body.theme-chat .listen-sub-row.is-speaking {
             ]
           },
           {
+            "partnerByBranchKo": { "green": "설명 정말 잘했다. 빨리 결과가 보였으면 좋겠어. 그럼 SNS로 정보를 얻는 건 어떻게 생각해?", "policy": "백 퍼센트 동의해. 근데 SNS에 헤드라인이 이렇게 많은데, 넌 어떻게 정보를 얻어?" },
             "partnerByBranch": {
               "green": "Qué bien explicado. Ojalá se noten pronto los resultados. ¿Y qué opinas de informarse por redes sociales?",
               "policy": "Estoy contigo al cien por cien. Oye, con tantos titulares en redes, ¿tú cómo te informas?"
@@ -8072,7 +8381,9 @@ body.theme-chat .listen-sub-row.is-speaking {
         ],
         "surpriseTurn": {
           "titleKo": "돌발 질문! 친구가 출처 불분명한 자극적인 뉴스 링크를 공유하려 해요!",
+          "partnerChatKo": "잠깐! 친구가 출처도 확인 안 하고 완전 이상한 뉴스를 퍼 나르려고 해. 스페인어로 뭐라고 할래?",
           "partnerChat": "¡Espera! Un amigo quiere reenviar una noticia rarísima sin comprobar la fuente. ¿Qué le dices en español?",
+          "partnerRomanceKo": "돌발 상황! 누가 친구 단톡방에 불안하게 만드는 소문을 공유했어. 어떻게 차분하게 답할래?",
           "partnerRomance": "¡Situación sorpresa! Alguien comparte un rumor alarmante en el grupo de amigos. ¿Cómo respondes con calma?",
           "hintKo": "정보 확인의 필요성을 부드럽고 논리적으로 말해 보세요.",
           "options": [
@@ -8096,7 +8407,9 @@ body.theme-chat .listen-sub-row.is-speaking {
             }
           ]
         },
+        "closingChatKo": "정말 시의성 있고 논리적인 대화였다! 이제 스페인어로 뉴스 얘기도 문제없이 할 수 있어.",
         "closingChat": "¡Qué conversación tan actual y bien argumentada! Ya puedes hablar de noticias en español sin problema.",
+        "closingRomanceKo": "일상 계획부터 세상의 미래까지 너랑 얘기할 수 있어서 정말 좋아.",
         "closingRomance": "Me encanta poder charlar contigo desde planes cotidianos hasta el futuro del mundo."
       },
       "street": {
@@ -8386,7 +8699,9 @@ body.theme-chat .listen-sub-row.is-speaking {
       "roleplay": {
         "turns": [
           {
+            "partnerChatKo": "안녕하세요, 면접에 와 주셔서 감사합니다. 먼저 경력에 대해 간단히 말씀해 주세요.",
             "partnerChat": "Buenos días, gracias por venir a la entrevista. Para empezar, cuéntame un poco sobre tu experiencia.",
+            "partnerRomanceKo": "좋아, 진지한 면접관 모드 들어간다. 무슨 일을 하는지, 강점이 뭔지 간단히 말해 봐.",
             "partnerRomance": "Vale, entro en modo entrevistador serio: cuéntame brevemente a qué te dedicas y cuál es tu punto fuerte.",
             "hintKo": "경력 기간('Llevo... años')이나 담당 업무·강점을 자신 있게 소개해 보세요.",
             "options": [
@@ -8411,6 +8726,7 @@ body.theme-chat .listen-sub-row.is-speaking {
             ]
           },
           {
+            "partnerByBranchKo": { "exp": "경력이 아주 흥미롭네요. 다음 직무에서 가장 중요하게 찾는 건 뭔가요?", "strength": "압박 속에서도 침착한 건 정말 귀한 강점이에요. 회사를 고를 때 가장 중요하게 보는 건 뭔가요?" },
             "partnerByBranch": {
               "exp": "Muy interesante tu recorrido. ¿Y qué es lo que más buscas en tu próximo puesto?",
               "strength": "Esa calma bajo presión vale oro. ¿Qué valoras más a la hora de elegir una empresa?"
@@ -8438,6 +8754,7 @@ body.theme-chat .listen-sub-row.is-speaking {
             ]
           },
           {
+            "partnerByBranchKo": { "growth": "저희가 여기서 필요로 하는 것과 아주 잘 맞네요. 저희에게 궁금한 점 있으세요?", "culture": "저희는 분위기와 유연성을 아주 중요하게 생각해요. 직무에 대해 궁금한 점 있으세요?" },
             "partnerByBranch": {
               "growth": "Encaja muchísimo con lo que necesitamos aquí. ¿Tienes alguna pregunta para nosotros?",
               "culture": "Aquí cuidamos mucho el ambiente y la flexibilidad. ¿Te gustaría preguntarnos algo sobre el puesto?"
@@ -8467,7 +8784,9 @@ body.theme-chat .listen-sub-row.is-speaking {
         ],
         "surpriseTurn": {
           "titleKo": "돌발 질문! 면접관이 '마감이 아주 촉박했던 프로젝트 경험이 있나요?'라고 물었어요!",
+          "partnerChatKo": "예상 밖의 면접 질문! 마감이 아주 빠듯했던 경험을 하나 말해 주세요.",
           "partnerChat": "¡Pregunta inesperada de entrevista! Cuéntame una ocasión en la que tuviste un plazo muy ajustado.",
+          "partnerRomanceKo": "연습 마지막 어려운 질문! 팀에서 겪은 어려운 도전에 대해 물어보면 뭐라고 답할래?",
           "partnerRomance": "¡Última pregunta difícil del ensayo! Si te preguntan por un reto difícil en equipo, ¿qué responderías?",
           "hintKo": "팀워크와 마감 달성('Hemos logrado cumplir el plazo')으로 침착하게 답해 보세요.",
           "options": [
@@ -8491,7 +8810,9 @@ body.theme-chat .listen-sub-row.is-speaking {
             }
           ]
         },
+        "closingChatKo": "합격입니다! 자신감 있고 명확하게, 정말 프로다운 스페인어로 답했어요.",
         "closingChat": "¡Contratado! Has respondido con seguridad, claridad y un español súper profesional.",
+        "closingRomanceKo": "연습에서 정말 빛났어! 내일 그 면접 완전 사로잡을 거야.",
         "closingRomance": "¡Has estado brillante en el ensayo! Mañana vas a conquistar esa entrevista."
       },
       "street": {
@@ -8781,7 +9102,9 @@ body.theme-chat .listen-sub-row.is-speaking {
       "roleplay": {
         "turns": [
           {
+            "partnerChatKo": "안녕하세요, 들어와서 앉으세요. 말씀해 보세요, 어떤 증상이 언제부터 있었나요?",
             "partnerChat": "Buenos días, pase y siéntese. Cuénteme, ¿qué síntomas nota y desde cuándo?",
+            "partnerRomanceKo": "있잖아, 오늘 아침에 병원 갔다고 했잖아. 의사 선생님께 정확히 뭐라고 설명했어?",
             "partnerRomance": "Oye, me dijiste que fuiste al médico esta mañana. ¿Qué le explicaste exactamente?",
             "hintKo": "통증 기간이나 최근 피로·수면 증상을 구체적으로 말해 보세요.",
             "options": [
@@ -8806,6 +9129,7 @@ body.theme-chat .listen-sub-row.is-speaking {
             ]
           },
           {
+            "partnerByBranchKo": { "back": "그렇군요. 다행히 심각한 건 아닌 것 같고, 쌓인 긴장 때문인 것 같네요. 검사나 약은 처방받으셨어요?", "neck": "딱 봐도 자세 때문에 근육이 뭉친 것 같다. 약 처방받았어, 아니면 검사하자고 했어?" },
             "partnerByBranch": {
               "back": "Entiendo. Por suerte no parece nada grave, parece tensión acumulada. ¿Le han mandado alguna prueba o medicación?",
               "neck": "Tiene toda la pinta de contractura por postura. ¿Te han recetado algo o te han pedido análisis?"
@@ -8833,6 +9157,7 @@ body.theme-chat .listen-sub-row.is-speaking {
             ]
           },
           {
+            "partnerByBranchKo": { "meds": "좋아, 복용 지시 그대로 잘 따라. 그럼 재발 안 하게 하려면 뭘 하라고 했어?", "tests": "제대로 확인하니까 마음이 놓인다. 그럼 이번 주에 어떤 습관을 바꿀 거야?" },
             "partnerByBranch": {
               "meds": "Perfecto, sigue las pautas al pie de la letra. ¿Y qué te han recomendado para prevenir que vuelva?",
               "tests": "Qué tranquilidad comprobarlo bien. ¿Y qué hábitos vas a cambiar esta semana?"
@@ -8862,7 +9187,9 @@ body.theme-chat .listen-sub-row.is-speaking {
         ],
         "surpriseTurn": {
           "titleKo": "돌발 질문! 친구가 '요즘 잠도 못 자고 너무 피곤해'라며 건강 조언을 구했어요!",
+          "partnerChatKo": "돌발 상황! 친구가 스트레스 때문에 2주째 잠을 잘 못 잔대. 뭐라고 조언할래?",
           "partnerChat": "¡Situación sorpresa! Un amigo te dice que lleva dos semanas durmiendo mal por el estrés. ¿Qué le aconsejas?",
+          "partnerRomanceKo": "깜짝 질문! 만약 언젠가 내가 일 때문에 완전히 지쳐 있으면 스페인어로 어떤 다정한 조언을 해 줄래?",
           "partnerRomance": "¡Pregunta sorpresa! Si algún día yo estuviera sin fuerzas por el trabajo, ¿qué consejo cariñoso me darías en español?",
           "hintKo": "'Te recomiendo que + 접속법'으로 다정하게 건강 조언을 건네 보세요!",
           "options": [
@@ -8886,7 +9213,9 @@ body.theme-chat .listen-sub-row.is-speaking {
             }
           ]
         },
+        "closingChatKo": "훌륭한 진료였어! 이제 B1 수준으로 정확하게 증상을 설명하고 건강 조언도 할 수 있네.",
         "closingChat": "¡Excelente consulta! Ya sabes describir síntomas y dar consejos de salud con precisión B1.",
+        "closingRomanceKo": "네가 몸을 잘 챙긴다니 정말 기뻐. 푹 쉬고 기운 회복하자!",
         "closingRomance": "Me alegra muchísimo saber que te cuidas tan bien. ¡A descansar y recuperar fuerzas!"
       },
       "street": {
@@ -9176,7 +9505,9 @@ body.theme-chat .listen-sub-row.is-speaking {
       "roleplay": {
         "turns": [
           {
+            "partnerChatKo": "안녕하세요, 집 보러 오신 걸 환영해요. 보시다시피 햇빛이 정말 잘 들어요. 뭐부터 궁금하세요?",
             "partnerChat": "Hola, bienvenido a la visita del piso. Como ves tiene mucha luz. ¿Qué te gustaría saber primero?",
+            "partnerRomanceKo": "이제 집 안에 들어왔다. 거실 정말 예쁘다! 집주인 계실 때 핵심 조건 물어봐.",
             "partnerRomance": "Ya estamos dentro del piso. ¡Qué bonito el salón! Aprovecha que está el dueño y pregunta las condiciones clave.",
             "hintKo": "관리비 포함 여부나 보증금, 입주 가능 시기를 물어보세요.",
             "options": [
@@ -9201,6 +9532,7 @@ body.theme-chat .listen-sub-row.is-speaking {
             ]
           },
           {
+            "partnerByBranchKo": { "costs": "관리비는 포함이고 전기랑 수도는 별도예요. 보증금은 한 달 치 받아요. 집에 대해 더 궁금한 거 있으세요?", "date": "네, 가구가 다 갖춰진 상태로 드리고 다음 달 1일부터 입주 가능해요. 더 궁금한 거 있으세요?" },
             "partnerByBranch": {
               "costs": "La comunidad sí está incluida, la luz y el agua van aparte, y pedimos un mes de fianza. ¿Alguna duda más sobre el piso?",
               "date": "Sí, se entrega totalmente amueblado y estaría libre a partir del día uno del mes que viene. ¿Te interesa algún detalle más?"
@@ -9228,6 +9560,7 @@ body.theme-chat .listen-sub-row.is-speaking {
             ]
           },
           {
+            "partnerByBranchKo": { "details": "난방은 개별 가스식이고 두 명이 같이 살아도 괜찮아요. 가계약하시겠어요?", "negotiate": "1년 꽉 채워 계약하시면 가격을 조금 조정해 드릴 수 있어요. 다음 단계로 진행하시는 거 어떠세요?" },
             "partnerByBranch": {
               "details": "La calefacción es individual de gas y no hay problema en compartir entre dos personas. ¿Te animas a reservarlo?",
               "negotiate": "Si firmas por un año completo podríamos ajustar un poco el precio. ¿Cómo lo ves para dar el siguiente paso?"
@@ -9257,7 +9590,9 @@ body.theme-chat .listen-sub-row.is-speaking {
         ],
         "surpriseTurn": {
           "titleKo": "돌발 질문! 집주인이 '다른 관심자도 많으니 오늘 바로 서명할 수 있냐'며 재촉해요!",
+          "partnerChatKo": "주의! 중개인이 이렇게 말해. '오늘 집 보러 올 사람이 세 명 더 있어요. 계약서 초안 안 읽고 지금 바로 서명할 수 있어요?' 어떻게 답할래?",
           "partnerChat": "¡Atención! El agente dice: 'Tengo tres visitas más hoy, ¿puedes firmar ahora mismo sin leer el borrador?' ¿Cómo respondes?",
+          "partnerRomanceKo": "실제 상황! 집주인이 오늘 당장 계약금을 걸 수 있냐고 물어봐. 어떻게 침착하게 너 자신을 보호할래?",
           "partnerRomance": "¡Situación real! El dueño pregunta si puedes dar la señal hoy mismo. ¿Cómo mantienes la calma y te proteges?",
           "hintKo": "정중하지만 단호하게 계약서를 먼저 검토하겠다고 답해 보세요.",
           "options": [
@@ -9281,7 +9616,9 @@ body.theme-chat .listen-sub-row.is-speaking {
             }
           ]
         },
+        "closingChatKo": "완벽해! 이 정도 스페인어면 스페인에서 집 빌릴 때 이상한 조항 하나 안 넘어가겠어.",
         "closingChat": "¡Impecable! Con este español no te cuelan ni una cláusula rara al alquilar piso en España.",
+        "closingRomanceKo": "협상 정말 잘한다! 벌써 마드리드에서 그 햇살 좋은 발코니 꾸미는 우리 모습이 보여.",
         "closingRomance": "¡Qué bien negocias! Ya casi nos veo decorando ese balcón soleado en Madrid."
       },
       "street": {
@@ -9569,7 +9906,9 @@ body.theme-chat .listen-sub-row.is-speaking {
       "roleplay": {
         "turns": [
           {
+            "partnerChatKo": "안녕하세요, 4번 창구입니다. 오늘 어떤 업무 보러 오셨어요?",
             "partnerChat": "Buenos días, ventanilla cuatro. ¿Qué trámite viene a realizar hoy?",
+            "partnerRomanceKo": "이제 4번 창구 우리 차례야. 심호흡하고 필요한 업무 설명해 봐!",
             "partnerRomance": "Ya nos toca en la ventanilla cuatro. ¡Respira hondo y explica el trámite que necesitas!",
             "hintKo": "사전 예약과 방문 목적(거주 등록 증명서 신청 또는 서류 제출)을 말해보세요.",
             "options": [
@@ -9594,6 +9933,7 @@ body.theme-chat .listen-sub-row.is-speaking {
             ]
           },
           {
+            "partnerByBranchKo": { "padron": "네, 좋습니다. 임대 계약서, 작성한 신청서, 여권 사본이 필요해요.", "docs": "좋습니다, 서류는 다 갖추셨네요. 해당 수수료는 은행에 이미 내셨어요?" },
             "partnerByBranch": {
               "padron": "Muy bien. Necesito el contrato de alquiler, el formulario relleno y una fotocopia del pasaporte.",
               "docs": "Estupendo, veo que todo está en orden. ¿Ha pagado ya la tasa correspondiente en el banco?"
@@ -9621,6 +9961,7 @@ body.theme-chat .listen-sub-row.is-speaking {
             ]
           },
           {
+            "partnerByBranchKo": { "form": "네, 여기에 전체 주소만 쓰시고 아래에 서명하시면 돼요. 됐습니다, 등록 완료됐어요.", "fee": "좋습니다, 납부가 정상적으로 확인돼요. 신청서는 시스템에 등록했습니다." },
             "partnerByBranch": {
               "form": "Claro, aquí solo tiene que poner su dirección completa y firmar abajo. Listo, ya está registrado.",
               "fee": "Perfecto, el pago consta correctamente. Ya hemos registrado su solicitud en el sistema."
@@ -9650,7 +9991,9 @@ body.theme-chat .listen-sub-row.is-speaking {
         ],
         "surpriseTurn": {
           "titleKo": "돌발 질문! 직원이 '임대 계약서 사본 한 장이 빠져 있다'고 알려 줬어요!",
+          "partnerChatKo": "창구에서 돌발 상황! 공무원이 '계약서 마지막 장 사본이 빠졌어요'라고 해. 어떻게 대처할래?",
           "partnerChat": "¡Imprevisto en ventanilla! El funcionario dice: 'Falta una fotocopia de la última página del contrato'. ¿Cómo reaccionas?",
+          "partnerRomanceKo": "어, 작은 문제가 생겼다! 한 장 사본이 빠졌는데 바로 맞은편에 복사 가게가 있어. 공무원께 뭐라고 물어볼래?",
           "partnerRomance": "¡Uy, pequeño contratiempo! Falta una copia de una hoja y hay una copistería justo enfrente. ¿Qué le preguntas al funcionario?",
           "hintKo": "재예약이 필요한지, 바로 복사해 돌아와도 되는지 침착하게 물어보세요.",
           "options": [
@@ -9674,7 +10017,9 @@ body.theme-chat .listen-sub-row.is-speaking {
             }
           ]
         },
+        "closingChatKo": "한 번에 업무 통과! 스페인 관공서에서 스페인어로 살아남는 건 진짜 B1 수준이야.",
         "closingChat": "¡Trámite superado a la primera! Sobrevivir a una oficina en España en español es nivel B1 real.",
+        "closingRomanceKo": "정말 놀랍도록 침착하게 해결했어! 이제 진짜 맛있는 아침 먹을 자격 있다.",
         "closingRomance": "¡Lo resolviste con una calma increíble! Ahora sí, nos hemos ganado un desayuno delicioso."
       },
       "street": {
@@ -9963,7 +10308,9 @@ body.theme-chat .listen-sub-row.is-speaking {
       "roleplay": {
         "turns": [
           {
+            "partnerChatKo": "안녕하세요, 고객 서비스 창구입니다. 오늘 무엇을 도와드릴까요?",
             "partnerChat": "Buenas tardes, mostrador de atención al cliente. ¿En qué podemos ayudarle hoy?",
+            "partnerRomanceKo": "아, 방금 우리 세비야행 기차가 취소됐어. 창구에 가서 어떤 방법이 있는지 차분하게 물어봐.",
             "partnerRomance": "Uf, acaban de cancelar nuestro tren a Sevilla. Acércate al mostrador y pregunta con calma qué opciones tenemos.",
             "hintKo": "연착·결항으로 환승편을 놓쳤거나 환불·대체편을 요청해 보세요.",
             "options": [
@@ -9988,6 +10335,7 @@ body.theme-chat .listen-sub-row.is-speaking {
             ]
           },
           {
+            "partnerByBranchKo": { "rebook": "정말 죄송합니다. 2시간 뒤 다음 편으로 바꿔 드리고 식사 쿠폰도 드릴게요.", "refund": "문제없습니다, 지금 바로 카드로 환불 처리해 드릴게요. 보험용 증빙 서류 필요하세요?" },
             "partnerByBranch": {
               "rebook": "Lo sentimos mucho. Podemos reubicarle en el próximo servicio dentro de dos horas y darle un vale de comida.",
               "refund": "Sin problema, tramito el reembolso ahora mismo a su tarjeta. ¿Necesita el justificante para el seguro?"
@@ -10015,6 +10363,7 @@ body.theme-chat .listen-sub-row.is-speaking {
             ]
           },
           {
+            "partnerByBranchKo": { "cert": "여기 실제 운행 시간이 적힌 도장 찍힌 증빙서예요. 불편을 드려 다시 한번 죄송합니다.", "billing": "말씀이 맞습니다, 중복 결제는 취소했고 여기 확인증이에요. 더 필요하신 거 있으세요?" },
             "partnerByBranch": {
               "cert": "Aquí tiene el justificante sellado con el horario real. Disculpe de nuevo las molestias.",
               "billing": "Tiene toda la razón, ya he anulado el cargo duplicado y aquí tiene el comprobante. ¿Algo más?"
@@ -10044,7 +10393,9 @@ body.theme-chat .listen-sub-row.is-speaking {
         ],
         "surpriseTurn": {
           "titleKo": "돌발 상황! 호텔에 체크인했는데 방이 예약 사진과 다르고 에어컨도 안 나와요!",
+          "partnerChatKo": "두 번째 돌발 상황! 호텔에 도착했는데 에어컨이 안 되고, 프런트 직원은 '내일 봐 드릴게요'래. 뭐라고 할래?",
           "partnerChat": "¡Segundo imprevisto! Llegas al hotel, el aire no funciona y el recepcionista dice que 'ya lo mirarán mañana'. ¿Qué dices?",
+          "partnerRomanceKo": "아이고! 호텔에서 예약한 것과 다른 방, 그것도 에어컨 없는 방을 줬어. 어떻게 정중하게 항의할래?",
           "partnerRomance": "¡Oh no! En el hotel nos han dado una habitación distinta a la reservada y sin aire acondicionado. ¿Cómo reclamas con educación?",
           "hintKo": "사실을 짚고 방 교체와 빠른 해결, 필요시 불만 신고서까지 당당히 말해 보세요!",
           "options": [
@@ -10068,7 +10419,9 @@ body.theme-chat .listen-sub-row.is-speaking {
             }
           ]
         },
+        "closingChatKo": "위기 대응 만점! 이 정도 스페인어면 혼자서도 스페인 전역을 안심하고 여행할 수 있어.",
         "closingChat": "¡Un diez en gestión de crisis! Con este español viajas solo por toda España con total seguridad.",
+        "closingRomanceKo": "너랑 여행하면 마음이 놓여! 어떤 문제도 품위 있게, 웃으면서 해결하네.",
         "closingRomance": "¡Qué tranquilidad viajar contigo! Resuelves cualquier contratiempo con clase y una sonrisa."
       },
       "street": {
@@ -10356,7 +10709,9 @@ body.theme-chat .listen-sub-row.is-speaking {
       "roleplay": {
         "turns": [
           {
+            "partnerChatKo": "있잖아, 스페인에 처음 왔을 때나 우리 문화를 알아 가기 시작했을 때 제일 놀랐던 게 뭐야?",
             "partnerChat": "Oye, cuando llegaste a España o empezaste a conocer nuestra cultura, ¿qué fue lo que más te sorprendió?",
+            "partnerRomanceKo": "솔직히 말해 줘. 스페인 관습 중에 처음에 제일 충격받은 게 뭐였어?",
             "partnerRomance": "Cuéntame la verdad: de todas las costumbres españolas, ¿cuál fue la que más te chocó al principio?",
             "hintKo": "'Me llamó la atención que...'나 'al principio me chocó...'로 문화 차이를 말해보세요.",
             "options": [
@@ -10381,6 +10736,7 @@ body.theme-chat .listen-sub-row.is-speaking {
             ]
           },
           {
+            "partnerByBranchKo": { "hours": "그거 단골이지! 거의 모든 여행자가 시간대에 놀라더라. 그럼 스페인 사람들이 보통 신기해하는 한국 관습은 뭐야?", "greetings": "하하, 여기선 금방 친해지는 게 맞아. 그럼 한국에서는 사람을 대하는 방식이랑 집안 생활이 어때?" },
             "partnerByBranch": {
               "hours": "¡Es clásico! A casi todos los viajeros les sorprende el horario. ¿Y qué costumbre de Corea suele llamar la atención a los españoles?",
               "greetings": "Jaja, es verdad que aquí somos muy cercanos enseguida. ¿Y en Corea cómo funciona el trato y la vida en casa?"
@@ -10408,6 +10764,7 @@ body.theme-chat .listen-sub-row.is-speaking {
             ]
           },
           {
+            "partnerByBranchKo": { "korea": "신발 얘기 정말 신기하고 실용적이다! 너희 문화에 대해 이런 걸 배우는 게 너무 좋아.", "schedule": "점심시간에도 다 열려 있으면 정말 편하겠다. 결국 어디든 나름의 매력이 있는 거지, 그렇지?" },
             "partnerByBranch": {
               "korea": "¡Qué curioso y qué práctico lo de los zapatos! Me encanta aprender cosas así de tu cultura.",
               "schedule": "Qué cómodo tener todo abierto al mediodía. Al final cada sitio tiene su encanto, ¿verdad?"
@@ -10437,7 +10794,9 @@ body.theme-chat .listen-sub-row.is-speaking {
         ],
         "surpriseTurn": {
           "titleKo": "돌발 질문! 스페인 친구가 '한국 집에 처음 초대받았는데 꼭 지켜야 할 예절이 뭐야?'라고 물었어요!",
+          "partnerChatKo": "깜짝 질문! 처음으로 한국 가정집에 저녁 초대를 받았어. 어떤 관습을 알아 둬야 해?",
           "partnerChat": "¡Pregunta sorpresa! Me han invitado a cenar a una casa coreana por primera vez. ¿Qué costumbre debo tener en cuenta?",
+          "partnerRomanceKo": "깜짝 질문! 언젠가 내가 한국에 있는 너희 가족을 찾아뵙게 되면, 좋은 인상을 남기려면 어떤 문화적인 점을 기억해야 해?",
           "partnerRomance": "¡Pregunta sorpresa! Si algún día visito a tu familia en Corea, ¿qué detalle cultural debo recordar para causar buena impresión?",
           "hintKo": "신발 벗기, 어른 공경, 문화 존중 등 친절한 한국 문화 팁을 스페인어로 알려 주세요!",
           "options": [
@@ -10461,7 +10820,9 @@ body.theme-chat .listen-sub-row.is-speaking {
             }
           ]
         },
+        "closingChatKo": "정말 멋진 문화 교류였다! 두 문화를 정말 세심하게 설명하네.",
         "closingChat": "¡Qué intercambio cultural tan genial! Explicas ambas culturas con muchísima sensibilidad.",
+        "closingRomanceKo": "너랑 있으면 문화 차이 하나하나가 우리 두 세계를 잇는 예쁜 다리가 돼.",
         "closingRomance": "Contigo cada diferencia cultural se convierte en un puente precioso entre nuestros mundos."
       },
       "street": {
@@ -10749,7 +11110,9 @@ body.theme-chat .listen-sub-row.is-speaking {
       "roleplay": {
         "turns": [
           {
+            "partnerChatKo": "이제 스페인어를 이렇게 잘하니까, 올해 구체적인 계획이 뭐야?",
             "partnerChat": "Ahora que dominas tanto español, ¿qué planes concretos tienes para este año?",
+            "partnerRomanceKo": "너랑 미래 얘기하는 거 정말 좋아. 올해 제일 먼저 이루고 싶은 목표가 뭐야?",
             "partnerRomance": "Me encanta hablar de futuro contigo. ¿Cuál es el primer objetivo que tienes pensado cumplir este año?",
             "hintKo": "'Tengo pensado...'나 'Me propongo...'로 올해 구체적인 목표를 말해 보세요.",
             "options": [
@@ -10774,6 +11137,7 @@ body.theme-chat .listen-sub-row.is-speaking {
             ]
           },
           {
+            "partnerByBranchKo": { "cert": "엄청난 목표다! 다 잘 풀리면 2~3년 뒤 네 모습은 어떨 것 같아?", "growth": "꾸준함이 정말 대단하다! 그럼 몇 년 뒤에는 뭘 이뤄 놓고 싶어?" },
             "partnerByBranch": {
               "cert": "¡Pedazo de meta! ¿Y cómo te ves de aquí a dos o tres años si todo sale bien?",
               "growth": "¡Qué constancia tan admirable! ¿Y qué te gustaría haber logrado de aquí a unos años?"
@@ -10801,6 +11165,7 @@ body.theme-chat .listen-sub-row.is-speaking {
             ]
           },
           {
+            "partnerByBranchKo": { "career": "분명 해낼 거야. 네 속도랑 태도면 미래는 네 손에 달렸어.", "travel": "완전 멋진 미래 계획이다! 북부 정말 좋아할 거야, 음식이랑 풍경이 다른 세상이거든." },
             "partnerByBranch": {
               "career": "Seguro que lo consigues. Con tu ritmo y actitud tienes el futuro en tus manos.",
               "travel": "¡Qué planazo de futuro! Te va a encantar el norte, la comida y los paisajes son de otro planeta."
@@ -10830,7 +11195,9 @@ body.theme-chat .listen-sub-row.is-speaking {
         ],
         "surpriseTurn": {
           "titleKo": "돌발 질문! 친구가 '만약 5년 뒤의 나에게 한 문장 메시지를 남긴다면?' 하고 물었어요!",
+          "partnerChatKo": "깜짝 질문! 5년 뒤의 '나'에게 스페인어로 메시지를 남길 수 있다면 뭐라고 할래?",
           "partnerChat": "¡Pregunta sorpresa! Si pudieras dejar un mensaje en español a tu 'yo' de dentro de cinco años, ¿qué le dirías?",
+          "partnerRomanceKo": "깜짝 질문! 5년 뒤에 타임캡슐을 연다고 상상해 보자. 오늘 어떤 소원을 적을래?",
           "partnerRomance": "¡Pregunta sorpresa! Imaginemos que abrimos una cápsula del tiempo en cinco años. ¿Qué deseo escribirías hoy?",
           "hintKo": "미래 접속법(Espero que...)과 꾸준함·성장의 메시지로 멋지게 답해 보세요!",
           "options": [
@@ -10854,7 +11221,9 @@ body.theme-chat .listen-sub-row.is-speaking {
             }
           ]
         },
+        "closingChatKo": "정말 명확하고 의욕 넘치는 비전이다! 스페인어로 미래를 정말 막힘없이 말하네.",
         "closingChat": "¡Qué visión tan clara y motivadora! Hablas del futuro en español con absoluta soltura.",
+        "closingRomanceKo": "네 꿈을 스페인어로 들으니까 힘이 난다. 우리 같이 힘껏 가 보자!",
         "closingRomance": "Escuchar tus sueños en español me llena de energía. ¡Vamos a por todas juntos!"
       },
       "street": {
@@ -11144,7 +11513,9 @@ body.theme-chat .listen-sub-row.is-speaking {
       "roleplay": {
         "turns": [
           {
+            "partnerChatKo": "토론 시작하자. 난 몇 년 안에 전자책이 종이책을 완전히 대체할 거라고 봐. 넌 어떻게 생각해?",
             "partnerChat": "Empecemos el debate: yo creo que en pocos años los libros digitales sustituirán por completo a los de papel. ¿Qué opinas?",
+            "partnerRomanceKo": "카페에서 하는 친선 토론! 난 즉흥 여행이 모든 걸 계획하는 것보다 항상 낫다고 주장할게. 넌 뭐라고 할래?",
             "partnerRomance": "Debate amistoso en el café: yo defiendo que viajar improvisando siempre es mejor que planificar todo. ¿Tú qué dices?",
             "hintKo": "상대 관점을 먼저 이해한 뒤('Entiendo tu punto de vista...') 부드럽게 반론을 열어 보세요.",
             "options": [
@@ -11169,6 +11540,7 @@ body.theme-chat .listen-sub-row.is-speaking {
             ]
           },
           {
+            "partnerByBranchKo": { "soft_counter": "좋은 시작이야! 그래도 내 쪽이 훨씬 실용적이고 편하다는 건 인정하지? 반대 근거는 뭐야?", "nuance": "흥미로운 관점이다. 그럼 반대 입장을 변호하는 구체적인 예나 이유는 뭐야?" },
             "partnerByBranch": {
               "soft_counter": "¡Buen comienzo! Pero admite que mi opción resulta mucho más práctica y cómoda. ¿Qué argumento me das en contra?",
               "nuance": "Interesante matiz. ¿Y en qué ejemplos o razones concretas te basas para defender la otra postura?"
@@ -11196,6 +11568,7 @@ body.theme-chat .listen-sub-row.is-speaking {
             ]
           },
           {
+            "partnerByBranchKo": { "depth": "거기서 정말 탄탄한 지점을 찔렀네. 그렇게 보면 양쪽 다 가치 있는 점이 있어.", "combine": "그 균형 잡힌 시각 정말 좋다! 그럼 우리 최종 결론을 어떻게 정리할래?" },
             "partnerByBranch": {
               "depth": "Ahí me has tocado un punto muy sólido. Visto así, ambos lados aportan algo valioso.",
               "combine": "¡Me encanta esa visión equilibrada! Entonces, ¿cómo resumirías nuestra conclusión final?"
@@ -11225,7 +11598,9 @@ body.theme-chat .listen-sub-row.is-speaking {
         ],
         "surpriseTurn": {
           "titleKo": "돌발 질문! 토론 상대가 '그건 근거가 약한데? 구체적 예시가 있어?'라고 파고들었어요!",
+          "partnerChatKo": "토론 반격! 사회자가 묻는다. '그 절충안을 변호하는 구체적인 예시는 무엇인가요?'",
           "partnerChat": "¡Contraataque en el debate! El moderador pregunta: '¿En qué ejemplo concreto te basas para defender esa solución intermedia?'",
+          "partnerRomanceKo": "토론 마지막 질문! 딱 한 문장으로 나를 설득해야 한다면, 네 결정적인 논거는 뭐야?",
           "partnerRomance": "¡Última pregunta del debate! Si tuvieras que convencerme en una sola frase, ¿cuál sería tu argumento definitivo?",
           "hintKo": "침착하게 본질('No se trata solo de...')과 균형 잡힌 결론으로 설득해 보세요!",
           "options": [
@@ -11249,7 +11624,9 @@ body.theme-chat .listen-sub-row.is-speaking {
             }
           ]
         },
+        "closingChatKo": "대단한 토론 실력이다! 진짜 B1답게 논증하고, 뉘앙스를 살리고, 합의를 만들어 내네.",
         "closingChat": "¡Qué nivel de debate! Argumentas, matizas y construyes acuerdos como un auténtico B1.",
+        "closingRomanceKo": "너랑 토론하는 건 즐거워. 늘 새로운 걸 배우고 결국 웃으면서 끝나거든.",
         "closingRomance": "Debatir contigo es un placer: siempre aprendo algo nuevo y acabamos sonriendo."
       },
       "street": {
@@ -11537,7 +11914,9 @@ body.theme-chat .listen-sub-row.is-speaking {
       "roleplay": {
         "turns": [
           {
+            "partnerChatKo": "42일 차 축하해! B1 수료증 주기 전에 말해 줘, 지난 6주를 돌아보면 어때?",
             "partnerChat": "¡Feliz Día 42! Antes de entregarte el diploma de B1, cuéntame: ¿qué balance haces de estas seis semanas?",
+            "partnerRomanceKo": "42일 차 축하해! 너랑 여기까지 와서 정말 자랑스러워. 돌아보면 네 성장에서 제일 놀라운 게 뭐야?",
             "partnerRomance": "¡Feliz Día 42! Qué orgullo llegar hasta aquí contigo. Al mirar atrás, ¿qué te parece lo más increíble de tu progreso?",
             "hintKo": "6주간의 변화와 성장의 비결을 B1 의견·경험 표현으로 말해 보세요.",
             "options": [
@@ -11562,6 +11941,7 @@ body.theme-chat .listen-sub-row.is-speaking {
             ]
           },
           {
+            "partnerByBranchKo": { "mindset": "정말 지혜로운 생각이다! 그럼 말해 봐, 내일 1일 차로 돌아갈 수 있다면 뭘 다르게 할래?", "skills": "정말 빈틈없는 실력이다! 카페부터 시청, 토론까지 다 해냈잖아. 다음 큰 목표는 뭐야?" },
             "partnerByBranch": {
               "mindset": "¡Qué reflexión tan sabia! Y dime, si mañana pudieras volver al Día 1, ¿harías algo diferente?",
               "skills": "¡Qué dominio tan completo! Has cubierto desde el café hasta el ayuntamiento y el debate. ¿Cuál es tu siguiente gran meta?"
@@ -11589,6 +11969,7 @@ body.theme-chat .listen-sub-row.is-speaking {
             ]
           },
           {
+            "partnerByBranchKo": { "next_trip": "그 여행 에피소드 빨리 듣고 싶어 죽겠다! B1 졸업을 축하할 마지막 한마디:", "daily_es": "바로 그거야! 스페인어는 이제 네 일부야. 42일 차를 마무리할 마지막 한마디 해 줘:" },
             "partnerByBranch": {
               "next_trip": "¡Me muero de ganas de escuchar tus anécdotas de ese viaje! Última frase para celebrar tu graduación de B1:",
               "daily_es": "¡Así se habla! El idioma ya forma parte de ti. Dime tus palabras finales para cerrar el Día 42:"
@@ -11618,7 +11999,9 @@ body.theme-chat .listen-sub-row.is-speaking {
         ],
         "surpriseTurn": {
           "titleKo": "최종 돌발 미션! 마드리드에서 만난 새 친구가 '스페인어를 그렇게 잘하게 된 비결이 뭐야?'라고 물었어요!",
+          "partnerChatKo": "B1 마지막 깜짝 도전! 테라스에서 만난 마드리드 사람이 감탄하며 물어. '어떻게 스페인어를 그렇게 잘하게 됐어요?' 뭐라고 답할래?",
           "partnerChat": "¡Último reto sorpresa de B1! Un madrileño en una terraza te pregunta admirado: '¿Cómo conseguiste hablar tan bien español?' ¿Qué respondes?",
+          "partnerRomanceKo": "42일 차 마지막 깜짝 질문! 친구가 스페인어를 처음부터 말하기 시작하려면 어떻게 해야 하냐고 조언을 구하면, B1 실력을 다 살려서 뭐라고 할래?",
           "partnerRomance": "¡Última sorpresa del Día 42! Si un amigo te pide consejo para empezar a hablar español desde cero, ¿qué le dirías con todo tu nivel B1?",
           "hintKo": "의견·가정·경험 표현을 자연스럽게 섞어 B1 화자답게 멋지게 답해 보세요!",
           "options": [
@@ -11642,7 +12025,9 @@ body.theme-chat .listen-sub-row.is-speaking {
             }
           ]
         },
+        "closingChatKo": "브라보! A1, A2, B1 42일 과정을 최우수 성적으로 완주했어. 이제 너는 독립적인 스페인어 화자야!",
         "closingChat": "¡CHAPÓ! Has completado los 42 días de A1, A2 y B1 con matrícula de honor. ¡Ya eres un hablante independiente!",
+        "closingRomanceKo": "처음부터 끝까지 브라보! 너와 스페인어로 이야기한 잊지 못할 42일. 이건 우리 이야기의 시작일 뿐이야!",
         "closingRomance": "¡Chapó de principio a fin! 42 días inolvidables hablando contigo en español. ¡Esto es solo el comienzo de nuestra historia!"
       },
       "street": {
@@ -12654,6 +13039,56 @@ body.theme-chat .listen-sub-row.is-speaking {
       return Object.assign({}, opt, opt.teenAlt);
     }
     return opt;
+  }
+
+  // --- Korean translation toggle helpers (v1.2.2) ---
+  // Pick the Korean line paired with a partnerByBranch entry, using the same fallback as the Spanish line.
+  function pickBranchPair(turn, branch) {
+    const esMap = (turn && turn.partnerByBranch) || {};
+    const koMap = (turn && turn.partnerByBranchKo) || {};
+    const key = Object.prototype.hasOwnProperty.call(esMap, branch) ? branch : Object.keys(esMap)[0];
+    return { es: esMap[key] || '', ko: koMap[key] || '' };
+  }
+
+  // Fallback for sessions saved before v1.2.2 (history entries without ko): match the Spanish text in the day data.
+  function findRoleplayKo(dayObj, text, who) {
+    if (!dayObj || !dayObj.roleplay || !text) return '';
+    const rp = dayObj.roleplay;
+    const pairs = [];
+    const addOpts = (opts) => (opts || []).forEach(o => {
+      pairs.push([o.es, o.ko]);
+      if (o.teenAlt && o.teenAlt.es) pairs.push([o.teenAlt.es, o.teenAlt.ko]);
+    });
+    if (who === 'user') {
+      rp.turns.forEach(t => addOpts(t.options));
+      if (rp.surpriseTurn) addOpts(rp.surpriseTurn.options);
+    } else {
+      rp.turns.forEach(t => {
+        pairs.push([t.partnerChat, t.partnerChatKo], [t.partnerRomance, t.partnerRomanceKo]);
+        Object.keys(t.partnerByBranch || {}).forEach(b => pairs.push([t.partnerByBranch[b], (t.partnerByBranchKo || {})[b]]));
+      });
+      if (rp.surpriseTurn) pairs.push([rp.surpriseTurn.partnerChat, rp.surpriseTurn.partnerChatKo], [rp.surpriseTurn.partnerRomance, rp.surpriseTurn.partnerRomanceKo]);
+      pairs.push([rp.closingChat, rp.closingChatKo], [rp.closingRomance, rp.closingRomanceKo]);
+    }
+    const hit = pairs.find(([es, ko]) => es && ko && formatText(es) === text);
+    return hit ? formatText(hit[1]) : '';
+  }
+
+  function isKoOpen(key) {
+    return Boolean(ui.loop && ui.loop.koOpen && ui.loop.koOpen[key]);
+  }
+
+  // Renders the "번역 보기" toggle button plus (when open) the Korean line underneath. Hidden by default.
+  function renderKoToggle(key, ko) {
+    if (!ko) return '';
+    const open = isKoOpen(key);
+    const panelId = 'ko_' + String(key).replace(/[^a-zA-Z0-9_-]/g, '_');
+    return `
+      <button type="button" class="ko-toggle-btn" data-action="toggle-ko" data-ko-key="${esc(key)}" aria-expanded="${open ? 'true' : 'false'}" aria-controls="${panelId}">
+        🇰🇷 ${open ? '번역 접기' : '번역 보기'}
+      </button>
+      ${open ? `<div class="ko-reveal" id="${panelId}" role="note">${esc(ko)}</div>` : ''}
+    `;
   }
 
   function dayIcon(dayObj) {
@@ -17851,8 +18286,10 @@ body.theme-chat .listen-sub-row.is-speaking {
     } else if (step.id === 'roleplay') {
       if (ui.loop.rpHistory.length === 0) {
         const t0 = dayObj.roleplay.turns[0];
-        const line = effectiveConcept() === 'romance' ? formatText(t0.partnerRomance) : formatText(t0.partnerChat);
-        ui.loop.rpHistory.push({ who: 'partner', text: line });
+        const isRom0 = effectiveConcept() === 'romance';
+        const line = isRom0 ? formatText(t0.partnerRomance) : formatText(t0.partnerChat);
+        const lineKo = formatText(isRom0 ? t0.partnerRomanceKo : t0.partnerChatKo);
+        ui.loop.rpHistory.push({ who: 'partner', text: line, ko: lineKo });
         persistActiveSession();
         setTimeout(() => { if (ui.view === 'loop' && ui.loop && ui.loop.steps[ui.loop.stepIndex].id === 'roleplay') tts.speak(line); }, 250);
       }
@@ -18291,7 +18728,7 @@ body.theme-chat .listen-sub-row.is-speaking {
     ui.loop.rpWrongMsg = '';
     ui.loop.rpTriedWrongIdxs = [];
     ui.loop.rpShowHint = false;
-    ui.loop.rpHistory.push({ who: 'user', text: formatText(opt.es) });
+    ui.loop.rpHistory.push({ who: 'user', text: formatText(opt.es), ko: formatText(opt.ko) });
     ui.loop.rpBranch = opt.branch;
     ui.loop.correctStreak = (ui.loop.correctStreak || 0) + 1;
     state.progress.stats.maxCombo = Math.max(state.progress.stats.maxCombo || 0, ui.loop.correctStreak);
@@ -18310,7 +18747,8 @@ body.theme-chat .listen-sub-row.is-speaking {
       const closing = effectiveConcept() === 'romance'
         ? formatText(dayObj.roleplay.closingRomance)
         : formatText(dayObj.roleplay.closingChat);
-      ui.loop.rpHistory.push({ who: 'partner', text: closing });
+      const closingKo = formatText(effectiveConcept() === 'romance' ? dayObj.roleplay.closingRomanceKo : dayObj.roleplay.closingChatKo);
+      ui.loop.rpHistory.push({ who: 'partner', text: closing, ko: closingKo });
       ui.loop.rpFinished = true;
       persistActiveSession();
       render();
@@ -18329,8 +18767,9 @@ body.theme-chat .listen-sub-row.is-speaking {
 
       ui.loop.rpTurnIdx += 1;
       const nextTurn = dayObj.roleplay.turns[ui.loop.rpTurnIdx];
-      const nextLine = formatText(nextTurn.partnerByBranch[opt.branch] || Object.values(nextTurn.partnerByBranch)[0]);
-      ui.loop.rpHistory.push({ who: 'partner', text: nextLine });
+      const nextPair = pickBranchPair(nextTurn, opt.branch);
+      const nextLine = formatText(nextPair.es);
+      ui.loop.rpHistory.push({ who: 'partner', text: nextLine, ko: formatText(nextPair.ko) });
       persistActiveSession();
       render();
       tts.speak(nextLine);
@@ -18345,7 +18784,8 @@ body.theme-chat .listen-sub-row.is-speaking {
       const surpriseLine = effectiveConcept() === 'romance'
         ? formatText(st.partnerRomance)
         : formatText(st.partnerChat);
-      ui.loop.rpHistory.push({ who: 'partner', text: surpriseLine, isSurprise: true });
+      const surpriseKo = formatText(effectiveConcept() === 'romance' ? st.partnerRomanceKo : st.partnerChatKo);
+      ui.loop.rpHistory.push({ who: 'partner', text: surpriseLine, ko: surpriseKo, isSurprise: true });
       persistActiveSession();
       showToast('⚡ 돌발 질문 등장! 맞히면 보너스 +15 XP!', 'good');
       render();
@@ -18358,7 +18798,8 @@ body.theme-chat .listen-sub-row.is-speaking {
       const closing = effectiveConcept() === 'romance'
         ? formatText(dayObj.roleplay.closingRomance)
         : formatText(dayObj.roleplay.closingChat);
-      ui.loop.rpHistory.push({ who: 'partner', text: closing });
+      const closingKo = formatText(effectiveConcept() === 'romance' ? dayObj.roleplay.closingRomanceKo : dayObj.roleplay.closingChatKo);
+      ui.loop.rpHistory.push({ who: 'partner', text: closing, ko: closingKo });
       ui.loop.rpFinished = true;
       persistActiveSession();
       render();
@@ -20045,7 +20486,7 @@ body.theme-chat .listen-sub-row.is-speaking {
                   <div class="row-between" style="align-items:flex-start; gap:8px;">
                     <div class="grow">
                       <div class="title-sm" style="color:#fff;">${renderSentenceText(esFormatted, { uid, chunks: true })}</div>
-                      <div class="dim" style="margin-top:2px;">${esc(formatText(l.ko))}</div>
+                      ${renderKoToggle(`listen_ko_${dayObj.day}_${effectiveConcept()}_${lIdx}`, formatText(l.ko))}
                     </div>
                     <button class="icon-btn" data-action="speak-text" data-text="${esc(esFormatted)}" aria-label="이 문장 듣기">🔊</button>
                   </div>
@@ -20337,17 +20778,20 @@ body.theme-chat .listen-sub-row.is-speaking {
         <div class="chat-log" id="rp-chat-log">
           ${loop.rpHistory.map((m, mIdx) => {
             const uid = `rp_${dayObj.day}_${mIdx}`;
+            const mKo = m.ko || findRoleplayKo(dayObj, m.text, m.who);
             return m.who === 'partner' ? `
               <div class="bubble bubble-partner" style="${m.isSurprise ? 'border-color:rgba(251,191,36,0.65); background:rgba(245,158,11,0.14);' : ''}">
                 <div class="row-between" style="align-items:flex-start; gap:8px;">
                   <div class="grow">${m.isSurprise ? '⚡ ' : ''}${renderSentenceText(m.text, { uid, chunks: true })}</div>
                   <button type="button" class="mini-speak-btn" data-action="speak-text" data-text="${esc(m.text)}" aria-label="상대 대사 다시 듣기: ${esc(m.text)}">🔊</button>
                 </div>
+                ${renderKoToggle(`rp_h_${dayObj.day}_${mIdx}`, mKo)}
                 ${renderVocabDetailsBlock(m.text, uid, { compactBar: true })}
               </div>
             ` : `
               <div class="bubble bubble-user">
                 ✓ ${esc(m.text)}
+                ${renderKoToggle(`rp_h_${dayObj.day}_${mIdx}`, mKo)}
               </div>
             `;
           }).join('')}
@@ -20372,11 +20816,14 @@ body.theme-chat .listen-sub-row.is-speaking {
             ${turn.options.map((rawOpt, idx) => {
               const opt = resolveRoleplayOption(rawOpt);
               const wasWrong = triedWrong.includes(idx);
+              const optKey = `rp_o_${dayObj.day}_${isSurprise ? 's' : loop.rpTurnIdx}_${idx}`;
               return `
-              <button class="option-btn ${wasWrong ? 'wrong' : ''}" data-action="rp-choose" data-idx="${idx}">
-                <span class="title-sm" style="color:#fff;">${wasWrong ? '✗ ' : ''}${esc(formatText(opt.es))}</span>
-                <span class="dim">${esc(formatText(opt.ko))}</span>
-              </button>
+              <div class="rp-option-wrap">
+                <button class="option-btn ${wasWrong ? 'wrong' : ''}" data-action="rp-choose" data-idx="${idx}">
+                  <span class="title-sm" style="color:#fff;">${wasWrong ? '✗ ' : ''}${esc(formatText(opt.es))}</span>
+                </button>
+                ${renderKoToggle(optKey, formatText(opt.ko))}
+              </div>
               `;
             }).join('')}
           </div>
@@ -21909,6 +22356,17 @@ body.theme-chat .listen-sub-row.is-speaking {
       }
 
       // Step 4: Roleplay
+      case 'toggle-ko': {
+        if (ui.loop) {
+          const koKey = btn.dataset.koKey;
+          if (koKey) {
+            if (!ui.loop.koOpen || typeof ui.loop.koOpen !== 'object') ui.loop.koOpen = {};
+            ui.loop.koOpen[koKey] = !ui.loop.koOpen[koKey];
+            render();
+          }
+        }
+        break;
+      }
       case 'rp-toggle-hint': {
         if (ui.loop) {
           ui.loop.rpShowHint = !ui.loop.rpShowHint;
