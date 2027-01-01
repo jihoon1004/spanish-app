@@ -1112,6 +1112,16 @@ select.glass-select option {
 
 body.theme-chat .filter-chip.active { color: #ffffff; }
 
+/* Phrase-chunk (breath group) coloring — 4-color cycle tuned for dark bg */
+.pchunk { border-radius: 4px; transition: color 0.14s ease; }
+.pchunk.pc0 { color: #7dd3fc; }
+.pchunk.pc1 { color: #fcd34d; }
+.pchunk.pc2 { color: #86efac; }
+.pchunk.pc3 { color: #f9a8d4; }
+.pchunk .highlight-filler { color: inherit; }
+.pchunk .vocab-word.active { color: #fef08a; }
+.pchunk-legend { font-weight: 800; }
+
 .highlight-filler {
   color: #e9d5ff;
   text-decoration: underline;
@@ -2037,7 +2047,7 @@ body.theme-chat .listen-sub-row.is-speaking {
   'use strict';
 
   const STORAGE_KEY = 'hola_es_mvp_v1';
-  const APP_VERSION = '1.2.0';
+  const APP_VERSION = '1.2.1';
   const SW_UPDATED_FLAG_KEY = 'hola_es_sw_updated_v1';
   const SW_SEEN_VERSION_KEY = 'hola_es_seen_version_v1';
 
@@ -12228,7 +12238,8 @@ body.theme-chat .listen-sub-row.is-speaking {
         levelPref: 'auto', // 'auto' | 'beginner' | 'intermediate' | 'advanced'
         placement: null, // { completed, listenScore, speakScore, totalScore, recommendedMode, chosenMode, takenAt }
         soundEnabled: true,
-        hapticEnabled: true
+        hapticEnabled: true,
+        chunkColors: true // phrase-chunk color display (breath groups)
       },
       progress: {
         completedDays: [],
@@ -12289,6 +12300,7 @@ body.theme-chat .listen-sub-row.is-speaking {
     merged.progress.streak = merged.progress.totalActiveDays;
     if (typeof merged.profile.soundEnabled !== 'boolean') merged.profile.soundEnabled = true;
     if (typeof merged.profile.hapticEnabled !== 'boolean') merged.profile.hapticEnabled = true;
+    if (typeof merged.profile.chunkColors !== 'boolean') merged.profile.chunkColors = true;
     // Enforce 10s safety guardrail on load/import
     if (merged.profile.age === '10s' && merged.profile.concept === 'romance') {
       merged.profile.concept = 'chat';
@@ -15751,8 +15763,80 @@ body.theme-chat .listen-sub-row.is-speaking {
   }
   attachVocabMetadata();
 
+  // ── Phrase-chunk (breath group) splitter ──
+  // Hard breaks at punctuation and before ¿/¡; soft breaks before conjunctions, subordinating
+  // "que" and prepositions, with minimum-length guards so tight units (voy a, tengo que,
+  // café con leche) are not over-split. Returns substrings that concatenate back to the input.
+  const CHUNK_CONJ = new Set(['y', 'e', 'o', 'u', 'pero', 'porque', 'aunque', 'cuando', 'si', 'mientras', 'donde', 'ni', 'pues', 'entonces', 'sino', 'como']);
+  const CHUNK_PREP_STRONG = new Set(['para', 'por', 'con', 'sin', 'desde', 'hasta', 'sobre', 'entre', 'hacia', 'según', 'contra', 'durante', 'en']);
+  const CHUNK_PREP_WEAK = new Set(['a', 'al', 'de', 'del']);
+  const CHUNK_QUE_BINDERS = new Set(['tengo', 'tienes', 'tiene', 'tenemos', 'tenéis', 'tienen', 'tener', 'tenía', 'tuve', 'hay', 'había', 'lo', 'más', 'menos', 'ya', 'así', 'antes', 'después', 'es', 'creo', 'dice', 'digo', 'parece', 'ojalá']);
+  // Fixed expressions that must not be split at their inner conjunction/preposition.
+  const CHUNK_FIXED_PAIRS = new Set(['con leche', 'y media', 'y medio', 'y cuarto', 'de vez', 'en cuando', 'por ciento']);
+  const CHUNK_HARD_END_RE = /[,;:.!?…)\]"»]$/;
+  function chunkWordKey(tok) {
+    return String(tok).toLowerCase().replace(/^[¿¡"«(\[]+/, '').replace(/[,;:.!?…)\]"»]+$/, '');
+  }
+  function splitPhraseChunks(raw) {
+    const text = String(raw || '');
+    const lead = (text.match(/^\s*/) || [''])[0];
+    const parts = text.slice(lead.length).split(/(\s+)/);
+    const words = [];
+    for (let i = 0; i < parts.length; i += 2) {
+      if (parts[i] === '') continue;
+      words.push({ tok: parts[i], ws: parts[i + 1] || '' });
+    }
+    if (words.length <= 2) return [text];
+    const chunks = [];
+    let cur = [];
+    const push = (hard) => { if (cur.length) { chunks.push({ w: cur, hard }); cur = []; } };
+    words.forEach((wd, idx) => {
+      const key = chunkWordKey(wd.tok);
+      const prevKey = cur.length ? chunkWordKey(cur[cur.length - 1].tok) : '';
+      const wordsLeft = words.length - idx;
+      let brk = false;
+      const nextKey = idx + 1 < words.length ? chunkWordKey(words[idx + 1].tok) : '';
+      const fixedPair = CHUNK_FIXED_PAIRS.has(key + ' ' + nextKey) || CHUNK_FIXED_PAIRS.has(prevKey + ' ' + key);
+      if (cur.length && /^[¿¡]/.test(wd.tok)) brk = true;
+      else if (cur.length >= 2 && wordsLeft >= 2 && !fixedPair) {
+        if (CHUNK_CONJ.has(key)) brk = true;
+        else if (key === 'que' && !CHUNK_QUE_BINDERS.has(prevKey)) brk = true;
+        else if (CHUNK_PREP_STRONG.has(key)) brk = true;
+        else if (CHUNK_PREP_WEAK.has(key) && cur.length >= 3) brk = true;
+      }
+      if (brk) push(false);
+      cur.push(wd);
+      if (CHUNK_HARD_END_RE.test(wd.tok)) push(true);
+    });
+    push(true);
+    // Merge one-word soft islands into a neighbour (punctuation-closed chunks stay intact).
+    const merged = [];
+    chunks.forEach(c => {
+      const last = merged[merged.length - 1];
+      if (last && !last.hard && (last.w.length === 1 || c.w.length === 1)) {
+        last.w = last.w.concat(c.w);
+        last.hard = c.hard;
+      } else {
+        merged.push({ w: c.w.slice(), hard: c.hard });
+      }
+    });
+    return merged.map((c, ci) => (ci === 0 ? lead : '') + c.w.map(x => x.tok + x.ws).join(''));
+  }
+  function chunkColorsEnabled() {
+    return !(typeof state !== 'undefined' && state && state.profile && state.profile.chunkColors === false);
+  }
+
   function renderSentenceText(esText, opts) {
     const raw = formatText(esText || '');
+    if (opts && opts.chunks && !opts._inChunk && chunkColorsEnabled()) {
+      const inner = Object.assign({}, opts, { _inChunk: true });
+      return splitPhraseChunks(raw).map((seg, i) => {
+        const m = seg.match(/^(\s*)([\s\S]*?)(\s*)$/);
+        return esc(m[1]) + '<span class="pchunk pc' + (i % 4) + '" data-chunk="' + i + '">'
+          + renderSentenceText(m[2], inner) + '</span>' + esc(m[3]);
+      }).join('');
+    }
+    if (opts && opts._noVocab) return esc(raw);
     const uid = (opts && opts.uid) || 'v';
     const filler = (opts && opts.filler) ? String(opts.filler).toLowerCase() : '';
     const fillerParts = filler ? filler.split(/\s+/).filter(Boolean) : [];
@@ -19497,7 +19581,7 @@ body.theme-chat .listen-sub-row.is-speaking {
               </div>
               <div class="row-between" style="align-items:flex-start; gap:8px;">
                 <div class="grow">
-                  <div class="es-mid">${renderSentenceText(it.es, { uid: 'lib_' + it.id, filler: it.filler })}</div>
+                  <div class="es-mid">${renderSentenceText(it.es, { uid: 'lib_' + it.id, filler: it.filler, chunks: true })}</div>
                   <div class="muted" style="margin-top:3px;">${esc(it.ko)}</div>
                 </div>
                 <button class="icon-btn" data-action="speak-text" data-text="${esc(it.es)}" aria-label="발음 듣기">🔊</button>
@@ -19960,7 +20044,7 @@ body.theme-chat .listen-sub-row.is-speaking {
                 <div class="listen-sub-row ${loop.listenPlaying && loop.listenLineIdx === lIdx ? 'is-speaking' : ''}" data-listen-line="${lIdx}">
                   <div class="row-between" style="align-items:flex-start; gap:8px;">
                     <div class="grow">
-                      <div class="title-sm" style="color:#fff;">${renderSentenceText(esFormatted, { uid })}</div>
+                      <div class="title-sm" style="color:#fff;">${renderSentenceText(esFormatted, { uid, chunks: true })}</div>
                       <div class="dim" style="margin-top:2px;">${esc(formatText(l.ko))}</div>
                     </div>
                     <button class="icon-btn" data-action="speak-text" data-text="${esc(esFormatted)}" aria-label="이 문장 듣기">🔊</button>
@@ -20034,7 +20118,7 @@ body.theme-chat .listen-sub-row.is-speaking {
         ${renderMetaPills(item)}
 
         <div class="col" style="gap:6px; padding:8px 0;">
-          <div class="es-big">${renderSentenceText(item.es, { uid: 'shadow_' + item.id, filler: item.filler })}</div>
+          <div class="es-big">${renderSentenceText(item.es, { uid: 'shadow_' + item.id, filler: item.filler, chunks: true })}</div>
           <div class="muted">${esc(item.ko)}</div>
         </div>
         ${renderVocabDetailsBlock(item.es, 'shadow_' + item.id)}
@@ -20193,7 +20277,7 @@ body.theme-chat .listen-sub-row.is-speaking {
         ` : `
           <div class="divider"></div>
           <div class="col" style="gap:8px; width:100%;">
-            <div class="es-big">${renderSentenceText(item.es, { uid: 'recall_' + item.id, filler: item.filler })}</div>
+            <div class="es-big">${renderSentenceText(item.es, { uid: 'recall_' + item.id, filler: item.filler, chunks: true })}</div>
             ${renderMetaPills(item)}
             ${renderVocabDetailsBlock(item.es, 'recall_' + item.id)}
             <div class="tip-box" style="text-align:left;">💡 ${esc(item.note)}</div>
@@ -20256,7 +20340,7 @@ body.theme-chat .listen-sub-row.is-speaking {
             return m.who === 'partner' ? `
               <div class="bubble bubble-partner" style="${m.isSurprise ? 'border-color:rgba(251,191,36,0.65); background:rgba(245,158,11,0.14);' : ''}">
                 <div class="row-between" style="align-items:flex-start; gap:8px;">
-                  <div class="grow">${m.isSurprise ? '⚡ ' : ''}${renderSentenceText(m.text, { uid })}</div>
+                  <div class="grow">${m.isSurprise ? '⚡ ' : ''}${renderSentenceText(m.text, { uid, chunks: true })}</div>
                   <button type="button" class="mini-speak-btn" data-action="speak-text" data-text="${esc(m.text)}" aria-label="상대 대사 다시 듣기: ${esc(m.text)}">🔊</button>
                 </div>
                 ${renderVocabDetailsBlock(m.text, uid, { compactBar: true })}
@@ -20654,6 +20738,17 @@ body.theme-chat .listen-sub-row.is-speaking {
               <div class="dim">듣기 + 대답하기 + SRS만 진행</div>
             </div>
             <button class="switch ${prof.compactMode ? 'on' : ''}" data-action="toggle-compact" role="switch" aria-checked="${Boolean(prof.compactMode)}" aria-label="축소 모드 (10분)"></button>
+          </div>
+
+          <div class="row-between" style="padding:8px 0;">
+            <div>
+              <div class="title-sm">발음 덩어리 컬러 표시</div>
+              <div class="dim">끊어 읽을 의미 덩어리마다 색을 번갈아 표시 (섀도잉·듣기 자막·대답 정답·롤플레이·보관함)</div>
+              <div class="dim" style="margin-top:4px;">예시: ${prof.chunkColors !== false
+                ? `<span class="pchunk-legend" data-testid="chunk-color-demo">${renderSentenceText('Me gustaría un café con leche, por favor.', { uid: 'chunk_demo', chunks: true, _noVocab: true })}</span>`
+                : 'Me gustaría un café con leche, por favor.'}</div>
+            </div>
+            <button class="switch ${prof.chunkColors !== false ? 'on' : ''}" data-action="toggle-chunk-colors" role="switch" aria-checked="${prof.chunkColors !== false}" aria-label="발음 덩어리 컬러 표시"></button>
           </div>
 
           <div class="row-between" style="padding:8px 0;">
@@ -21186,6 +21281,13 @@ body.theme-chat .listen-sub-row.is-speaking {
         saveState();
         if (state.profile.soundEnabled) soundFx.playCorrect();
         showToast(state.profile.soundEnabled ? '🔔 효과음 ON' : '🔇 효과음 OFF');
+        render();
+        break;
+      }
+      case 'toggle-chunk-colors': {
+        state.profile.chunkColors = state.profile.chunkColors === false;
+        saveState();
+        showToast(state.profile.chunkColors ? '🎨 발음 덩어리 컬러 ON' : '발음 덩어리 컬러 OFF');
         render();
         break;
       }
