@@ -2017,6 +2017,21 @@ body.theme-chat .listen-sub-row.is-speaking {
   flex-shrink: 0;
   vertical-align: middle;
 }
+/* Roleplay bubble: 28px icon sat next to tappable vocab words, so near-miss taps opened vocab
+   instead of playing. Enlarge the visible button and extend the hit area to 44px. */
+.mini-speak-btn.rp-speak-btn {
+  position: relative;
+  width: 34px;
+  height: 34px;
+  font-size: 0.95rem;
+}
+.mini-speak-btn.rp-speak-btn::before {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  border-radius: 999px;
+}
+.rp-bubble-tap { cursor: pointer; }
 /* Korean translation toggle (roleplay bubbles, options, listening subtitles) */
 .ko-toggle-btn {
   display: inline-flex;
@@ -2096,7 +2111,7 @@ body.theme-chat .listen-sub-row.is-speaking {
   'use strict';
 
   const STORAGE_KEY = 'hola_es_mvp_v1';
-  const APP_VERSION = '1.2.2';
+  const APP_VERSION = '1.2.3';
   const SW_UPDATED_FLAG_KEY = 'hola_es_sw_updated_v1';
   const SW_SEEN_VERSION_KEY = 'hola_es_seen_version_v1';
 
@@ -16911,6 +16926,14 @@ body.theme-chat .listen-sub-row.is-speaking {
       const clean = formatText(text);
       if (!clean) return false;
 
+      // Chrome/iOS can leave the engine paused (backgrounding, long sessions): every speak() is then silent.
+      // Runs synchronously inside the tap, before any await.
+      try {
+        if (window.speechSynthesis.paused && typeof window.speechSynthesis.resume === 'function') {
+          window.speechSynthesis.resume();
+        }
+      } catch (e) {}
+
       // Minimize speechSynthesis.cancel() calls: only cancel if engine is actually active
       const needCancel = Boolean(window.speechSynthesis.speaking || window.speechSynthesis.pending || this._utteranceActive);
       if (needCancel || this.speaking || this.preparing || this.pauseTimer) {
@@ -20782,8 +20805,8 @@ body.theme-chat .listen-sub-row.is-speaking {
             return m.who === 'partner' ? `
               <div class="bubble bubble-partner" style="${m.isSurprise ? 'border-color:rgba(251,191,36,0.65); background:rgba(245,158,11,0.14);' : ''}">
                 <div class="row-between" style="align-items:flex-start; gap:8px;">
-                  <div class="grow">${m.isSurprise ? '⚡ ' : ''}${renderSentenceText(m.text, { uid, chunks: true })}</div>
-                  <button type="button" class="mini-speak-btn" data-action="speak-text" data-text="${esc(m.text)}" aria-label="상대 대사 다시 듣기: ${esc(m.text)}">🔊</button>
+                  <div class="grow rp-bubble-tap" data-action="speak-bubble" data-text="${esc(m.text)}">${m.isSurprise ? '⚡ ' : ''}${renderSentenceText(m.text, { uid, chunks: true })}</div>
+                  <button type="button" class="mini-speak-btn rp-speak-btn" data-action="speak-text" data-text="${esc(m.text)}" aria-label="상대 대사 다시 듣기: ${esc(m.text)}">🔊</button>
                 </div>
                 ${renderKoToggle(`rp_h_${dayObj.day}_${mIdx}`, mKo)}
                 ${renderVocabDetailsBlock(m.text, uid, { compactBar: true })}
@@ -21957,6 +21980,8 @@ body.theme-chat .listen-sub-row.is-speaking {
       }
 
       // Audio quick speak
+      // 'speak-bubble': tap on roleplay bubble text (non-vocab area) replays the line, as the on-screen hint promises.
+      case 'speak-bubble':
       case 'speak-text': {
         if (ui.loop && ui.loop.listenPlaying) {
           ui.loop.listenPlayToken = (ui.loop.listenPlayToken || 0) + 1;
