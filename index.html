@@ -1606,6 +1606,232 @@ body.theme-chat .episode-card.unlocked {
   border: 2px solid rgba(251, 191, 36, 0.65);
   box-shadow: 0 0 28px rgba(251, 191, 36, 0.32);
 }
+
+/* =========================================================================
+   USER LEVEL SELECTOR, HOME FOLDS, GRADUATE MODE & INTERACTIVE VOCAB
+   ========================================================================= */
+.level-selector-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+.level-sel-btn {
+  min-height: 40px;
+  padding: 7px 6px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  transition: all 0.16s ease;
+}
+.level-sel-btn.active {
+  color: #fff;
+  border-color: var(--accent);
+  background: rgba(255, 107, 107, 0.2);
+  box-shadow: 0 0 0 1px rgba(255, 107, 107, 0.25);
+}
+body.theme-chat .level-sel-btn.active {
+  border-color: var(--accent);
+  background: rgba(56, 189, 248, 0.2);
+  box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.25);
+}
+.level-sel-btn.active.tier-beginner {
+  border-color: rgba(34, 197, 94, 0.65);
+  background: rgba(34, 197, 94, 0.2);
+  color: #bbf7d0;
+}
+.level-sel-btn.active.tier-intermediate {
+  border-color: rgba(56, 189, 248, 0.65);
+  background: rgba(56, 189, 248, 0.2);
+  color: #bae6fd;
+}
+.level-sel-btn.active.tier-advanced {
+  border-color: rgba(249, 115, 22, 0.65);
+  background: rgba(249, 115, 22, 0.22);
+  color: #fed7aa;
+}
+
+.home-fold-card {
+  padding: 0;
+  overflow: hidden;
+}
+.home-fold-btn {
+  width: 100%;
+  min-height: 50px;
+  padding: 13px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: transparent;
+  color: var(--text);
+  text-align: left;
+  font-weight: 800;
+}
+.home-fold-chev {
+  font-size: 0.9rem;
+  color: var(--text-dim);
+  transition: transform 0.2s ease;
+}
+.home-fold-btn[aria-expanded="true"] .home-fold-chev {
+  transform: rotate(180deg);
+}
+.home-fold-body {
+  padding: 0 16px 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+}
+
+.grad-card {
+  border-color: rgba(251, 191, 36, 0.5);
+  background: linear-gradient(160deg, rgba(251, 191, 36, 0.14), rgba(168, 85, 247, 0.12));
+}
+.expansion-card {
+  border-color: rgba(56, 189, 248, 0.42);
+  background: linear-gradient(160deg, rgba(56, 189, 248, 0.1), rgba(99, 102, 241, 0.08));
+}
+.expansion-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 7px;
+}
+.expansion-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 11px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border);
+  font-size: 0.82rem;
+}
+
+/* Interactive tappable vocabulary words */
+.vocab-word {
+  display: inline;
+  cursor: pointer;
+  border-bottom: 1.5px dotted rgba(255, 255, 255, 0.42);
+  border-radius: 4px;
+  padding: 0 1px;
+  transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+}
+.vocab-word:hover,
+.vocab-word:focus-visible {
+  background: rgba(251, 191, 36, 0.2);
+  border-bottom-color: rgba(251, 191, 36, 0.85);
+  outline: none;
+}
+.vocab-word.active {
+  background: rgba(251, 191, 36, 0.28);
+  color: #fef08a;
+  border-bottom: 2px solid #fbbf24;
+  padding: 1px 3px;
+}
+.vocab-panel {
+  margin-top: 8px;
+  padding: 11px 13px;
+  border-radius: 13px;
+  background: rgba(15, 23, 42, 0.82);
+  border: 1px solid rgba(251, 191, 36, 0.45);
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  animation: reactionPop 0.2s ease;
+}
+.vocab-pos-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  background: rgba(168, 85, 247, 0.22);
+  border: 1px solid rgba(168, 85, 247, 0.48);
+  color: #e9d5ff;
+}
+.vocab-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+.vocab-toggle-all {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  min-height: 30px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.vocab-toggle-all.open {
+  background: rgba(251, 191, 36, 0.16);
+  border-color: rgba(251, 191, 36, 0.48);
+  color: #fde68a;
+}
+.vocab-all-list {
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  text-align: left;
+}
+.vocab-item-card {
+  padding: 9px 11px;
+  border-radius: 11px;
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.listen-sub-row {
+  padding: 11px 13px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: border-color 0.18s ease, background 0.18s ease;
+}
+.listen-sub-row.is-speaking {
+  border-color: var(--accent);
+  background: rgba(255, 107, 107, 0.14);
+}
+body.theme-chat .listen-sub-row.is-speaking {
+  border-color: var(--accent);
+  background: rgba(56, 189, 248, 0.14);
+}
+.mini-speak-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  font-size: 0.82rem;
+  flex-shrink: 0;
+  vertical-align: middle;
+}
 </style>
 </head>
 <body>
@@ -2839,13 +3065,67 @@ body.theme-chat .episode-card.unlocked {
     advanced: DAILY_EXPRESSION_POOL.filter(c => getLevelMeta(c.level).tier === 'advanced').length
   };
 
+  const LEVEL_PREF_OPTIONS = [
+    { id: 'auto', label: '자동', short: '🎯 자동', emoji: '🎯', desc: '초급→중급→고급 순서' },
+    { id: 'beginner', label: '초급(A1)', short: '🌱 초급', emoji: '🌱', desc: '기초 A1 표현 중심' },
+    { id: 'intermediate', label: '중급(A2)', short: '🌿 중급', emoji: '🌿', desc: '실전 A2 표현 중심' },
+    { id: 'advanced', label: '고급(B1)', short: '🔥 고급', emoji: '🔥', desc: '심화 B1 표현 중심' }
+  ];
+
+  const A1_EXPANSION_PREVIEW = [
+    { day: 8, icon: '🏥', title: '병원·약국 응급 표현', sample: 'Me duele la cabeza / ¿Tiene algo para...?' },
+    { day: 9, icon: '🏨', title: '숙소·호텔 체크인 & 요청', sample: 'Tengo una reserva / ¿A qué hora es el desayuno?' },
+    { day: 10, icon: '🚆', title: '기차·대중교통 표 예매', sample: 'Un billete de ida y vuelta a Sevilla' },
+    { day: 11, icon: '🎨', title: '취미·하루 일과 이야기', sample: 'Suelo correr por la mañana / Hoy he ido al gimnasio' },
+    { day: 12, icon: '💭', title: '감정·의견 자연스럽게 말하기', sample: 'Creo que sí / ¡Qué pena! / Me parece buena idea' },
+    { day: 13, icon: '📱', title: '메신저·전화로 약속 조율', sample: '¿Podemos cambiarlo para el jueves?' },
+    { day: 14, icon: '🧳', title: '마드리드 친구와 1박2일 여행', sample: '¿Reservamos el tren con antelación?' }
+  ];
+
+  function getLevelPref() {
+    const raw = state && state.profile && state.profile.levelPref;
+    if (raw === 'beginner' || raw === 'intermediate' || raw === 'advanced') return raw;
+    return 'auto';
+  }
+
+  function getLevelPrefMeta(pref) {
+    const id = pref || getLevelPref();
+    return LEVEL_PREF_OPTIONS.find(o => o.id === id) || LEVEL_PREF_OPTIONS[0];
+  }
+
+  function isGraduatedMode() {
+    return Boolean(state && state.progress && Array.isArray(state.progress.completedDays) && state.progress.completedDays.length >= 7);
+  }
+
+  function renderLevelPrefSelector() {
+    const cur = getLevelPref();
+    return `
+      <div class="level-selector-row" role="group" aria-label="학습 레벨 선택" data-section="level-selector">
+        ${LEVEL_PREF_OPTIONS.map(opt => `
+          <button class="level-sel-btn ${cur === opt.id ? 'active tier-' + opt.id : ''}" data-action="set-level-pref" data-val="${opt.id}" aria-pressed="${cur === opt.id}">
+            <span>${opt.short}</span>
+          </button>
+        `).join('')}
+      </div>
+    `;
+  }
+
   function getEpochDay(dateObj) {
     const d = dateObj || new Date();
     return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000);
   }
 
-  function getDailyExpressionIndex(dateObj, startKey) {
-    const len = DAILY_EXPRESSION_POOL.length || 1;
+  function getDailyExpressionPoolForPref(pref) {
+    const p = pref || getLevelPref();
+    if (p === 'beginner' || p === 'intermediate' || p === 'advanced') {
+      const sub = DAILY_EXPRESSION_POOL.filter(c => getLevelMeta(c.level).tier === p);
+      if (sub.length > 0) return sub;
+    }
+    return DAILY_EXPRESSION_POOL;
+  }
+
+  function getDailyExpressionIndex(dateObj, startKey, poolLen) {
+    const len = poolLen || DAILY_EXPRESSION_POOL.length || 1;
     if (startKey) {
       const parts = String(startKey).split('-').map(Number);
       if (parts.length === 3 && parts[0] && parts[1] && parts[2]) {
@@ -2858,14 +3138,17 @@ body.theme-chat .episode-card.unlocked {
   }
 
   function getDailyExpressionInfo(dateObj) {
+    const pref = getLevelPref();
+    const pool = getDailyExpressionPoolForPref(pref);
     const startKey = (state && state.progress && state.progress.dailyStartDate) || getTodayKey();
-    const idx = getDailyExpressionIndex(dateObj, startKey);
-    const raw = DAILY_EXPRESSION_POOL[idx] || ALL_CHUNKS[0];
+    const idx = getDailyExpressionIndex(dateObj, startKey, pool.length);
+    const raw = pool[idx] || DAILY_EXPRESSION_POOL[0] || ALL_CHUNKS[0];
     const item = resolveChunk(raw);
     const lvl = getLevelMeta(item.level);
     return {
       index: idx,
-      total: DAILY_EXPRESSION_POOL.length,
+      total: pool.length,
+      levelPref: pref,
       item,
       levelMeta: lvl,
       done: Boolean(state && state.progress && state.progress.dailyExprDone && state.progress.dailyExprDone[getTodayKey()])
@@ -3251,6 +3534,7 @@ body.theme-chat .episode-card.unlocked {
         speed: 1,
         compactMode: false,
         startMode: 'basic', // 'basic' (A1, 5s) | 'fast' (High A1/A2, 4s, skip known)
+        levelPref: 'auto', // 'auto' | 'beginner' | 'intermediate' | 'advanced'
         placement: null, // { completed, listenScore, speakScore, totalScore, recommendedMode, chosenMode, takenAt }
         soundEnabled: true,
         hapticEnabled: true
@@ -3323,6 +3607,9 @@ body.theme-chat .episode-card.unlocked {
     }
     if (merged.profile.startMode !== 'fast' && merged.profile.startMode !== 'basic') {
       merged.profile.startMode = 'basic';
+    }
+    if (!['auto', 'beginner', 'intermediate', 'advanced'].includes(merged.profile.levelPref)) {
+      merged.profile.levelPref = 'auto';
     }
     return merged;
   }
@@ -3732,6 +4019,839 @@ body.theme-chat .episode-card.unlocked {
   }
 
   // =========================================================================
+  // VOCABULARY LEXICON & INTERACTIVE TAP-TO-EXPAND EXPLANATIONS
+  // Every example sentence word mapped to [한국어 뜻, 품사, 활용·쓰임 설명]
+  // =========================================================================
+  const VOCAB_DICT = {
+    "a": ["~에 / ~로", "전치사", "방향·목적지·시간(~시에)을 나타내며, a + el은 al로 축약돼요."],
+    "acabado": ["끝낸 / 마친", "동사(과거분사)", "원형 acabar(끝내다)의 과거분사. haber와 결합해 현재완료(he acabado 등)를 만들어요."],
+    "acabo": ["방금 ~하다 / 끝내다", "동사", "원형 acabar의 현재 1인칭 단수(yo). 'acabo de + 동사원형'은 '방금 막 ~했다'는 필수 표현이에요."],
+    "acabó": ["끝났다", "동사", "원형 acabar(끝나다)의 단순과거 3인칭 단수(él/ella). 'se acabó'는 '다 떨어졌다/끝났다'는 뜻이에요."],
+    "acaso": ["혹시 / 만일", "부사", "'por si acaso(혹시 모르니까)' 숙어로 자주 쓰여요."],
+    "aceitunas": ["올리브", "명사", "여성 명사 la aceituna의 복수형. 스페인 바에서 기본 타파스로 자주 나와요."],
+    "acogedora": ["아늑한 / 포근한", "형용사", "acogedor(아늑한)의 여성 단수형. 카페·방·식당 분위기를 묘사할 때 써요."],
+    "acompaño": ["데려다주다 / 동행하다", "동사", "원형 acompañar(동행하다)의 현재 1인칭 단수(yo). 'Te acompaño(내가 같이 가줄게)'로 써요."],
+    "agua": ["물", "명사", "여성 명사지만 강세 a로 시작해 단수에서는 el agua라고 써요(복수 las aguas)."],
+    "ahora": ["지금", "부사", "'ahora mismo(바로 지금)', 'hasta ahora(이따 봐)'처럼 자주 쓰여요."],
+    "ahí": ["거기", "부사", "청자 근처나 눈앞에 보이는 장소를 가리킬 때 써요(aquí-ahí-allí)."],
+    "al": ["~에 / ~로 (a + el)", "전치사+관사", "전치사 a와 남성 정관사 el의 필수 축약형이에요."],
+    "alegro": ["기쁘다", "동사", "재귀동사 alegrarse의 현재 1인칭 단수(yo). 'Me alegro mucho(정말 기뻐)'가 관용 표현이에요."],
+    "alegría": ["기쁨 / 반가움", "명사", "여성 명사(la alegría). '¡Qué alegría!(정말 반갑다/기쁘다!)'로 감탄해요."],
+    "alergia": ["알레르기", "명사", "여성 명사(la alergia). 'tener alergia a ~(에 알레르기가 있다)'로 써요."],
+    "alergias": ["알레르기들", "명사", "la alergia의 복수형. 식당에서 음식 제한을 확인할 때 자주 써요."],
+    "algo": ["무언가 / 조금", "대명사/부사", "'tomar algo(뭐 좀 마시다)', 'algo picante(좀 매운 것)'처럼 활용 폭이 넓어요."],
+    "algodón": ["면 / 코튼", "명사", "남성 명사(el algodón). 'de algodón(면 소재의)'처럼 옷 소재를 말할 때 써요."],
+    "alguna": ["어떤 / 몇몇의", "형용사", "alguno의 여성 단수형. 질문에서 '¿Tienes alguna...?(~가 있니?)'로 써요."],
+    "allí": ["저기 / 거기", "부사", "화자·청자 모두에게서 떨어진 장소를 가리켜요."],
+    "ambiente": ["분위기", "명사", "남성 명사(el ambiente). 'buen ambiente(좋은 분위기)'로 바·동네 분위기를 말해요."],
+    "amigo": ["친구 (남성)", "명사", "남성 명사(el amigo). 여성형은 amiga예요."],
+    "amigos": ["친구들", "명사", "amigo의 복수형. 남녀가 섞여 있어도 남성 복수형 amigos를 써요."],
+    "andalucía": ["안달루시아", "고유명사", "스페인 남부 지방(세비야·그라나다·말라가 등)."],
+    "andando": ["걸어서", "동사(현재분사)", "원형 andar(걷다)의 현재분사. 'ir andando(걸어가다)'로 이동 수단을 말해요."],
+    "andas": ["지내다 / 다니다", "동사", "원형 andar의 현재 2인칭 단수(tú). '¿Cómo andas?(어떻게 지내?)'처럼 안부를 물어요."],
+    "animado": ["활기찬 / 신난", "형용사", "동사 animar의 과거분사형 형용사. 시장·거리·파티가 북적이고 활기찰 때 써요."],
+    "anotado": ["메모한 / 접수된", "형용사", "원형 anotar(적다)의 과거분사. '¡Anotado!(접수 완료/알겠어!)'로 써요."],
+    "antes": ["전에 / 먼저", "부사", "'antes de ~(하기 전에)' 형태로 시간 순서를 말해요."],
+    "apetece": ["~하고 싶다 / 당기다", "동사", "원형 apetecer의 현재 3인칭 단수. gustar처럼 'Me apetece + 명사/동사원형'으로 스페인 본토에서 아주 자주 써요."],
+    "apetezca": ["~하고 싶은 (접속법)", "동사", "원형 apetecer의 접속법 현재 3인칭 단수. 'lo que te apetezca(네가 원하는 건 뭐든)'에 써요."],
+    "aprendiendo": ["배우는 중", "동사(현재분사)", "원형 aprender(배우다)의 현재분사. 'estar aprendiendo(배우고 있다)' 진행형으로 써요."],
+    "apunta": ["적어두다 / 겨누다", "동사", "원형 apuntar의 현재 3인칭 단수 또는 명령형(tú). 메모·추천 장소를 적으라고 할 때 써요."],
+    "apunto": ["참여하다 / 메모하다", "동사", "원형 apuntar(se)의 현재 1인칭 단수(yo). '¡Me apunto!(나도 낄게/콜!)'는 스페인 필수 표현이에요."],
+    "aquí": ["여기", "부사", "화자 바로 근처를 가리켜요. 'por aquí(이쪽으로)'도 자주 써요."],
+    "artesanal": ["수공예의 / 수제의", "형용사", "남성·여성 형태가 같아요. 시장에서 수공예품이나 수제 음식을 말할 때 써요."],
+    "así": ["이렇게 / 그렇게 / 그래서", "부사", "'así que(그래서)', 'así está bien(이대로 괜찮아)'처럼 다양하게 쓰여요."],
+    "atardecer": ["노을 / 해 질 녘", "명사", "남성 명사(el atardecer). 동사로 '해가 지다'라는 뜻도 있어요."],
+    "atasco": ["교통체증", "명사", "남성 명사(el atasco). 'hay atasco(길이 막힌다)'로 써요."],
+    "aunque": ["~이지만 / 비록 ~라도", "접속사", "사실이면 직설법, 가정·양보면 접속법과 함께 써요."],
+    "auténtico": ["진짜의 / 정통의", "형용사", "남성 단수형(여성 auténtica). 'un auténtico madrileño(진짜 마드리드 사람)'처럼 강조해요."],
+    "avena": ["귀리 / 오트", "명사", "여성 명사(la avena). 카페에서 'leche de avena(오트 밀크)'로 주문해요."],
+    "aviso": ["알리다 / 연락하다", "동사", "원형 avisar의 현재 1인칭 단수(yo). 'Te aviso(내가 알려줄게)'로 약속 때 자주 써요."],
+    "avísame": ["나에게 알려줘", "동사(명령)", "원형 avisar(알리다)의 긍정 명령형(tú: avisa) + 대명사 me."],
+    "ay": ["아이고 / 어머", "감탄사", "놀람·아쉬움·가벼운 탄식을 표현해요."],
+    "ayer": ["어제", "부사", "보통 단순과거(llegué, compré 등)와 함께 써요."],
+    "ayuda": ["도움", "명사", "여성 명사(la ayuda). 동사 ayudar(돕다)의 3인칭 단수형이기도 해요."],
+    "ayudado": ["도운", "동사(과거분사)", "원형 ayudar(돕다)의 과거분사. 'ha ayudado(도와주었다)'처럼 현재완료로 써요."],
+    "ayudar": ["돕다", "동사", "동사 원형(-ar 규칙 동사). '¿Te puedo ayudar?(도와드릴까요?)'로 자주 써요."],
+    "ayudo": ["돕다", "동사", "원형 ayudar의 현재 1인칭 단수(yo). 'Yo te ayudo(내가 도와줄게)'."],
+    "azul": ["파란색 / 파란", "형용사/명사", "남성·여성 단수 형태가 같아요(복수 azules)."],
+    "b": ["B (플랜 B)", "명사", "'plan B(대안)'처럼 알파벳 B로 쓰여요."],
+    "baja": ["내리다 / 낮은", "동사/형용사", "원형 bajar(내리다)의 명령형(tú) 또는 현재 3인칭 단수. 지하철·버스에서 내릴 때 써요."],
+    "bar": ["바 / 선술집", "명사", "남성 명사(el bar). 스페인에서는 낮에 커피·타파스도 파는 동네 사랑방이에요."],
+    "barrio": ["동네 / 구역", "명사", "남성 명사(el barrio). 마드리드의 각 구역·생활권을 말해요."],
+    "baño": ["화장실 / 욕실", "명사", "남성 명사(el baño). '¿Dónde está el baño?(화장실 어디예요?)' 필수 표현이에요."],
+    "beber": ["마시다", "동사", "동사 원형(-er 규칙 동사). '¿Qué quieres beber?(뭐 마실래?)'."],
+    "bebidas": ["음료들", "명사", "여성 명사 la bebida의 복수형."],
+    "bien": ["잘 / 좋게", "부사", "'muy bien(아주 잘)', 'está bien(괜찮아)', '¡Qué bien!(좋겠다/잘됐다!)'에 써요."],
+    "bolsa": ["봉투 / 가방", "명사", "여성 명사(la bolsa). 가게에서 쇼핑 봉투를 요청할 때 써요."],
+    "bonita": ["예쁜 / 멋진", "형용사", "bonito의 여성 단수형. 여성 명사(ciudad, tarde 등)와 일치해요."],
+    "bonitas": ["예쁜 (여성 복수)", "형용사", "bonito의 여성 복수형."],
+    "bonito": ["예쁜 / 멋진", "형용사", "남성 단수형. 사물·풍경·분위기에 널리 써요."],
+    "bonitos": ["예쁜 (남성 복수)", "형용사", "bonito의 남성 복수형. recuerdos bonitos처럼 써요."],
+    "bravas": ["브라바스 (매콤한)", "형용사", "'patatas bravas'는 매콤한 소스를 얹은 스페인 대표 감자 타파스예요."],
+    "brindar": ["건배하다", "동사", "동사 원형(-ar 규칙). 'brindar por ~(을 위해 건배하다)'."],
+    "buen": ["좋은", "형용사", "bueno가 남성 단수 명사 앞에 올 때 o가 탈락한 형태(buen día, buen viaje)."],
+    "buena": ["좋은 (여성)", "형용사", "bueno의 여성 단수형(buena idea, buena tarde)."],
+    "buenas": ["안녕하세요 / 좋은", "형용사", "'¡Buenas!(안녕!)' 또는 'Buenas tardes/noches(오후/저녁 인사)'로 써요."],
+    "bueno": ["음... / 좋은", "추임새/형용사", "말문을 열거나 화제를 전환할 때 '음, 그럼' 추임새로 아주 자주 써요."],
+    "buenos": ["좋은 (남성 복수)", "형용사", "'Buenos días(좋은 아침/안녕하세요)' 아침·오전 인사에 써요."],
+    "buenísima": ["엄청 맛있는 / 최고인", "형용사(최상급)", "buena의 절대최상급(-ísima). 음식 칭찬할 때 아주 자연스러워요."],
+    "buenísimo": ["엄청 맛있는 / 최고인", "형용사(최상급)", "bueno의 절대최상급(-ísimo)."],
+    "buscando": ["찾는 중", "동사(현재분사)", "원형 buscar(찾다)의 현재분사. 'estoy buscando ~(을 찾고 있어요)'."],
+    "buscas": ["찾다", "동사", "원형 buscar의 현재 2인칭 단수(tú). '¿Qué buscas?(뭘 찾고 있어?)'."],
+    "cada": ["매~ / 각각의", "형용사", "성·수 변화 없이 단수 명사 앞에 와요(cada día, cada vez)."],
+    "café": ["커피", "명사", "남성 명사(el café). 'café con leche(카페라떼)', 'café solo(에스프레소)'."],
+    "cajero": ["ATM / 현금인출기", "명사", "남성 명사(el cajero automático). 계산원이라는 뜻도 있어요."],
+    "caliente": ["뜨거운 / 따뜻한", "형용사", "남성·여성 형태가 같아요(chocolate caliente)."],
+    "calle": ["거리 / 길", "명사", "여성 명사(la calle). 'esta calle(이 길)', 'en la calle(거리에서)'."],
+    "calma": ["여유 / 차분함", "명사", "여성 명사(la calma). 'con calma(천천히/여유 있게)'로 써요."],
+    "calor": ["더위 / 열기", "명사", "남성 명사(el calor). 날씨는 'hace calor(덥다)', 사람은 'tengo calor(나 더워)'."],
+    "camarero": ["웨이터 / 직원", "명사", "남성 명사(el camarero, 여성 camarera). 카페·식당 직원을 불러요."],
+    "cambiamos": ["바꾸다", "동사", "원형 cambiar(바꾸다)의 현재 1인칭 복수(nosotros). 'cambiamos de plan(계획을 바꾸자)'."],
+    "camino": ["길 / 가는 길", "명사", "남성 명사(el camino). 'de camino(가는 길에)', 'en camino(가는 중)'."],
+    "camiseta": ["티셔츠", "명사", "여성 명사(la camiseta)."],
+    "caro": ["비싼", "형용사", "남성 단수형(여성 cara). 'un poco caro(좀 비싼)'처럼 가격 흥정 때 써요."],
+    "casa": ["집", "명사", "여성 명사(la casa). 'en casa(집에)', 'a casa(집으로)'는 관사 없이 써요."],
+    "caseras": ["수제의 / 집에서 만든", "형용사", "casero의 여성 복수형. 'croquetas caseras(수제 크로켓)'처럼 식당 추천 메뉴에 붙어요."],
+    "cañas": ["생맥주 잔들", "명사", "여성 명사 la caña의 복수형. 스페인에서 작은 생맥주 한 잔을 una caña라고 해요."],
+    "celebrar": ["축하하다 / 기념하다", "동사", "동사 원형(-ar 규칙). 'para celebrar(기념하기 위해)'."],
+    "cenado": ["저녁을 먹은", "동사(과거분사)", "원형 cenar(저녁 먹다)의 과거분사. 'hemos cenado(저녁 먹었어)' 현재완료로 써요."],
+    "centro": ["시내 중심가", "명사", "남성 명사(el centro). 'en el centro(시내 중심에서)'."],
+    "cerca": ["가까이", "부사", "'cerca de ~(에서 가까운)' 형태로 위치를 설명해요. 반대는 lejos(멀리)."],
+    "cercana": ["가까운 (여성)", "형용사", "cercano의 여성 단수형. 'la estación más cercana(가장 가까운 역)'."],
+    "cerramos": ["닫다 / 확정하다", "동사", "원형 cerrar(닫다, e→ie)의 현재 1인칭 복수(nosotros). 약속 시간을 확정할 때도 써요."],
+    "chaqueta": ["재킷", "명사", "여성 명사(la chaqueta)."],
+    "chocolate": ["초콜릿 / 핫초코", "명사", "남성 명사(el chocolate). 스페인에서는 'churros con chocolate'가 대표 간식이에요."],
+    "chollo": ["완전 득템 / 횡재", "명사(구어)", "남성 명사(el chollo). 스페인 본토에서 가성비 최고인 물건을 발견했을 때 쓰는 스트리트 표현이에요."],
+    "chula": ["멋진 / 예쁜 (구어)", "형용사", "chulo의 여성 단수형. 스페인에서 옷·장소가 세련되고 예쁠 때 '¡Qué chula!'라고 해요."],
+    "churros": ["츄러스", "명사", "남성 명사 el churro의 복수형."],
+    "cinco": ["다섯 (5)", "수사", "'a cinco minutos(5분 거리에)', 'a las cinco(5시에)'."],
+    "cincuenta": ["오십 (50)", "수사", "가격이나 거리를 말할 때 쓰이는 숫자 50."],
+    "cine": ["영화관 / 영화", "명사", "남성 명사(el cine). 'ir al cine(영화 보러 가다)'."],
+    "ciudad": ["도시", "명사", "여성 명사(la ciudad). -dad로 끝나는 명사는 대부분 여성이에요."],
+    "claro": ["물론이지 / 당연하지", "부사/감탄사", "'¡Claro!(물론!)', '¡Claro que sí!(당연하지!)' 동의할 때 가장 자주 써요."],
+    "clase": ["수업 / 종류", "명사", "여성 명사(la clase). 'terminar la clase(수업을 마치다)'."],
+    "coche": ["자동차", "명사", "남성 명사(el coche). 스페인 본토 표현이에요(중남미는 carro/auto)."],
+    "coge": ["타다 / 잡다", "동사", "원형 coger의 명령형(tú) 또는 현재 3인칭 단수. 스페인 본토에서는 지하철·버스를 '타다'로 자연스럽게 써요."],
+    "cogemos": ["타다 / 잡다", "동사", "원형 coger의 현재 1인칭 복수(nosotros). 'cogemos el metro(지하철 타자)'."],
+    "coincidencia": ["우연 / 일치", "명사", "여성 명사(la coincidencia). '¡Qué coincidencia!(우와, 우연이다!)'."],
+    "color": ["색상 / 색깔", "명사", "남성 명사(el color). 'otro color(다른 색)'처럼 쇼핑할 때 써요."],
+    "comemos": ["먹다", "동사", "원형 comer(먹다)의 현재 1인칭 복수(nosotros). 스페인에서 comer는 특히 '점심 먹다'를 뜻해요."],
+    "comer": ["먹다 / 점심 먹다", "동사", "동사 원형(-er 규칙)."],
+    "comida": ["음식 / 식사", "명사", "여성 명사(la comida)."],
+    "como": ["~처럼 / ~같이", "접속사/전치사", "강세 부호 없는 como는 '~처럼'(비교) 또는 comer의 1인칭 단수(yo como)예요."],
+    "compartida": ["함께 나눈", "형용사", "동사 compartir의 과거분사 여성형(palabra compartida)."],
+    "compartiendo": ["나누는 중", "동사(현재분사)", "원형 compartir(공유하다)의 현재분사. 'seguir compartiendo(계속 함께 나누다)'."],
+    "compartir": ["나누어 먹다 / 공유하다", "동사", "동사 원형(-ir 규칙). 타파스 바에서 'para compartir(나눠 먹을 걸로)'는 필수 표현!"],
+    "compartirlo": ["그것을 나누다", "동사+대명사", "동사원형 compartir + 목적대명사 lo(그것을)."],
+    "compi": ["단짝 / 동료 (구어)", "명사", "compañero/a의 친근한 스페인 줄임말이에요."],
+    "completado": ["완료한", "동사(과거분사)", "원형 completar(완료하다)의 과거분사."],
+    "compra": ["쇼핑 / 구매", "명사", "여성 명사(la compra). 동사 comprar의 3인칭 단수형이기도 해요."],
+    "comprar": ["사다 / 구매하다", "동사", "동사 원형(-ar 규칙)."],
+    "compromiso": ["부담 / 약속", "명사", "남성 명사(el compromiso). 'sin compromiso(부담 없이)'는 가게에서 구경할 때 써요."],
+    "compré": ["샀다", "동사", "원형 comprar(사다)의 단순과거 1인칭 단수(yo). 어제·지난주 구매를 말할 때 써요."],
+    "con": ["~와 함께 / ~이 들어간", "전치사", "'café con leche(우유 넣은 커피)', 'con amigos(친구들과)'."],
+    "confirmar": ["확인하다 / 확정하다", "동사", "동사 원형(-ar 규칙). 'para confirmar(확인하려고)'."],
+    "conmigo": ["나와 함께", "대명사", "con + mí의 특수 결합형이에요(con mí라고 하지 않아요)."],
+    "conocerte": ["너를 알게 되다", "동사+대명사", "동사원형 conocer(알다/만나다) + te(너를). 'Encantado de conocerte(만나서 반가워)'."],
+    "conociendo": ["알아가는 중", "동사(현재분사)", "원형 conocer의 현재분사. 'estoy conociendo la ciudad(도시를 둘러보며 알아가는 중)'."],
+    "conseguiste": ["해냈다 / 달성했다", "동사", "원형 conseguir(얻다/해내다)의 단순과거 2인칭 단수(tú). '¡Lo conseguiste!(해냈어!)'."],
+    "contenta": ["기쁜 / 만족한 (여성)", "형용사", "contento의 여성 단수형. 화자가 여성일 때 'estoy contenta'라고 해요."],
+    "contento": ["기쁜 / 만족한 (남성)", "형용사", "남성 단수형. estar와 함께 현재 기분을 나타내요."],
+    "contigo": ["너와 함께", "대명사", "con + ti의 특수 결합형이에요(con ti라고 하지 않아요)."],
+    "corea": ["한국", "고유명사", "'Corea del Sur(대한민국/남한)'."],
+    "cortesía": ["예의 / 정중함", "명사", "여성 명사(la cortesía)."],
+    "corto": ["짧은", "형용사", "남성 단수형(여성 corta). 'un viaje corto(짧은 여행)'."],
+    "cosas": ["것들 / 일들", "명사", "여성 명사 la cosa의 복수형. 'varias cosas(여러 가지)'."],
+    "costó": ["(가격이) ~들었다", "동사", "원형 costar(가격이 들다)의 단순과거 3인칭 단수. 'Me costó diez euros(10유로였어)'."],
+    "creer": ["믿다 / 생각하다", "동사", "동사 원형(-er). 'no me lo puedo creer(믿을 수가 없어)'."],
+    "creo": ["~라고 생각하다", "동사", "원형 creer(믿다/생각하다)의 현재 1인칭 단수(yo). 'Creo que sí(그런 것 같아)'."],
+    "croquetas": ["크로켓", "명사", "여성 명사 la croqueta의 복수형. 하몽·베샤멜이 들어간 스페인 국민 타파스예요."],
+    "cuando": ["~할 때", "접속사", "강세 부호 없으면 '~할 때'. 미래 일에는 접속법(cuando llegue)을 써요."],
+    "cuanto": ["~하자마자 / ~만큼", "접속사/형용사", "'en cuanto + 동사(하자마자)' 숙어로 자주 써요."],
+    "cuatro": ["넷 (4)", "수사", "숫자 4."],
+    "cuenta": ["계산서", "명사", "여성 명사(la cuenta). 식당에서 'La cuenta, por favor(계산서 주세요)'."],
+    "cuento": ["이야기하다 / 의지하다", "동사", "원형 contar(o→ue)의 현재 1인칭 단수(yo). 'Te cuento(내가 얘기해줄게)'."],
+    "cuesta": ["(가격이) ~이다", "동사", "원형 costar(o→ue)의 현재 3인칭 단수. '¿Cuánto cuesta esto?(이거 얼마예요?)'."],
+    "cuándo": ["언제", "의문사", "강세 부호 있는 cuándo는 의문사예요. '¿Cuándo llegaste?(언제 왔어?)'."],
+    "cuánto": ["얼마나 / 얼마", "의문사", "'¿Cuánto cuesta?(얼마예요?)', '¿Cuánto es?(총 얼마예요?)' 쇼핑 필수어!"],
+    "cuéntame": ["나에게 말해줘", "동사(명령)", "원형 contar(이야기하다, o→ue)의 긍정 명령형(tú: cuenta) + me."],
+    "cómo": ["어떻게", "의문사", "강세 부호 있는 cómo는 의문·감탄사예요. '¿Cómo te llamas?(이름이 뭐야?)'."],
+    "da": ["주다 / 상관있다", "동사", "원형 dar의 현재 3인칭 단수. 'Me da igual(난 아무거나 상관없어)'은 스페인 필수 숙어!"],
+    "dar": ["주다", "동사", "불규칙 동사 원형. 'dar una vuelta(산책하다/한 바퀴 돌다)'처럼 숙어로 많이 써요."],
+    "das": ["주다", "동사", "원형 dar의 현재 2인칭 단수(tú). '¿Me das el ticket?(영수증 줄래?)'."],
+    "datáfono": ["카드 단말기", "명사", "남성 명사(el datáfono). 스페인 본토에서 카드 결제기를 부르는 말이에요."],
+    "de": ["~의 / ~에서 / ~로 만든", "전치사", "소유·출신(de Corea)·재료(de algodón)를 나타내며 de + el = del로 축약돼요."],
+    "decidirme": ["결정하다 (내가)", "동사+대명사", "재귀동사 decidirse(결정하다)의 원형 + 1인칭 me."],
+    "dejo": ["두다 / ~하게 두다", "동사", "원형 dejar의 현재 1인칭 단수(yo). 'Te lo dejo en...(가격을 ~에 해줄게)'."],
+    "del": ["~의 (de + el)", "전치사+관사", "전치사 de와 남성 정관사 el의 필수 축약형이에요."],
+    "demasiado": ["너무 / 지나치게", "부사/형용사", "'demasiado picante(너무 매운)', 'demasiado caro(너무 비싼)'."],
+    "derecha": ["오른쪽", "명사/형용사", "여성 명사(la derecha). 'a la derecha(오른쪽으로)' 길 찾기 필수어!"],
+    "desayunar": ["아침을 먹다", "동사", "동사 원형(-ar 규칙). 스페인에서는 카페에서 tostada와 커피로 아침을 먹어요."],
+    "descansar": ["쉬다 / 휴식하다", "동사", "동사 원형(-ar 규칙). 주말 계획에 자주 나와요."],
+    "descansé": ["쉬었다", "동사", "원형 descansar(쉬다)의 단순과거 1인칭 단수(yo)."],
+    "descubrir": ["발견하다 / 탐험하다", "동사", "동사 원형(-ir 규칙). 새로운 맛집이나 동네를 발견할 때 써요."],
+    "descuento": ["할인", "명사", "남성 명사(el descuento). 'hacer un descuento(할인해 주다)'."],
+    "desde": ["~부터 / ~에서부터", "전치사", "장소·시간의 출발점을 나타내요(desde aquí: 여기서부터)."],
+    "despacio": ["천천히", "부사", "'Más despacio, por favor(좀 더 천천히 말씀해 주세요)' 초보자 생존 필수어!"],
+    "después": ["그 후에 / 나중에", "부사", "'después de ~(후에)'로 이어서 말해요."],
+    "detalle": ["배려 / 작은 선물 / 디테일", "명사", "남성 명사(el detalle). '¡Qué detalle!(정말 세심하네!)'."],
+    "di": ["말해줘 / 주었다", "동사", "decir의 긍정 명령형(tú: di) 또는 dar의 단순과거 1인칭(di). 문맥으로 구분해요."],
+    "dice": ["말하다", "동사", "원형 decir(말하다)의 현재 3인칭 단수(él/ella/usted)."],
+    "dices": ["말하다", "동사", "원형 decir의 현재 2인칭 단수(tú). '¿Qué dices?(뭐라고?/어떻게 생각해?)'."],
+    "dieciocho": ["열여덟 (18)", "수사", "숫자 18."],
+    "diego": ["디에고", "고유명사", "스페인 남성 이름(대화 파트너)."],
+    "diez": ["열 (10)", "수사", "숫자 10(diez euros, diez minutos)."],
+    "dime": ["나에게 말해줘", "동사(명령)", "원형 decir의 불규칙 명령형(tú: di) + me. 전화 받을 때 '여보세요(¡Dime!)'로도 써요."],
+    "disfrutemos": ["즐기자", "동사(권유)", "원형 disfrutar(즐기다)의 접속법 현재 1인칭 복수(nosotros). '함께 즐기자!' 청유 표현."],
+    "divertido": ["재미있는 / 즐거운", "형용사", "남성 단수형(여성 divertida)."],
+    "dominas": ["능숙하게 다루다", "동사", "원형 dominar(정복하다/능숙하다)의 현재 2인칭 단수(tú)."],
+    "domingo": ["일요일", "명사", "남성 명사(el domingo). 스페인어 요일은 소문자로 쓰고 'el domingo(일요일에)'라고 해요."],
+    "dos": ["둘 (2)", "수사", "숫자 2."],
+    "doy": ["주다", "동사", "원형 dar의 불규칙 현재 1인칭 단수(yo). 'Te doy ~(너에게 ~를 줄게)'."],
+    "día": ["하루 / 낮 / 날", "명사", "남성 명사(el día, -a로 끝나지만 남성 예외!). 'todo el día(하루 종일)'."],
+    "días": ["날들 / 아침 인사", "명사", "el día의 복수형. 'Buenos días(안녕하세요)'."],
+    "dónde": ["어디", "의문사", "'¿Dónde está...?(~가 어디예요?)', '¿De dónde eres?(어디 출신이야?)'."],
+    "efectivo": ["현금", "명사", "남성 명사(el efectivo). 'pagar en efectivo(현금으로 결제하다)'."],
+    "el": ["그 (남성 정관사)", "관사", "남성 단수 명사 앞에 붙는 정관사예요(강세 부호 있는 él은 '그 사람')."],
+    "elección": ["선택", "명사", "여성 명사(la elección). '¡Buena elección!(좋은 선택이야!)'."],
+    "eliges": ["고르다 / 선택하다", "동사", "원형 elegir(고르다, e→i)의 현재 2인칭 단수(tú). 'Tú eliges(네가 골라)'."],
+    "empezar": ["시작하다", "동사", "동사 원형(e→ie). 'para empezar(우선 시작 메뉴로)'."],
+    "empieza": ["시작하다", "동사", "원형 empezar(e→ie)의 현재 3인칭 단수."],
+    "en": ["~안에 / ~에", "전치사", "위치(en Madrid)·수단(en tren)·시간(en cinco minutos)을 나타내요."],
+    "encanta": ["정말 좋아하다", "동사", "원형 encantar의 현재 3인칭 단수. gustar처럼 'Me encanta + 단수명사/동사원형'으로 써요."],
+    "encantada": ["만나서 반가운 (여성)", "형용사", "화자가 여성일 때 쓰는 첫인사 '¡Encantada!(반가워요!)'."],
+    "encantado": ["만나서 반가운 (남성)", "형용사", "화자가 남성일 때 쓰는 첫인사 '¡Encantado!(반가워요!)'."],
+    "encantan": ["정말 좋아하다 (복수)", "동사", "원형 encantar의 현재 3인칭 복수. 좋아하는 대상이 복수일 때 'Me encantan las tapas'."],
+    "encantar": ["매혹하다 / 아주 마음에 들다", "동사", "동사 원형. 'Te va a encantar(너 완전 좋아할 거야)'로 추천할 때 써요."],
+    "encantaría": ["정말 ~하고 싶을 텐데", "동사(조건법)", "원형 encantar의 조건법 3인칭 단수. '¡Me encantaría!(정말 좋지/꼭 하고 싶어!)' 정중한 수락 표현!"],
+    "encontramos": ["만나다 / 찾다", "동사", "원형 encontrar(o→ue)의 현재 1인칭 복수(nosotros). 'Nos encontramos(우리 만나자)'."],
+    "encontrar": ["찾다 / 발견하다", "동사", "동사 원형(o→ue)."],
+    "encontrarnos": ["서로 만나다", "동사+대명사", "재귀동사 encontrarse(만나다)의 원형 + nos(우리가)."],
+    "encuentras": ["찾다 / 발견하다", "동사", "원형 encontrar(o→ue)의 현재 2인칭 단수(tú)."],
+    "enfrente": ["맞은편에 / 정면에", "부사", "'justo enfrente(바로 맞은편에)' 길 안내에서 자주 써요."],
+    "enhorabuena": ["축하해!", "감탄사", "스페인 본토에서 성공·합격·완주를 축하할 때 가장 많이 쓰는 말이에요."],
+    "enorme": ["거대한 / 엄청난", "형용사", "남성·여성 형태가 같아요."],
+    "enseguida": ["곧바로 / 금방", "부사", "'Llego enseguida(금방 도착해)', 'Enseguida se lo traigo(바로 가져다드릴게요)'."],
+    "entera": ["온전한 / 전체의 (여성)", "형용사", "entero의 여성 단수형. 'la semana entera(일주일 내내)'."],
+    "entonces": ["그러면 / 그때", "부사/접속사", "상대 말을 이어받아 '그럼 ~하자' 할 때 연결어로 자주 써요."],
+    "entre": ["~사이에", "전치사", "'entre tú y yo(너와 나 사이에)', 'entre semana(평일에)'."],
+    "envolver": ["포장하다", "동사", "동사 원형(o→ue). 'envolver para regalo(선물 포장하다)'."],
+    "envuelvan": ["포장해 주다 (접속법)", "동사", "원형 envolver(o→ue)의 접속법 현재 3인칭 복수(ellos). 'pide que lo envuelvan(포장해 달라고 해)'."],
+    "eres": ["~이다 (너는)", "동사", "원형 ser(본질·출신·성격)의 불규칙 현재 2인칭 단수(tú)."],
+    "es": ["~이다 (그/그녀/그것은)", "동사", "원형 ser의 불규칙 현재 3인칭 단수. 시간·가격·본질 표현에 필수예요."],
+    "esa": ["저/그 (여성)", "지시형용사", "ese의 여성 단수형(esa camiseta, esa calle)."],
+    "escribo": ["쓰다 / 문자 보내다", "동사", "원형 escribir(쓰다)의 현재 1인칭 단수(yo). 'Te escribo luego(나중에 연락할게)'."],
+    "ese": ["저/그 (남성)", "지시형용사", "남성 단수 명사 앞 지시형용사(ese estanque)."],
+    "eso": ["그것", "지시대명사", "중성 지시대명사로 앞 문장 전체나 추상적 사실을 가리켜요. 'Por eso(그래서)'."],
+    "españa": ["스페인", "고유명사", "스페인 본토 나라 이름."],
+    "español": ["스페인어 / 스페인 사람", "명사/형용사", "'hablar español(스페인어를 말하다)'."],
+    "españoles": ["스페인 사람들 / 스페인의", "명사/형용사", "español의 남성 복수형."],
+    "especial": ["특별한", "형용사", "남성·여성 형태가 같아요."],
+    "espera": ["기다려 / 기다리다", "동사", "원형 esperar의 긍정 명령형(tú) 또는 현재 3인칭 단수."],
+    "espero": ["기다리다 / 바라다", "동사", "원형 esperar의 현재 1인칭 단수(yo). 'Te espero(기다릴게)', 'Espero que ~(이길 바라)'."],
+    "esperándote": ["너를 기다리는 중", "동사+대명사", "원형 esperar의 현재분사 esperando + te(너를)."],
+    "esquina": ["모퉁이 / 코너", "명사", "여성 명사(la esquina). 'en la esquina(모퉁이에)' 길 안내 필수어!"],
+    "esta": ["이 (여성)", "지시형용사", "este의 여성 단수형(esta calle, esta tarde). 강세 부호 있는 está는 동사!"],
+    "estaba": ["~하고 있었다 / 있었다", "동사", "원형 estar의 불완료과거 1·3인칭 단수. 'Estaba pensando(생각하고 있었어)'."],
+    "estaban": ["~한 상태였다 (복수)", "동사", "원형 estar의 불완료과거 3인칭 복수. 음식 맛 회상할 때 'Estaban increíbles(엄청 맛있었어)'."],
+    "estación": ["역 / 계절", "명사", "여성 명사(la estación). 'estación de metro(지하철역)'."],
+    "estanque": ["연못 / 호수", "명사", "남성 명사(el estanque). 마드리드 레티로 공원의 명소 보트 호수예요."],
+    "este": ["이 (남성)", "지시형용사", "남성 단수 명사 앞(este café, este finde)."],
+    "estos": ["이 (남성 복수)", "지시형용사", "este의 남성 복수형."],
+    "estoy": ["있다 / ~한 상태다 (나)", "동사", "원형 estar의 불규칙 현재 1인칭 단수(yo). 위치·기분·진행형에 필수!"],
+    "estupendo": ["훌륭한 / 멋진", "형용사", "'¡Estupendo!(아주 좋아/멋져!)' 긍정 반응 표현이에요."],
+    "está": ["있다 / ~한 상태다", "동사", "원형 estar(위치·상태)의 현재 3인칭 단수. '¿Dónde está?(어디에 있어요?)'."],
+    "estáis": ["지내다 / 있다 (너희들)", "동사", "원형 estar의 현재 2인칭 복수(vosotros). 스페인 본토에서만 쓰는 특징적 활용!"],
+    "estás": ["있다 / 지내다 (너)", "동사", "원형 estar의 현재 2인칭 단수(tú). '¿Cómo estás?(잘 지내?)'."],
+    "estés": ["있다 (접속법 2인칭)", "동사", "원형 estar의 접속법 현재 2인칭 단수(tú). 'cuando estés libre(네가 한가할 때)'."],
+    "euros": ["유로 (화폐)", "명사", "남성 명사 el euro의 복수형."],
+    "exactamente": ["정확히", "부사", "형용사 exacta + -mente(부사화 어미)."],
+    "excursión": ["소풍 / 당일치기 여행", "명사", "여성 명사(la excursión). 'hacer una excursión(근교 여행 가다)'."],
+    "explico": ["설명하다", "동사", "원형 explicar의 현재 1인칭 단수(yo). 'Te lo explico(내가 설명해줄게)'."],
+    "falla": ["실패하다 / 고장나다", "동사", "원형 fallar의 현재 3인칭 단수. 'Nunca falla(절대 실패 없지)'."],
+    "familia": ["가족", "명사", "여성 명사(la familia)."],
+    "fascinante": ["매력적인 / 황홀한", "형용사", "남성·여성 형태가 같아요."],
+    "favor": ["부탁 / 호의", "명사", "남성 명사(el favor). 'por favor(제발/부탁해요)' 정중 표현의 핵심!"],
+    "favorito": ["가장 좋아하는", "형용사", "남성 단수형(여성 favorita). 'mi sitio favorito(내 최애 장소)'."],
+    "feliz": ["행복한", "형용사", "남성·여성 형태가 같아요(복수 felices). '¡Feliz fin de semana!'."],
+    "fin": ["끝", "명사", "남성 명사(el fin). 'fin de semana(주말)' 숙어로 아주 자주 써요."],
+    "finde": ["주말 (구어)", "명사", "fin de semana의 스페인 본토 일상 줄임말(el finde)."],
+    "foto": ["사진", "명사", "여성 명사(la foto, fotografía의 줄임말이라 -o여도 여성!). 'sacar una foto(사진 찍다)'."],
+    "fresco": ["선선한 / 신선한", "형용사/명사", "'hace fresco(날씨가 선선하다)'."],
+    "funciona": ["작동하다", "동사", "원형 funcionar의 현재 3인칭 단수. 'No funciona(작동이 안 돼요)'."],
+    "fácil": ["쉬운", "형용사", "남성·여성 형태가 같아요. '¡Qué fácil!(정말 쉽네!)'."],
+    "ganas": ["욕구 / 하고 싶은 마음", "명사", "항상 복수형으로 'tener ganas de ~(하고 싶다)', '¡Qué ganas!(너무 기대돼!)'."],
+    "gas": ["탄산 / 가스", "명사", "남성 명사(el gas). 'agua sin gas(일반 생수)', 'agua con gas(탄산수)'."],
+    "genial": ["최고의 / 정말 좋은", "형용사/감탄사", "'¡Genial!(완전 좋아!)' 스페인에서 아주 흔한 긍정 반응이에요."],
+    "gente": ["사람들", "명사", "여성 단수 집합명사(la gente). 뜻은 '사람들'이지만 단수 취급해요!"],
+    "gira": ["돌다 / 회전하다", "동사", "원형 girar의 긍정 명령형(tú) 또는 현재 3인칭 단수. 'Gira a la derecha(오른쪽으로 돌아)'."],
+    "gracias": ["감사합니다 / 고마워", "감탄사", "'Muchas gracias(정말 고마워)', 'Mil gracias(천 번 고마워)'."],
+    "grande": ["큰", "형용사", "남성·여성 형태 같아요. 명사 앞 단수에서는 gran으로 줄어들어요."],
+    "grupo": ["그룹 / 모임", "명사", "남성 명사(el grupo)."],
+    "guardar": ["저장하다 / 보관하다", "동사", "동사 원형(-ar 규칙). 'guardar la ubicación(위치를 저장하다)'."],
+    "guay": ["짱이다 / 멋지다 (스페인 구어)", "형용사(구어)", "스페인 본토 대표 감탄사! '¡Qué guay!(완전 멋지다!)' 성·수 변화 없이 써요."],
+    "gusta": ["좋아하다 (단수/동사)", "동사", "원형 gustar의 현재 3인칭 단수. 주어가 좋아하는 대상이므로 'Me gusta + 단수/원형' 구조예요."],
+    "gustan": ["좋아하다 (복수)", "동사", "원형 gustar의 현재 3인칭 복수. 좋아하는 대상이 복수일 때 'Me gustan las tapas'."],
+    "gustando": ["마음에 드는 중", "동사(현재분사)", "원형 gustar의 현재분사. 'Me está gustando mucho(점점 더 마음에 들어)'."],
+    "gustaría": ["~하고 싶어요 (정중)", "동사(조건법)", "원형 gustar의 조건법 3인칭 단수. 'Me gustaría ~(하고 싶어요)' quiero보다 부드러운 표현!"],
+    "guste": ["마음에 들다 (접속법)", "동사", "원형 gustar의 접속법 현재 3인칭 단수. 'Espero que te guste(네 마음에 들길 바라)'."],
+    "ha": ["~했다 (현재완료 조동사)", "동사", "조동사 haber의 현재 3인칭 단수. 과거분사와 결합해 오늘/최근 완료(ha llegado 등)를 만들어요."],
+    "hablado": ["말한", "동사(과거분사)", "원형 hablar(말하다)의 과거분사."],
+    "hablamos": ["이야기하다 / 연락하자", "동사", "원형 hablar의 현재 1인칭 복수(nosotros). 헤어질 때 '¡Hablamos!(연락해!)'로 써요."],
+    "hablando": ["말하는 중", "동사(현재분사)", "원형 hablar의 현재분사. 'seguimos hablando(계속 얘기하자)'."],
+    "hablar": ["말하다", "동사", "동사 원형(-ar 규칙). 'hablar español(스페인어 하다)'."],
+    "hablas": ["말하다 (너)", "동사", "원형 hablar의 현재 2인칭 단수(tú). '¡Qué bien hablas!(말 정말 잘하네!)'."],
+    "hablo": ["말하다 (나)", "동사", "원형 hablar의 현재 1인칭 단수(yo). 'Hablo un poco de español'."],
+    "hace": ["날씨가 ~하다 / ~전에 / 하다", "동사", "원형 hacer의 현재 3인칭 단수. 날씨(hace sol), 시간 경과(hace dos días)에 핵심!"],
+    "hacen": ["만들다 / 하다 (그들)", "동사", "원형 hacer의 현재 3인칭 복수. 가게·사람들이 '~를 잘 만든다'고 할 때 써요."],
+    "hacer": ["하다 / 만들다", "동사", "불규칙 동사 원형. '¿Qué vamos a hacer?(우리 뭐 할까?)'."],
+    "haces": ["하다 / 해주다 (너)", "동사", "원형 hacer의 현재 2인칭 단수(tú). '¿Me haces un descuento?(할인 좀 해주실래요?)'."],
+    "haga": ["하다 / (날씨가) ~하다 (접속법)", "동사", "원형 hacer의 접속법 현재 1·3인칭 단수. 'aunque haga fresco(좀 선선하더라도)'."],
+    "han": ["~했다 (현재완료 복수)", "동사", "조동사 haber의 현재 3인칭 복수(ellos). 'me han dicho(사람들이 말했어)'."],
+    "haré": ["할 것이다", "동사(미래)", "원형 hacer의 불규칙 미래 1인칭 단수(yo). 'haré un viaje(여행을 갈 거야)'."],
+    "has": ["~했니 (현재완료 2인칭)", "동사", "조동사 haber의 현재 2인칭 단수(tú). '¿Has probado...?(~먹어봤어?)'."],
+    "hasta": ["~까지", "전치사", "'¡Hasta pronto!(곧 봐!)', '¡Hasta mañana!(내일 봐!)', '¡Hasta luego!(이따 봐!)'."],
+    "hay": ["~이 있다 (존재)", "동사", "원형 haber의 비인칭 현재형. 단·복수 상관없이 'hay' 하나로 존재를 말해요."],
+    "he": ["~했다 (현재완료 1인칭)", "동사", "조동사 haber의 현재 1인칭 단수(yo). 스페인 본토에서 오늘·최근 일에 아주 많이 써요."],
+    "hecha": ["만들어진 / 익힌 (여성)", "형용사", "hacer의 불규칙 과거분사 hecho의 여성형. 'recién hecha(갓 만든)'."],
+    "hechas": ["만들어진 (여성 복수)", "형용사", "hecho의 여성 복수형(tostadas recién hechas)."],
+    "hecho": ["한 / 만든", "동사(과거분사)", "원형 hacer의 불규칙 과거분사. '¡Hecho!(좋아, 거래 성사/콜!)' 감탄사로도 써요."],
+    "hemos": ["~했다 (현재완료 우리)", "동사", "조동사 haber의 현재 1인칭 복수(nosotros). 'Hemos cenado genial'."],
+    "hielo": ["얼음", "명사", "남성 명사(el hielo). 'café con hielo(아이스 커피)' 스페인 여름 필수 주문!"],
+    "hola": ["안녕 / 안녕하세요", "감탄사", "시간대와 격식에 상관없이 쓰는 가장 기본 스페인어 인사예요(h는 묵음!)."],
+    "hora": ["시간 / 시각", "명사", "여성 명사(la hora). '¿A qué hora?(몇 시에?)', '¿Qué hora es?(몇 시예요?)'."],
+    "hoy": ["오늘", "부사", "'hoy en día(요즘)', 'hoy invito yo(오늘은 내가 살게)'."],
+    "huy": ["어머 / 어이쿠", "감탄사", "가볍게 놀라거나 실수를 깨달았을 때 내는 감탄사(uy와 같아요)."],
+    "iba": ["가던 중이었다 / ~하려 했다", "동사", "원형 ir(가다)의 불규칙 불완료과거 1·3인칭 단수."],
+    "ibérico": ["이베리코의", "형용사", "'jamón ibérico(이베리코 하몽)' 스페인 최고급 생햄을 가리켜요."],
+    "idea": ["생각 / 아이디어", "명사", "여성 명사(la idea). '¡Buena idea!(좋은 생각이야!)', 'Ni idea(전혀 모르겠어)'."],
+    "ido": ["간", "동사(과거분사)", "원형 ir(가다)의 과거분사. 'he ido(갔다 왔어)'."],
+    "igual": ["똑같은 / 어쩌면", "형용사/부사", "'Me da igual(난 상관없어)', 'Igual llueve(어쩌면 비 올지도 몰라)'."],
+    "ilusión": ["설렘 / 기대감", "명사", "여성 명사(la ilusión). 'Me hace mucha ilusión(정말 설레고 기대돼)' 스페인 핵심 감성 표현!"],
+    "imaginabas": ["상상하다 (과거)", "동사", "원형 imaginar(상상하다)의 불완료과거 2인칭 단수(tú)."],
+    "importa": ["중요하다 / 신경 쓰이다", "동사", "원형 importar의 현재 3인칭 단수. '¿Te importa si...?(~해도 괜찮을까?)' 정중한 허락 요청!"],
+    "increíble": ["믿을 수 없는 / 엄청난", "형용사", "남성·여성 형태가 같아요."],
+    "increíbles": ["엄청난 (복수)", "형용사", "increíble의 복수형."],
+    "inolvidable": ["잊을 수 없는", "형용사", "남성·여성 형태가 같아요."],
+    "invitan": ["초대하다 / 한턱내다 (복수)", "동사", "원형 invitar의 현재 3인칭 복수."],
+    "invito": ["내가 살게 / 초대하다", "동사", "원형 invitar의 현재 1인칭 단수(yo). '¡Hoy invito yo!(오늘은 내가 낼게!)'."],
+    "ir": ["가다", "동사", "불규칙 동사 원형. 'ir a + 동사원형'은 가까운 미래('~할 거다') 필수 구문!"],
+    "izquierda": ["왼쪽", "명사/형용사", "여성 명사(la izquierda). 'a la izquierda(왼쪽으로)'."],
+    "jamón": ["하몽 (스페인 생햄)", "명사", "남성 명사(el jamón). 스페인 대표 음식."],
+    "juntos": ["함께 / 같이", "형용사", "남성 복수형(여성만 있으면 juntas). 'ir juntos(같이 가다)'."],
+    "justa": ["딱 맞는 (여성)", "형용사", "justo의 여성 단수형."],
+    "justo": ["바로 / 딱", "부사/형용사", "'justo aquí(바로 여기)', 'justo enfrente(바로 맞은편)' 강조 부사로 자주 써요."],
+    "la": ["그 (여성 정관사) / 그녀·그것을", "관사/대명사", "여성 단수 명사 앞 정관사(la calle) 또는 직접목적대명사."],
+    "lado": ["옆 / 쪽", "명사", "남성 명사(el lado). 'al lado de ~(옆에)' 위치 표현 필수!"],
+    "las": ["그 (여성 복수 관사)", "관사/대명사", "여성 복수 명사 앞 정관사. 시각 표현 'a las seis(6시에)'에도 써요."],
+    "le": ["그/그녀/당신에게", "대명사", "3인칭 단수 간접목적대명사(usted 정중 표현에도 사용)."],
+    "leche": ["우유", "명사", "여성 명사(la leche). 'café con leche(카페라떼)'."],
+    "lejos": ["멀리", "부사", "'¿Está muy lejos?(많이 머나요?)' 반대는 cerca."],
+    "les": ["그들/당신들에게", "대명사", "3인칭 복수 간접목적대명사."],
+    "libre": ["한가한 / 비어있는", "형용사", "남성·여성 형태 같아요. '¿Estás libre?(시간 돼?)' / '¿Está libre?(자리 비었어요?)'."],
+    "limón": ["레몬", "명사", "남성 명사(el limón). 'té con limón(레몬티)'."],
+    "llamas": ["부르다 / 이름이 ~이다", "동사", "재귀동사 llamarse의 현재 2인칭 단수(tú). '¿Cómo te llamas?(이름이 뭐야?)'."],
+    "llamo": ["이름이 ~이다 / 전화하다", "동사", "원형 llamar(se)의 현재 1인칭 단수(yo). 'Me llamo ~(내 이름은 ~야)'."],
+    "llega": ["도착하다", "동사", "원형 llegar의 현재 3인칭 단수."],
+    "llegamos": ["도착하다 (우리)", "동사", "원형 llegar의 현재/단순과거 1인칭 복수(nosotros)."],
+    "llegar": ["도착하다 / 가닿다", "동사", "동사 원형(-ar). '¿Cómo llego a...?(~에 어떻게 가요?)'."],
+    "llegas": ["도착하다 (너)", "동사", "원형 llegar의 현재 2인칭 단수(tú)."],
+    "llegaste": ["도착했다 (너)", "동사", "원형 llegar의 단순과거 2인칭 단수(tú). '¿Cuándo llegaste?(언제 도착했어?)'."],
+    "llego": ["도착하다 (나)", "동사", "원형 llegar의 현재 1인칭 단수(yo). 'Llego en cinco minutos(5분 뒤에 도착해)'."],
+    "llegue": ["도착하면 (접속법)", "동사", "원형 llegar의 접속법 현재 1·3인칭 단수(g→gu 철자변화). 'cuando llegue(도착하면)'."],
+    "llegué": ["도착했다 (나)", "동사", "원형 llegar의 단순과거 1인칭 단수(yo, g→gu). 'Llegué ayer(어제 도착했어)'."],
+    "llegó": ["도착했다", "동사", "원형 llegar의 단순과거 3인칭 단수."],
+    "llevamos": ["데려가다 / (~한 지) ~되다", "동사", "원형 llevar의 현재 1인칭 복수(nosotros). 기간 표현 'llevamos + 시간'도 자주 써요."],
+    "llevar": ["가져가다 / 포장하다 / 입다", "동사", "동사 원형(-ar 규칙). 카페에서 'para llevar(테이크아웃/포장)' 필수!"],
+    "llevas": ["가지고 다니다 / 입다 (너)", "동사", "원형 llevar의 현재 2인칭 단수(tú)."],
+    "lleve": ["들어가다 / 챙기다 (접속법)", "동사", "원형 llevar의 접속법 현재 1·3인칭 단수. 'que no lleve ~(이 들어있지 않은 것)'."],
+    "llevemos": ["챙기자 (권유)", "동사", "원형 llevar의 접속법 현재 1인칭 복수(nosotros)."],
+    "llevo": ["가져가다 / 이거 살게요", "동사", "원형 llevar(se)의 현재 1인칭 단수(yo). 쇼핑에서 'Me lo llevo(이걸로 할게요!)' 필수 표현!"],
+    "llover": ["비가 오다", "동사", "동사 원형(o→ue). 'va a llover(비가 올 거야)'."],
+    "llueve": ["비가 온다", "동사", "원형 llover(o→ue)의 비인칭 현재 3인칭 단수. 'Si llueve(만약 비가 오면)'."],
+    "lluvia": ["비", "명사", "여성 명사(la lluvia)."],
+    "lo": ["그것을 / ~한 것", "대명사/관사", "남성 직접목적대명사 또는 중성 관사('lo de siempre: 늘 먹던 것', 'lo mejor: 최고')."],
+    "local": ["현지의 / 현지인 / 가게", "형용사/명사", "남성·여성 형태 같아요."],
+    "los": ["그 (남성 복수 관사)", "관사/대명사", "남성 복수 명사 앞 정관사."],
+    "lucía": ["루시아", "고유명사", "스페인 여성 이름(대화 파트너)."],
+    "luego": ["나중에 / 이따가", "부사", "'¡Hasta luego!(이따 봐/안녕!)' 가장 흔한 작별 인사 중 하나예요."],
+    "madrid": ["마드리드", "고유명사", "스페인의 수도."],
+    "madrileño": ["마드리드 사람 / 마드리드의", "명사/형용사", "남성 단수형(여성 madrileña)."],
+    "madrileños": ["마드리드 사람들", "명사", "madrileño의 복수형."],
+    "mala": ["나쁜 / 안 좋은 (여성)", "형용사", "malo의 여성 단수형. 'mala suerte(불운/아쉽네)'."],
+    "mando": ["보내다", "동사", "원형 mandar(보내다)의 현재 1인칭 단수(yo). 'Te mando un mensaje(문자 보낼게)'."],
+    "mano": ["손", "명사", "여성 명사(la mano, -o로 끝나지만 여성 예외!). 'hecho a mano(수제/손으로 만든)'."],
+    "marchando": ["주문 나갑니다! / 출발!", "동사(현재분사)", "원형 marchar의 현재분사. 스페인 바·식당 직원이 주문 받고 '¡Marchando!(금방 나갑니다!)'라고 해요."],
+    "mayor": ["더 큰 / 중앙의 / 나이가 더 많은", "형용사", "grande의 비교급. 'Plaza Mayor(마요르 광장)'."],
+    "mañana": ["내일 / 아침", "부사/명사", "부사로는 '내일', 여성 명사(la mañana)로는 '오전/아침'이에요."],
+    "me": ["나를 / 나에게", "대명사", "1인칭 목적·재귀대명사(me llamo, me gusta, me pones)."],
+    "media": ["반 / 30분", "형용사", "medio의 여성형. 시각에서 'y media(30분)', 'media hora(30분)'."],
+    "mejor": ["더 좋은 / 차라리", "형용사/부사", "bueno/bien의 비교급. '¡Mucho mejor!(훨씬 낫다!)', 'Lo mejor(최고)'."],
+    "mejorar": ["향상시키다 / 나아지다", "동사", "동사 원형(-ar 규칙)."],
+    "mejores": ["더 좋은 / 최고의 (복수)", "형용사", "mejor의 복수형(las mejores napolitanas)."],
+    "mensaje": ["메시지 / 문자", "명사", "남성 명사(el mensaje). 'mandar un mensaje(메시지 보내다)'."],
+    "mercado": ["시장 / 마켓", "명사", "남성 명사(el mercado). 마드리드 산미겔 시장 등이 유명해요."],
+    "mercados": ["시장들", "명사", "el mercado의 복수형."],
+    "mes": ["달 / 월", "명사", "남성 명사(el mes). 'el mes que viene(다음 달)'."],
+    "mesa": ["테이블 / 자리", "명사", "여성 명사(la mesa). 식당에서 'una mesa para dos(2인 자리)'."],
+    "metro": ["지하철", "명사", "남성 명사(el metro). 'en metro(지하철로)'."],
+    "metálico": ["현금 (동전·지폐)", "명사", "'en metálico(현금으로)'는 스페인 본토에서 en efectivo와 함께 쓰여요."],
+    "mi": ["나의", "소유형용사", "단수 명사 앞(mi amigo, mi casa). 강세 있는 mí는 전치사 뒤 '나'."],
+    "mil": ["천 (1,000)", "수사", "'¡Mil gracias!(정말정말 고마워!)' 과장된 감사 표현으로 자주 써요."],
+    "minuto": ["분 (시간)", "명사", "남성 명사(el minuto). 'un minuto(잠깐만)'."],
+    "minutos": ["분들", "명사", "el minuto의 복수형. 'en cinco minutos(5분 뒤에)'."],
+    "mira": ["봐봐 / 저기 있잖아", "동사/추임새", "원형 mirar(보다)의 긍정 명령형(tú). 대화에서 시선을 끌 때 '있잖아, 봐봐'로 자주 써요."],
+    "mirando": ["구경하는 중 / 보는 중", "동사(현재분사)", "원형 mirar의 현재분사. 가게에서 'Solo estoy mirando(그냥 구경 중이에요)' 필수!"],
+    "mirar": ["보다 / 구경하다", "동사", "동사 원형(-ar 규칙)."],
+    "misma": ["같은 (여성)", "형용사", "mismo의 여성 단수형(la misma calle)."],
+    "mismo": ["같은 / 바로 그", "형용사", "'ahora mismo(바로 지금)', 'lo mismo(똑같은 것)'."],
+    "mmm": ["음~ (감탄)", "감탄사", "음식이 맛있거나 생각할 때 내는 소리."],
+    "mojarnos": ["비에 젖다 (우리가)", "동사+대명사", "재귀동사 mojarse(젖다)의 원형 + nos. 'sin mojarnos(비 안 맞고)'."],
+    "mola": ["완전 멋지다 / 짱이다 (구어)", "동사(구어)", "원형 molar의 현재 3인칭 단수. 스페인 본토에서 gustar보다 더 힙하게 '¡Cómo mola!/Me mola!'로 써요."],
+    "momento": ["순간 / 잠깐", "명사", "남성 명사(el momento). 'Un momento, por favor(잠시만요)'."],
+    "momentos": ["순간들", "명사", "el momento의 복수형."],
+    "mucha": ["많은 (여성 단수)", "형용사", "mucho의 여성 단수형(mucha gente, mucha prisa)."],
+    "muchas": ["많은 (여성 복수)", "형용사", "mucho의 여성 복수형(muchas gracias)."],
+    "mucho": ["많이 / 많은", "부사/형용사", "부사일 땐 변화 없고(gracias → muchas), 형용사일 땐 명사 성·수에 맞춰요."],
+    "muchísima": ["엄청나게 많은 (여성)", "형용사(최상급)", "mucha의 절대최상급(muchísima ilusión)."],
+    "muchísimo": ["엄청 많이 / 정말", "부사(최상급)", "mucho의 절대최상급. 'Me gusta muchísimo(진짜 엄청 좋아해)'."],
+    "museo": ["박물관 / 미술관", "명사", "남성 명사(el museo). 'Museo del Prado(프라도 미술관)'."],
+    "muy": ["매우 / 아주", "부사", "형용사·부사 앞에만 써요(muy bien, muy cerca). 동사 뒤엔 mucho!"],
+    "máquina": ["기계 / 자판기", "명사", "여성 명사(la máquina)."],
+    "más": ["더 / 가장", "부사", "비교급('más despacio: 더 천천히')·최상급('la más cercana: 가장 가까운')에 써요."],
+    "mí": ["나 (전치사 뒤)", "대명사", "'para mí(내게는)', 'a mí me gusta(나는 좋아해)'처럼 전치사 뒤에 써요."],
+    "mío": ["나의 것", "소유대명사", "남성 단수형(여성 mía)."],
+    "móvil": ["휴대폰", "명사", "남성 명사(el móvil). 스페인 본토 표현이에요(중남미는 celular)."],
+    "nada": ["아무것도 (아니다)", "대명사", "'De nada(천만에요)', 'No pasa nada(괜찮아/별일 아니야)' 필수!"],
+    "napolitanas": ["나폴리타나 (초코 페스트리)", "명사", "여성 명사 la napolitana의 복수형. 스페인 빵집 인기 간식이에요."],
+    "naranja": ["오렌지", "명사", "여성 명사(la naranja). 'zumo de naranja(오렌지 주스)'."],
+    "necesitas": ["필요하다 (너)", "동사", "원형 necesitar의 현재 2인칭 단수(tú). '¿Necesitas algo?(뭐 필요해?)'."],
+    "ni": ["~도 아닌 / 심지어 ~도", "접속사", "'Ni idea(전혀 몰라)', 'ni imaginabas(상상도 못 했어)'."],
+    "ninguna": ["어떠한 ~도 없는 (여성)", "형용사", "ninguno의 여성 단수형."],
+    "ningún": ["어떠한 ~도 없는", "형용사", "ninguno가 남성 단수 명사 앞에서 줄어든 형태(sin ningún problema)."],
+    "no": ["아니오 / ~하지 않다", "부사", "동사 바로 앞에 두어 부정문을 만들어요."],
+    "noche": ["밤 / 저녁", "명사", "여성 명사(la noche). 'esta noche(오늘 밤)', 'por la noche(밤에)'."],
+    "noches": ["밤들 / 저녁 인사", "명사", "'Buenas noches(안녕하세요/안녕히 주무세요)'."],
+    "normal": ["보통의 / 자연스러운", "형용사", "'Es normal(당연하지/그럴 수 있어)'."],
+    "nos": ["우리를 / 서로", "대명사", "1인칭 복수 대명사. 'Nos vemos(또 봐!)' 필수 인사!"],
+    "nosotros": ["우리", "대명사", "1인칭 복수 주격/전치사격 대명사(여성만 있으면 nosotras)."],
+    "nuevo": ["새로운", "형용사", "남성 단수형(여성 nueva). 'de nuevo(다시)'."],
+    "nuevos": ["새로운 (남성 복수)", "형용사", "nuevo의 남성 복수형."],
+    "o": ["또는 / 아니면", "접속사", "선택지를 연결해요(¿café o té?)."],
+    "ocupado": ["바쁜 / 사용 중인", "형용사", "남성 단수형(여성 ocupada). 'Estoy ocupado(나 바빠)'."],
+    "oficialmente": ["공식적으로", "부사", "oficial + -mente."],
+    "ojalá": ["제발 ~하길 / ~했으면 좋겠다", "감탄사", "항상 접속법과 함께 소망을 표현해요('¡Ojalá podamos!(우리가 할 수 있으면 좋겠다!)')."],
+    "organizamos": ["계획하다 / 준비하다", "동사", "원형 organizar의 현재 1인칭 복수(nosotros)."],
+    "orientación": ["방향 감각", "명사", "여성 명사(la orientación). 'sentido de la orientación(길 찾는 감각)'."],
+    "otra": ["다른 / 또 하나의 (여성)", "형용사", "otro의 여성 단수형. 'otra vez(다시 한 번)', 'otra ronda(한 잔 더)'."],
+    "oye": ["있잖아 / 저기요", "추임새/동사", "원형 oír(듣다)의 명령형(tú). 스페인에서 말을 걸거나 주의를 끌 때 가장 자주 쓰는 추임새!"],
+    "pagar": ["계산하다 / 결제하다", "동사", "동사 원형(-ar 규칙). '¿Puedo pagar con tarjeta?(카드로 결제해도 돼요?)'."],
+    "pago": ["결제 / 내가 낸다", "명사/동사", "동사 pagar의 현재 1인칭 단수(yo) 또는 명사 '결제'."],
+    "palabra": ["단어 / 말", "명사", "여성 명사(la palabra)."],
+    "panadería": ["빵집 / 베이커리", "명사", "여성 명사(la panadería)."],
+    "para": ["~을 위해 / ~행 / ~용", "전치사", "목적('para llevar: 포장용'), 수신인('para mí'), 기한을 나타내요."],
+    "parada": ["정류장 / 정거장", "명사", "여성 명사(la parada). 'en la tercera parada(세 번째 정거장에서)'."],
+    "paraguas": ["우산", "명사", "남성 명사(el paraguas, 단·복수 형태 동일!)."],
+    "parece": ["~인 것 같다 / 어떻게 생각해?", "동사", "원형 parecer의 현재 3인칭 단수. '¿Qué te parece?(어때?)' 의견 물을 때 필수!"],
+    "parque": ["공원", "명사", "남성 명사(el parque). 'Parque del Retiro(레티로 공원)'."],
+    "parte": ["부분 / 일원", "명사", "여성 명사(la parte). 'formar parte de ~(의 일부가 되다)'."],
+    "pasa": ["일어나다 / 지나가다", "동사", "원형 pasar의 현재 3인칭 단수. '¿Qué pasa?(무슨 일이야?)', 'No pasa nada(괜찮아)'."],
+    "pasada": ["지난 (여성) / 대박", "형용사/명사", "'la semana pasada(지난주)'. 스페인 구어로 '¡Qué pasada!(대박이다!)'."],
+    "pasado": ["지난 (남성)", "형용사", "'el fin de semana pasado(지난 주말)'."],
+    "pasar": ["보내다 / 지나가다 / 들르다", "동사", "동사 원형(-ar). 'pasarlo bien(즐거운 시간 보내다)'."],
+    "pasear": ["산책하다", "동사", "동사 원형(-ar 규칙)."],
+    "paseo": ["산책", "명사", "남성 명사(el paseo). 'dar un paseo(산책하다)'."],
+    "paseé": ["산책했다", "동사", "원형 pasear(산책하다)의 단순과거 1인칭 단수(yo)."],
+    "patatas": ["감자", "명사", "여성 명사 la patata의 복수형. 스페인 본토는 patatas(중남미는 papas)!"],
+    "pedido": ["주문 / 주문한", "명사/과거분사", "남성 명사(el pedido) 또는 pedir의 과거분사."],
+    "pedimos": ["주문하다 (우리)", "동사", "원형 pedir의 현재/단순과거 1인칭 복수(nosotros). '¿Pedimos unas tapas?(타파스 좀 시킬까?)'."],
+    "pedir": ["주문하다 / 부탁하다", "동사", "동사 원형(e→i). 식당에서 음식 주문할 때 필수 동사!"],
+    "pedí": ["주문했다 / 부탁했다", "동사", "원형 pedir(주문하다)의 단순과거 1인칭 단수(yo)."],
+    "pensado": ["생각해 둔", "동사(과거분사)", "원형 pensar(생각하다)의 과거분사. 'tener pensado(계획해 두다)'."],
+    "pensando": ["생각하는 중", "동사(현재분사)", "원형 pensar의 현재분사. 'estaba pensando en ~(을 생각하고 있었어)'."],
+    "pequeño": ["작은 / 약간의", "형용사", "남성 단수형(여성 pequeña). 'un pequeño descuento(조금 할인)'."],
+    "perderme": ["길을 잃다 (내가)", "동사+대명사", "재귀동사 perderse(길 잃다, e→ie)의 원형 + me."],
+    "perderte": ["길을 잃다 / 놓치다 (네가)", "동사+대명사", "재귀동사 perderse의 원형 + te. 'para no perderte(길 안 잃게)'."],
+    "perdido": ["길을 잃은 / 잃어버린", "형용사/과거분사", "원형 perder의 과거분사. 'me he perdido(길을 잃었어요)'."],
+    "perdona": ["실례지만 / 미안해", "동사/감탄사", "원형 perdonar의 명령형(tú). 스페인에서 길 묻거나 직원 부를 때 가장 자연스러운 말이에요."],
+    "perdone": ["실례합니다 (정중)", "동사/감탄사", "원형 perdonar의 정중 명령형(usted). 어른이나 격식 있는 자리에서 써요."],
+    "perfecto": ["완벽해 / 알겠어", "형용사/감탄사", "약속·주문에 동의할 때 '¡Perfecto!' 아주 자주 써요."],
+    "pero": ["하지만 / 그러나", "접속사", "앞뒤 대조를 연결하는 가장 기본 접속사예요."],
+    "picante": ["매운", "형용사", "남성·여성 형태 같아요. '¿Es muy picante?(많이 매워요?)'."],
+    "pidamos": ["주문하자 / ~하자 (접속법)", "동사", "원형 pedir(e→i)의 접속법 현재 1인칭 복수(nosotros). 'lo que pidamos(우리가 뭘 시키든)'."],
+    "pide": ["주문해 / 부탁해", "동사", "원형 pedir(e→i)의 긍정 명령형(tú) 또는 현재 3인칭 단수."],
+    "pides": ["주문하다 (너)", "동사", "원형 pedir(e→i)의 현재 2인칭 단수(tú). '¿Qué pides?(뭐 시킬래?)'."],
+    "pido": ["주문하다 (나)", "동사", "원형 pedir(e→i)의 현재 1인칭 단수(yo). 'Yo pido ~(난 ~시킬게)'."],
+    "pie": ["발", "명사", "남성 명사(el pie). 'a pie(걸어서/도보로)'."],
+    "pienso": ["생각하다 / ~할 작정이다", "동사", "원형 pensar(e→ie)의 현재 1인칭 단수(yo). 'pienso + 동사원형(~할 생각이다)'."],
+    "pierdes": ["잃다 / 놓치다 (너)", "동사", "원형 perder(e→ie)의 현재 2인칭 단수(tú). 'No te lo pierdes(놓치지 마)'."],
+    "pierdo": ["길을 잃다 (나)", "동사", "원형 perder(se)(e→ie)의 현재 1인칭 단수(yo). 'si me pierdo(만약 내가 길 잃으면)'."],
+    "placer": ["기쁨 / 즐거움", "명사", "남성 명사(el placer). '¡Un placer!(반갑습니다/영광이에요)'."],
+    "plan": ["계획 / 약속", "명사", "남성 명사(el plan). '¿Tienes plan?(약속 있어?)', '¡Buen plan!(좋은 계획이야!)'."],
+    "planazo": ["완전 대박 계획 (구어)", "명사(구어)", "plan + 확대접미사 -azo! 스페인에서 정말 신나는 약속을 '¡Qué planazo!'라고 해요."],
+    "playa": ["해변 / 바다", "명사", "여성 명사(la playa)."],
+    "plaza": ["광장", "명사", "여성 명사(la plaza). 'Plaza Mayor(마요르 광장)'."],
+    "poco": ["조금 / 약간", "부사/형용사", "'un poco(조금)', 'poco a poco(조금씩/천천히)'."],
+    "podamos": ["할 수 있다 (접속법 우리)", "동사", "원형 poder(o→ue)의 접속법 현재 1인칭 복수(nosotros). 'Ojalá podamos(우리가 할 수 있길)'."],
+    "podemos": ["할 수 있다 (우리)", "동사", "원형 poder의 현재 1인칭 복수(nosotros). '¿Podemos quedar?(우리 만날 수 있을까?)'."],
+    "pone": ["놓다 / 주다 (3인칭·usted)", "동사", "원형 poner의 현재 3인칭 단수. 정중 주문 '¿Me pone un café?(커피 한 잔 주시겠어요?)'."],
+    "pones": ["주다 / 내오다 (2인칭)", "동사", "원형 poner의 현재 2인칭 단수(tú). 스페인 본토 카페·바 필수 주문 '¿Me pones...?(~주시겠어요?)'!"],
+    "pongo": ["놓다 / 내드리다 (나)", "동사", "원형 poner의 불규칙 현재 1인칭 단수(yo). 직원이 'Ahora te lo pongo(지금 내드릴게요)'."],
+    "ponme": ["나에게 주세요", "동사(명령)", "원형 poner의 불규칙 명령형(tú: pon) + me. 단골집에서 'Ponme lo de siempre(늘 먹던 걸로 주세요)'."],
+    "poquito": ["아주 조금", "부사/형용사", "poco의 축소형(-ito)으로 어감을 부드럽게 해요. 'un poquito(살짝만)'."],
+    "por": ["~을 통해 / ~때문에 / ~동안", "전치사", "'por favor(부탁해)', 'por aquí(이쪽으로)', 'por la tarde(오후에)'."],
+    "practicar": ["연습하다", "동사", "동사 원형(-ar 규칙). 'practicar español(스페인어 연습하다)'."],
+    "prado": ["프라도 (미술관)", "고유명사", "마드리드 세계 3대 미술관 'Museo del Prado'."],
+    "precio": ["가격", "명사", "남성 명사(el precio). 'buen precio(좋은 가격)'."],
+    "prefieres": ["더 좋아하다 / 선호하다 (너)", "동사", "원형 preferir(e→ie)의 현재 2인칭 단수(tú). '¿Qué prefieres?(뭐가 더 좋아?)'."],
+    "prefiero": ["~을 더 좋아하다 (나)", "동사", "원형 preferir(e→ie)의 현재 1인칭 단수(yo). 'Prefiero terraza(난 테라스가 더 좋아)'."],
+    "pregunta": ["질문 / 물어봐", "명사/동사", "여성 명사(la pregunta) 또는 preguntar의 명령형(tú)/현재 3인칭."],
+    "pregúntale": ["그/그녀에게 물어봐", "동사(명령)", "원형 preguntar의 명령형(pregunta) + le."],
+    "preocupes": ["걱정하다 (부정명령)", "동사", "원형 preocuparse의 접속법 현재 2인칭 단수(tú). '¡No te preocupes!(걱정 마!)' 필수 표현!"],
+    "preparo": ["준비하다", "동사", "원형 preparar의 현재 1인칭 단수(yo). 'Te preparo ~(준비해줄게)'."],
+    "primero": ["먼저 / 첫 번째로", "부사/서수", "'vamos primero a ~(먼저 ~에 가자)'."],
+    "principal": ["주된 / 중앙의", "형용사", "'la puerta principal(정문)'."],
+    "prisa": ["급함 / 서두름", "명사", "여성 명사(la prisa). 'sin prisa(천천히/서두르지 말고)', 'tener prisa(급하다)'."],
+    "probado": ["먹어본 / 시도해 본", "동사(과거분사)", "원형 probar의 과거분사. '¿Has probado...?(~먹어봤어?)'."],
+    "probar": ["맛보다 / 입어보다 / 시도하다", "동사", "동사 원형(o→ue). 음식 시식·옷 시착 모두에 써요!"],
+    "probarlo": ["그것을 맛보다/시도하다", "동사+대명사", "동사원형 probar + 목적대명사 lo."],
+    "problema": ["문제", "명사", "남성 명사(el problema, -ma 그리스어 유래라 남성!). 'Sin problema(문제없어/괜찮아)'."],
+    "progreso": ["발전 / 진전", "명사", "남성 명사(el progreso)."],
+    "pronto": ["곧 / 일찍", "부사", "'¡Hasta pronto!(곧 또 봐!)'."],
+    "pruebas": ["입어보다 / 맛보다 (너)", "동사", "원형 probar(o→ue)의 현재 2인칭 단수(tú). '¿Te la pruebas?(입어볼래?)'."],
+    "pruébatela": ["그것을 입어봐", "동사(명령)", "probarse의 긍정 명령형(prueba) + te + la(여성 명사: 티셔츠/재킷)."],
+    "próxima": ["다음의 (여성)", "형용사", "próximo의 여성 단수형. 'la próxima vez(다음에)'."],
+    "puedes": ["할 수 있다 (너)", "동사", "원형 poder(o→ue)의 현재 2인칭 단수(tú). '¿Puedes repetir?(다시 말해줄래?)'."],
+    "puedo": ["할 수 있다 (나)", "동사", "원형 poder(o→ue)의 현재 1인칭 단수(yo). '¿Puedo pagar...?(~로 결제할 수 있나요?)'."],
+    "puerta": ["문 / 출입구", "명사", "여성 명사(la puerta). 'en la puerta(문 앞에서)'."],
+    "pues": ["글쎄 / 음 / 그럼", "추임새", "스페인 본토 대화에서 생각할 시간 벌거나 자연스럽게 이어갈 때 쓰는 대표 추임새!"],
+    "puesto": ["가판대 / 노점 / 놓은", "명사/과거분사", "시장에서 개별 상점/가판대(el puesto) 또는 poner의 불규칙 과거분사."],
+    "pérdida": ["헷갈림 / 길 잃음", "명사", "여성 명사(la pérdida). 'No tiene pérdida(길 잃을 염려 없어요/찾기 쉬워요)' 길 안내 명표현!"],
+    "pídele": ["그/그녀에게 부탁해", "동사(명령)", "pedir의 명령형(pide) + 간접목적대명사 le."],
+    "pídelo": ["그걸 주문해", "동사(명령)", "pedir의 명령형(pide) + 직접목적대명사 lo."],
+    "que": ["~하는 / ~라는 것", "접속사/관계사", "강세 부호 없으면 절을 연결하거나 관계대명사 역할을 해요."],
+    "queda": ["남다 / 어울리다 / 위치하다", "동사", "원형 quedar의 현재 3인칭 단수. 옷이 잘 어울릴 때 'Te queda genial(잘 어울려!)'."],
+    "quedamos": ["만나기로 하다 (우리)", "동사", "원형 quedar의 현재 1인칭 복수(nosotros). 스페인 본토에서 약속 잡을 때 1순위 동사!"],
+    "quedar": ["약속 잡다 / 만나다", "동사", "동사 원형(-ar 규칙). '¿Podemos quedar?(우리 만날 수 있어?)'."],
+    "quedaría": ["어울릴 것이다 (조건법)", "동사", "원형 quedar의 조건법 3인칭 단수. 'Te quedaría genial(너한테 진짜 잘 어울릴 거야)'."],
+    "quedé": ["약속해서 만났다", "동사", "원형 quedar의 단순과거 1인칭 단수(yo). 'Quedé con unos amigos(친구들이랑 만났어)'."],
+    "quieras": ["원하다 (접속법 2인칭)", "동사", "원형 querer(e→ie)의 접속법 현재 2인칭 단수(tú). 'cuando quieras(네가 원할 때 언제든)'."],
+    "quiere": ["원하다 (3인칭·usted)", "동사", "원형 querer(e→ie)의 현재 3인칭 단수."],
+    "quieres": ["원하다 (너)", "동사", "원형 querer(e→ie)의 현재 2인칭 단수(tú). 'Si quieres(네가 원하면)'."],
+    "quiero": ["원하다 (나)", "동사", "원형 querer(e→ie)의 현재 1인칭 단수(yo). 'Quiero probar ~(을 먹어보고 싶어)'."],
+    "quince": ["열다섯 (15)", "수사", "숫자 15."],
+    "qué": ["무엇 / 정말 ~하다!", "의문사/감탄사", "'¿Qué tal?(잘 지내?)', '¡Qué guay!(완전 멋져!)', '¿Qué hora es?(몇 시야?)'."],
+    "recién": ["막 / 갓", "부사", "과거분사 앞에 붙어 'recién hechas(갓 만든)'처럼 신선함을 강조해요."],
+    "recomiendas": ["추천하다 (너)", "동사", "원형 recomendar(e→ie)의 현재 2인칭 단수(tú). '¿Qué me recomiendas?(뭘 추천해요?)'."],
+    "recto": ["직진으로 / 곧장", "부사", "'Sigue todo recto(계속 직진하세요)' 길 찾기 필수 표현!"],
+    "recuerdo": ["기념품 / 추억 / 기억하다", "명사/동사", "남성 명사(el recuerdo: 기념품·추억) 또는 recordar의 1인칭 단수."],
+    "recuerdos": ["기념품들 / 추억들", "명사", "el recuerdo의 복수형."],
+    "refrescos": ["탄산음료 / 청량음료", "명사", "남성 명사 el refresco의 복수형."],
+    "regalo": ["선물", "명사", "남성 명사(el regalo). 'para regalo(선물용으로)'."],
+    "relajado": ["여유로운 / 편안한", "형용사", "남성 단수형(여성 relajada). 'un plan relajado(여유로운 계획)'."],
+    "repente": ["갑자기", "부사", "'de repente(갑자기)' 숙어로만 쓰여요."],
+    "repentina": ["갑작스러운 (여성)", "형용사", "repentino의 여성 단수형."],
+    "repetir": ["반복하다 / 다시 말하다", "동사", "동사 원형(e→i). '¿Puedes repetir, por favor?(다시 한 번 말해줄래요?)'."],
+    "reservemos": ["예약하자 (권유)", "동사", "원형 reservar(예약하다)의 접속법 현재 1인칭 복수(nosotros)."],
+    "retiro": ["레티로 (공원)", "고유명사", "마드리드 중심의 유명한 왕립 공원 'Parque del Retiro'."],
+    "reunión": ["회의 / 모임", "명사", "여성 명사(la reunión)."],
+    "rico": ["맛있는 / 부유한", "형용사", "음식에 쓰면 '¡Qué rico!(정말 맛있다!)'."],
+    "rincón": ["구석 / 아지트 / 숨은 공간", "명사", "남성 명사(el rincón). 동네의 아늑한 명소를 말할 때 써요."],
+    "riquísimo": ["엄청나게 맛있는", "형용사(최상급)", "rico의 절대최상급(-ísimo). 음식 극찬 필수어!"],
+    "ronda": ["한 잔(한 판) 돌리기", "명사", "여성 명사(la ronda). 바에서 'otra ronda(한 잔씩 더!)'."],
+    "rápida": ["빠른 (여성)", "형용사", "rápido의 여성 단수형."],
+    "rápido": ["빠른 / 빠르게", "형용사/부사", "남성 단수형 또는 부사 '빠르게'."],
+    "sabía": ["알고 있었다", "동사", "원형 saber(알다)의 불완료과거 1·3인칭 단수."],
+    "sacar": ["꺼내다 / (사진) 찍다", "동사", "동사 원형(-ar). 'sacar una foto(사진 찍다)', 'sacar dinero(돈 뽑다)'."],
+    "sal": ["나가다 (명령)", "동사", "원형 salir(나가다)의 불규칙 긍정 명령형(tú). 'Sal por la puerta principal(정문으로 나가)'."],
+    "sale": ["나가다 / 출발하다 / 나오다", "동사", "원형 salir의 현재 3인칭 단수."],
+    "salga": ["나가다 (접속법)", "동사", "원형 salir의 불규칙 접속법 현재 1·3인칭 단수. 'cuando salga del trabajo(퇴근하면)'."],
+    "salgas": ["나가다 (접속법 2인칭)", "동사", "원형 salir의 접속법 현재 2인칭 단수(tú). 'cuando salgas(네가 나올 때)'."],
+    "salgo": ["나가다 / 퇴근하다 (나)", "동사", "원형 salir의 불규칙 현재 1인칭 단수(yo). 'Salgo a las seis(6시에 퇴근해)'."],
+    "salido": ["나간 / 출발한", "동사(과거분사)", "원형 salir의 과거분사. '¿Ya has salido?(벌써 출발했어?)'."],
+    "salsa": ["소스", "명사", "여성 명사(la salsa). 'salsa brava(매콤한 브라바 소스)'."],
+    "se": ["재귀·수동·간접 대명사", "대명사", "재귀동사(se llama)나 일반 주어('¿Cómo se dice?: 어떻게 말해요?')에 써요."],
+    "sea": ["~이다 (접속법)", "동사", "원형 ser의 불규칙 접속법 현재 1·3인칭 단수. 'que sea artesanal(수공예품인 것으로)'."],
+    "seguimos": ["계속하다 (우리)", "동사", "원형 seguir(계속하다, e→i)의 현재 1인칭 복수(nosotros). 'seguimos hablando(계속 얘기하자)'."],
+    "seguir": ["계속하다 / 따라가다", "동사", "동사 원형(e→i). 'seguir + 현재분사(계속 ~하다)'."],
+    "seguro": ["확실히 / 물론 / 안전한", "부사/형용사", "'¡Seguro que sí!(분명 그럴 거야!)'."],
+    "seis": ["여섯 (6)", "수사", "'a las seis(6시에)'."],
+    "semana": ["주 (1주일)", "명사", "여성 명사(la semana). 'fin de semana(주말)', 'la semana pasada(지난주)'."],
+    "semanas": ["주들", "명사", "la semana의 복수형."],
+    "semáforo": ["신호등", "명사", "남성 명사(el semáforo). 길 안내에서 기준점으로 자주 나와요."],
+    "sentarme": ["앉다 (내가)", "동사+대명사", "재귀동사 sentarse(앉다, e→ie)의 원형 + me."],
+    "ser": ["~이다 (본질·직업·출신)", "동사", "스페인어 양대 be동사 중 본질·시간·특성을 나타내는 동사 원형."],
+    "seúl": ["서울", "고유명사", "대한민국의 수도 서울."],
+    "si": ["만약 ~라면", "접속사", "강세 부호 없는 si는 조건('Si quieres: 원하면'). 강세 있는 sí는 '응/네'!"],
+    "sido": ["~였다 (과거분사)", "동사(과거분사)", "원형 ser의 과거분사. 'ha sido genial(정말 좋았어)'."],
+    "siempre": ["항상 / 늘", "부사", "'lo de siempre(늘 먹던 것)'."],
+    "siente": ["느끼다 / 느껴지다", "동사", "원형 sentir(se)(e→ie)의 현재 3인칭 단수. 'se siente muy especial(정말 특별하게 느껴져)'."],
+    "sigue": ["직진해 / 계속해", "동사", "원형 seguir(e→i)의 긍정 명령형(tú) 또는 현재 3인칭 단수. 'Sigue recto(직진하세요)'."],
+    "sin": ["~없이", "전치사", "'sin gas(탄산 없이)', 'sin problema(문제없이)', 'sin prisa(서두르지 않고)'."],
+    "sitio": ["장소 / 자리", "명사", "남성 명사(el sitio). 'mi sitio favorito(내 최애 장소)'."],
+    "sitios": ["장소들", "명사", "el sitio의 복수형."],
+    "sitúo": ["위치를 파악하다 (나)", "동사", "재귀동사 situarse의 현재 1인칭 단수(yo). 'No me sitúo(여기가 어디인지 감이 안 와요)'."],
+    "sois": ["~이다 (너희들은)", "동사", "원형 ser의 현재 2인칭 복수(vosotros). 스페인 본토 전용 활용!"],
+    "sol": ["해 / 햇빛", "명사", "남성 명사(el sol). 'hace sol(해가 쨍쨍하다/맑다)', 'al sol(햇볕 아래에서)'."],
+    "solo": ["혼자 / 단지 / 에스프레소", "형용사/부사", "'café solo(에스프레소)', 'solo estoy mirando(그냥 구경만 해요)'."],
+    "son": ["~이다 (그들/시간)", "동사", "원형 ser의 현재 3인칭 복수. 'Son cinco minutos(5분 거리예요)', 'Son las seis(6시예요)'."],
+    "sorpresa": ["깜짝 / 놀라움", "명사", "여성 명사(la sorpresa). '¡Qué sorpresa!(어머, 깜짝이야!)'."],
+    "soy": ["~이다 (나는)", "동사", "원형 ser의 불규칙 현재 1인칭 단수(yo). 'Soy de Corea(난 한국 출신이야)'."],
+    "suave": ["부드러운 / 순한", "형용사", "남성·여성 형태 같아요. 음식 맛·향기가 순할 때 써요."],
+    "suerte": ["행운", "명사", "여성 명사(la suerte). '¡Qué suerte!(운이 정말 좋네!)', '¡Buena suerte!(행운을 빌어!)'."],
+    "supuesto": ["물론", "부사(숙어)", "'¡Por supuesto!(물론이죠!)' 정중하고 확실한 동의 표현."],
+    "sur": ["남쪽", "명사", "남성 명사(el sur). 'Corea del Sur(대한민국)'."],
+    "sábado": ["토요일", "명사", "남성 명사(el sábado). 'el sábado(토요일에)'."],
+    "sí": ["네 / 응", "부사", "강세 부호가 꼭 들어가는 긍정 대답 '¡Sí!'."],
+    "súper": ["완전 / 엄청", "부사(구어)", "형용사·부사 앞에서 강조해요('súper bien', 'súper rico')."],
+    "tal": ["어떠한 / 그런", "형용사/부사", "'¿Qué tal?(잘 지내?/어때?)' 스페인 최고 빈도 인사·안부 표현!"],
+    "talla": ["사이즈 (옷)", "명사", "여성 명사(la talla). 옷 살 때 '¿Tienes otra talla?(다른 사이즈 있어요?)'."],
+    "tallas": ["사이즈들", "명사", "la talla의 복수형."],
+    "también": ["~도 / 또한", "부사", "'Yo también(나도 그래)'."],
+    "tan": ["그렇게 / 너무나", "부사", "형용사·부사 앞에서 정도를 강조해요('tan bonito: 그렇게 예쁜')."],
+    "tanto": ["그렇게 많이", "부사/형용사", "'tanto como(만큼 많이)'."],
+    "tapa": ["타파 (한 접시 안주)", "명사", "여성 명사(la tapa). 스페인 바에서 음료와 함께 즐기는 작은 요리."],
+    "tapas": ["타파스", "명사", "la tapa의 복수형. 'ir de tapas(타파스 투어 가다)'."],
+    "tapear": ["타파스 투어를 하다", "동사", "타파스를 먹으며 바를 돌아다니는 스페인 고유 문화 동사(-ar 규칙)!"],
+    "tarde": ["오후 / 늦은", "명사/부사", "명사(la tarde: 오후, 'esta tarde: 오늘 오후'), 부사('늦게')."],
+    "tarjeta": ["카드 (신용·체크)", "명사", "여성 명사(la tarjeta). 'pagar con tarjeta(카드 결제하다)'."],
+    "te": ["너를 / 너에게", "대명사", "2인칭 단수(tú) 목적·재귀대명사(te gusta, te aviso)."],
+    "tenemos": ["가지고 있다 (우리)", "동사", "원형 tener의 현재 1인칭 복수(nosotros). 'tenemos que ~(해야 해)'."],
+    "tengas": ["가지다 (접속법 2인칭)", "동사", "원형 tener의 불규칙 접속법 현재 2인칭 단수(tú). '¡Que tengas un buen día!(좋은 하루 보내!)'."],
+    "tengo": ["가지고 있다 (나)", "동사", "원형 tener의 불규칙 현재 1인칭 단수(yo). 'tengo ganas de ~(하고 싶어)'."],
+    "tenía": ["가지고 있었다", "동사", "원형 tener의 불완료과거 1·3인칭 단수. 'Tenía muchas ganas(정말 ~하고 싶었어)'."],
+    "tercera": ["세 번째의 (여성)", "서수", "tercero의 여성 단수형. 'la tercera parada(세 번째 정거장)'."],
+    "termino": ["끝내다 / 마치다 (나)", "동사", "원형 terminar의 현재 1인칭 단수(yo). 'termino a las cinco(5시에 끝나)'."],
+    "terraza": ["야외 테라스", "명사", "여성 명사(la terraza). 스페인 카페·바 문화의 상징인 노천 좌석!"],
+    "ti": ["너 (전치사 뒤)", "대명사", "'para ti(너를 위해)', 'a ti(너에게)'. 강세 부호가 붙지 않아요(mí와 차이!)."],
+    "ticket": ["영수증 / 티켓", "명사", "남성 명사(el ticket). 스페인 가게에서 영수증을 흔히 ticket이라고 해요."],
+    "tiempo": ["시간 / 날씨", "명사", "남성 명사(el tiempo). 'buen tiempo(좋은 날씨)', 'el tiempo pasa volando(시간이 훅 가다)'."],
+    "tiene": ["가지고 있다 (3인칭·usted)", "동사", "원형 tener(e→ie)의 현재 3인칭 단수. 'No tiene pérdida(찾기 쉬워요)'."],
+    "tienen": ["가지고 있다 / 판다 (그들)", "동사", "원형 tener(e→ie)의 현재 3인칭 복수. 가게에 물건·메뉴가 있는지 말할 때 써요."],
+    "tienes": ["가지고 있다 (너)", "동사", "원형 tener(e→ie)의 현재 2인칭 단수(tú). '¿Tienes...?(~있어?)'."],
+    "todavía": ["아직", "부사", "'todavía no(아직 아니야)', 'todavía estoy aprendiendo(아직 배우는 중이야)'."],
+    "todo": ["모든 / 전부", "형용사/대명사", "'todo recto(쭉 직진)', 'todo bien(다 잘 돼)'."],
+    "todos": ["모두 / 모든 (남성 복수)", "형용사/대명사", "'todos los días(매일)', 'todos los madrileños(모든 마드리드 사람들)'."],
+    "toma": ["자 받아 / 마시다", "동사/감탄사", "원형 tomar의 명령형(tú)/현재 3인칭. '¡Toma ya!(아싸/해냈다!)' 스페인 감탄사!"],
+    "tomar": ["마시다 / 먹다 / 타다", "동사", "동사 원형(-ar). 스페인에서 음료·가벼운 식사에 가장 흔히 쓰는 동사('tomar algo', 'tomar un café')."],
+    "tomate": ["토마토", "명사", "남성 명사(el tomate). 'tostada con tomate(토마토 토스트)' 스페인 국민 아침 메뉴!"],
+    "tortilla": ["토르티야 (스페인 감자 오믈렛)", "명사", "여성 명사(la tortilla de patatas). 스페인 대표 국민 음식!"],
+    "tostada": ["토스트", "명사", "여성 명사(la tostada). 바게트를 구워 올리브유·토마토를 얹어 먹어요."],
+    "tostadas": ["토스트들", "명사", "la tostada의 복수형."],
+    "trabajo": ["일 / 직장", "명사", "남성 명사(el trabajo). 'salir del trabajo(퇴근하다)'."],
+    "trae": ["가져오다", "동사", "원형 traer(가져오다)의 명령형(tú) 또는 현재 3인칭 단수."],
+    "traerme": ["나에게 가져다주다", "동사+대명사", "동사원형 traer + me. '¿Me puede traer...?(~가져다주시겠어요?)'."],
+    "traerte": ["너에게 가져다주다", "동사+대명사", "동사원형 traer + te."],
+    "traigo": ["가져오다 (나)", "동사", "원형 traer의 불규칙 현재 1인칭 단수(yo). 'Solo traigo aquí a...(여기엔 ~만 데려와)'."],
+    "tranquilo": ["편안한 / 걱정 마", "형용사/감탄사", "남성 단수형(여성 대상이면 tranquila). '¡Tranquilo!(진정해/괜찮아!)'."],
+    "traído": ["가져온", "동사(과거분사)", "원형 traer의 과거분사."],
+    "tren": ["기차", "명사", "남성 명사(el tren). 'en tren(기차로)'."],
+    "tres": ["셋 (3)", "수사", "숫자 3."],
+    "tráfico": ["교통량 / 차량 통행", "명사", "남성 명사(el tráfico)."],
+    "tu": ["너의", "소유형용사", "강세 부호 없는 tu는 소유형용사(tu progreso). 강세 있는 tú는 '너'!"],
+    "té": ["차 (티)", "명사", "남성 명사(el té). 강세 부호로 대명사 te와 구분해요!"],
+    "tómate": ["천천히 마셔 / 가져", "동사(명령)", "tomarse의 명령형(toma) + te. 'Tómate tu tiempo(천천히 해)'."],
+    "tú": ["너", "대명사", "2인칭 단수 주격 대명사(강세 부호 필수)."],
+    "ubicación": ["위치", "명사", "여성 명사(la ubicación). 지도·메신저에서 '위치 공유/저장'할 때 써요."],
+    "un": ["하나의 / 어떤 (남성)", "관사", "남성 단수 명사 앞 부정관사(un café)."],
+    "una": ["하나의 / 어떤 (여성)", "관사", "여성 단수 명사 앞 부정관사(una mesa)."],
+    "unas": ["몇 개의 (여성 복수)", "관사", "여성 복수 부정관사(unas tapas: 타파스 좀)."],
+    "unos": ["몇 명의 / 약 ~ (남성 복수)", "관사", "남성 복수 부정관사(unos amigos: 친구 몇 명, unos minutos: 몇 분)."],
+    "usas": ["사용하다 (너)", "동사", "원형 usar의 현재 2인칭 단수(tú)."],
+    "uy": ["어이쿠 / 어머", "감탄사", "가벼운 놀람이나 감탄 표현."],
+    "va": ["가다 / ~할 것이다", "동사", "원형 ir의 불규칙 현재 3인칭 단수. '¿Qué tal va?(어떻게 돼가?)', 'va a llover(비 올 거야)'."],
+    "vale": ["알겠어 / 좋아 (스페인 필수어)", "감탄사/추임새", "스페인 본토에서 OK·응·좋아 대신 가장 많이 쓰는 국민 추임새!"],
+    "vamos": ["가자! / 가다 (우리)", "동사", "원형 ir의 현재 1인칭 복수(nosotros). '¡Vamos!(가자!)', 'vamos a + 동사원형(~하자)'."],
+    "varias": ["여러 개의 (여성 복수)", "형용사", "vario의 여성 복수형(varias cosas)."],
+    "vas": ["가다 (너)", "동사", "원형 ir의 불규칙 현재 2인칭 단수(tú). '¿Vas a viajar?(여행 갈 거야?)'."],
+    "vaya": ["어머나 / 가다 (접속법)", "감탄사/동사", "ir의 접속법 현재이자, '¡Vaya!(세상에/어머나!)' 감탄사로도 자주 써요."],
+    "ve": ["가 / 보다", "동사", "ir의 명령형(tú: ve) 또는 ver(보다)의 현재 3인칭 단수('se ve: 보인다')."],
+    "veces": ["번 / 횟수 (복수)", "명사", "여성 명사 la vez의 복수형(z→c). 'muchas veces(여러 번)'."],
+    "vecino": ["이웃", "명사", "남성 명사(el vecino, 여성 vecina)."],
+    "veinte": ["스물 (20)", "수사", "숫자 20."],
+    "vemos": ["보다 / 만나다 (우리)", "동사", "원형 ver의 현재 1인칭 복수(nosotros). '¡Nos vemos!(또 봐!)'."],
+    "vendedor": ["판매원 / 상인", "명사", "남성 명사(el vendedor, 여성 vendedora)."],
+    "venga": ["자, 어서! / 좋아!", "추임새/동사", "원형 venir의 접속법이자 스페인 본토 대표 추임새! '자 가자/좋아/힘내' 뉘앙스."],
+    "venir": ["오다", "동사", "불규칙 동사 원형."],
+    "veo": ["보다 (나)", "동사", "원형 ver의 불규칙 현재 1인칭 단수(yo). 'Te veo luego(이따 봐)'."],
+    "ver": ["보다", "동사", "동사 원형. 'A ver(어디 보자/글쎄)'는 스페인 본토 필수 추임새!"],
+    "verdad": ["진실 / 정말이지?", "명사", "여성 명사(la verdad). 문장 끝에 '¿verdad?(그렇지?)'로 공감을 구해요."],
+    "verde": ["초록색 / 초록의", "형용사/명사", "남성·여성 단수 형태 같아요."],
+    "vernos": ["서로 만나다", "동사+대명사", "동사원형 ver + nos. 'qué ganas de vernos(빨리 보고 싶다)'."],
+    "verte": ["너를 보다/만나다", "동사+대명사", "동사원형 ver + te. 'qué alegría verte(너 봐서 정말 반가워)'."],
+    "ves": ["보다 (너)", "동사", "원형 ver의 현재 2인칭 단수(tú). '¿Ves ese estanque?(저 연못 보여?)'."],
+    "vez": ["번 / 차례", "명사", "여성 명사(la vez). 'otra vez(다시 한 번)', 'la próxima vez(다음에)'."],
+    "viajar": ["여행하다", "동사", "동사 원형(-ar 규칙)."],
+    "viaje": ["여행", "명사", "남성 명사(el viaje). '¡Buen viaje!(즐거운 여행 되세요!)'."],
+    "viene": ["오다 / 다음의", "동사", "원형 venir(e→ie)의 현재 3인칭 단수. 'la semana que viene(다음 주)' 필수 표현!"],
+    "vienen": ["오다 (그들)", "동사", "원형 venir(e→ie)의 현재 3인칭 복수."],
+    "viernes": ["금요일", "명사", "남성 명사(el viernes, 단·복수 동일)."],
+    "visitar": ["방문하다", "동사", "동사 원형(-ar 규칙)."],
+    "vistas": ["전망 / 풍경", "명사", "여성 명사 la vista의 복수형. '¡Qué vistas!(전망 정말 멋지다!)'."],
+    "vivo": ["살다 (나)", "동사", "원형 vivir(살다)의 현재 1인칭 단수(yo). 'Vivo en Seúl(서울에 살아요)'."],
+    "volando": ["날아가듯 / 쏜살같이", "동사(현재분사)", "원형 volar(날다)의 현재분사. 'el tiempo pasa volando(시간이 쏜살같이 간다)'."],
+    "volver": ["돌아가다 / 다시 하다", "동사", "동사 원형(o→ue). 'volver a + 동사원형(다시 ~하다)'."],
+    "volveré": ["돌아올 것이다 / 다시 ~할 것이다", "동사(미래)", "원형 volver의 미래 1인칭 단수(yo). 'Volveré pronto(곧 다시 올게)'."],
+    "voy": ["가다 (나)", "동사", "원형 ir의 불규칙 현재 1인칭 단수(yo). 'Voy a + 동사원형(나 ~할 거야)'."],
+    "vuelta": ["한 바퀴 / 거스름돈 / 왕복", "명사", "여성 명사(la vuelta). 'dar una vuelta(가볍게 산책하다/둘러보다)'."],
+    "vuelto": ["돌아온", "동사(과거분사)", "원형 volver의 불규칙 과거분사. 'he vuelto(돌아왔어)'."],
+    "y": ["그리고 / ~와", "접속사", "단어·문장을 연결하는 가장 기본 접속사예요."],
+    "ya": ["이미 / 벌써 / 이제", "부사", "'¡Ya voy!(지금 가요!)', 'Ya está(다 됐어)', '¡Toma ya!(아싸!)'."],
+    "yo": ["나", "대명사", "1인칭 단수 주격 대명사. 스페인어는 동사 어미로 주어가 드러나 강조할 때 주로 써요."],
+    "zona": ["구역 / 동네", "명사", "여성 명사(la zona). 'por esta zona(이 동네 근처에)'."],
+    "zumo": ["주스", "명사", "남성 명사(el zumo). 스페인 본토 표현이에요(중남미는 jugo)!"],
+    "última": ["마지막의 / 지난 (여성)", "형용사", "último의 여성 단수형. 'la última vez(지난번에)'."]
+  };
+
+  const VOCAB_GLUE_WORDS = new Set(['a', 'y', 'o', 'el', 'la', 'los', 'las', 'un', 'una', 'de', 'en', 'del', 'al']);
+  const VOCAB_WORD_RE = /[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+/g;
+
+  function lookupVocab(word) {
+    if (!word) return null;
+    const key = String(word).toLowerCase();
+    const entry = VOCAB_DICT[key];
+    if (!entry) return null;
+    return { key, word: String(word), ko: entry[0], pos: entry[1], usage: entry[2] };
+  }
+
+  function extractSentenceVocab(esText) {
+    const clean = formatText(esText || '');
+    const tokens = clean.match(VOCAB_WORD_RE) || [];
+    const seen = new Set();
+    const primary = [];
+    const fallback = [];
+    tokens.forEach(tok => {
+      const key = tok.toLowerCase();
+      if (seen.has(key)) return;
+      const entry = VOCAB_DICT[key];
+      if (!entry) return;
+      seen.add(key);
+      const item = { key, word: tok, ko: entry[0], pos: entry[1], usage: entry[2] };
+      if (!VOCAB_GLUE_WORDS.has(key)) {
+        primary.push(item);
+      } else {
+        fallback.push(item);
+      }
+    });
+    return primary.length > 0 ? primary : fallback;
+  }
+
+  // Attach explicit vocab arrays to every chunk, listening line, street expression & regional tip
+  function attachVocabMetadata() {
+    DAYS.forEach(d => {
+      d.chunks.forEach(c => {
+        c.vocab = extractSentenceVocab(c.es);
+        if (c.teenAlt && c.teenAlt.es) {
+          c.teenAlt.vocab = extractSentenceVocab(c.teenAlt.es);
+        }
+      });
+      d.listening.chat.forEach(l => { l.vocab = extractSentenceVocab(l.es); });
+      d.listening.romance.forEach(l => { l.vocab = extractSentenceVocab(l.es); });
+      if (d.street) {
+        d.street.vocab = extractSentenceVocab(d.street.es);
+        if (d.street.exampleEs) d.street.exampleVocab = extractSentenceVocab(d.street.exampleEs);
+      }
+      if (d.regionalTip && d.regionalTip.speakEs) {
+        d.regionalTip.vocab = extractSentenceVocab(d.regionalTip.speakEs);
+      }
+    });
+    ALL_CHUNKS.forEach(c => {
+      if (!c.vocab || !c.vocab.length) c.vocab = extractSentenceVocab(c.es);
+    });
+  }
+  attachVocabMetadata();
+
+  function renderSentenceText(esText, opts) {
+    const raw = formatText(esText || '');
+    const uid = (opts && opts.uid) || 'v';
+    const filler = (opts && opts.filler) ? String(opts.filler).toLowerCase() : '';
+    const fillerParts = filler ? filler.split(/\s+/).filter(Boolean) : [];
+    const activeKey = (typeof ui !== 'undefined' && ui && ui.vocabOpen && ui.vocabOpen[uid]) || '';
+    let out = '';
+    let lastIdx = 0;
+    const re = new RegExp(VOCAB_WORD_RE.source, 'g');
+    let m;
+    while ((m = re.exec(raw)) !== null) {
+      if (m.index > lastIdx) {
+        out += esc(raw.slice(lastIdx, m.index));
+      }
+      const tok = m[0];
+      const key = tok.toLowerCase();
+      const entry = VOCAB_DICT[key];
+      const isFiller = filler && (key === filler || fillerParts.includes(key));
+      const innerHtml = isFiller ? '<span class="highlight-filler">' + esc(tok) + '</span>' : esc(tok);
+      if (entry && !VOCAB_GLUE_WORDS.has(key)) {
+        const isActive = activeKey === key;
+        out += '<span class="vocab-word' + (isActive ? ' active' : '') + '" role="button" tabindex="0" data-action="toggle-vocab" data-uid="' + esc(uid) + '" data-word="' + esc(key) + '" aria-expanded="' + isActive + '" title="탭해서 뜻·품사·활용 보기">' + innerHtml + '</span>';
+      } else {
+        out += innerHtml;
+      }
+      lastIdx = m.index + tok.length;
+    }
+    if (lastIdx < raw.length) {
+      out += esc(raw.slice(lastIdx));
+    }
+    return out;
+  }
+
+  function renderVocabDetailsBlock(esText, uid, opts) {
+    const vocabList = extractSentenceVocab(esText);
+    if (!vocabList.length) return '';
+    const activeKey = (typeof ui !== 'undefined' && ui && ui.vocabOpen && ui.vocabOpen[uid]) || '';
+    const allOpen = Boolean(typeof ui !== 'undefined' && ui && ui.vocabAllOpen && ui.vocabAllOpen[uid]);
+    const activeEntry = activeKey ? (vocabList.find(v => v.key === activeKey) || lookupVocab(activeKey)) : null;
+    const compactBar = Boolean(opts && opts.compactBar);
+    const sectionAttr = (opts && opts.section) ? ' data-section="' + esc(opts.section) + '"' : '';
+
+    let html = '<div class="col" style="gap:6px; width:100%;"' + sectionAttr + '>';
+    if (activeEntry) {
+      html += '<div class="vocab-panel" data-vocab-panel="' + esc(uid) + '" role="region" aria-label="어휘 설명">'
+        + '<div class="row-between" style="gap:8px;">'
+        + '<div class="row wrap" style="gap:6px;">'
+        + '<span class="title-sm" style="color:#fef08a;">' + esc(activeEntry.word) + '</span>'
+        + '<span class="vocab-pos-pill">' + esc(activeEntry.pos) + '</span>'
+        + '</div>'
+        + '<div class="row" style="gap:5px;">'
+        + '<button class="mini-speak-btn" data-action="speak-text" data-text="' + esc(activeEntry.word) + '" aria-label="어휘 발음 듣기">🔊</button>'
+        + '<button class="mini-speak-btn" data-action="close-vocab" data-uid="' + esc(uid) + '" aria-label="어휘 설명 닫기">✕</button>'
+        + '</div>'
+        + '</div>'
+        + '<div style="font-size:0.9rem; font-weight:800; color:#fff;">뜻: ' + esc(activeEntry.ko) + '</div>'
+        + '<div class="dim" style="color:var(--text-muted); line-height:1.45;">📌 활용·쓰임: ' + esc(activeEntry.usage) + '</div>'
+        + '</div>';
+    }
+
+    if (!compactBar || allOpen) {
+      html += '<div class="vocab-bar">'
+        + '<span class="dim" style="font-size:0.72rem;">👆 문장 어휘를 탭하면 뜻·품사·활용이 펼쳐져요</span>'
+        + '<button class="vocab-toggle-all' + (allOpen ? ' open' : '') + '" data-action="toggle-vocab-all" data-uid="' + esc(uid) + '" aria-expanded="' + allOpen + '">'
+        + '📖 어휘 ' + vocabList.length + '개 ' + (allOpen ? '접기 ▲' : '전체 보기 ▼')
+        + '</button>'
+        + '</div>';
+    }
+
+    if (allOpen) {
+      html += '<div class="vocab-all-list" data-vocab-list="' + esc(uid) + '">'
+        + vocabList.map(v =>
+          '<div class="vocab-item-card">'
+          + '<div class="row-between" style="gap:6px;">'
+          + '<div class="row wrap" style="gap:6px;">'
+          + '<strong style="color:#fef08a; font-size:0.88rem;">' + esc(v.word) + '</strong>'
+          + '<span class="vocab-pos-pill">' + esc(v.pos) + '</span>'
+          + '<span style="color:#fff; font-weight:700; font-size:0.85rem;">' + esc(v.ko) + '</span>'
+          + '</div>'
+          + '<button class="mini-speak-btn" data-action="speak-text" data-text="' + esc(v.word) + '" aria-label="어휘 발음 듣기">🔊</button>'
+          + '</div>'
+          + '<div class="dim" style="font-size:0.76rem; line-height:1.4;">' + esc(v.usage) + '</div>'
+          + '</div>'
+        ).join('')
+        + '</div>';
+    }
+    html += '</div>';
+    return html;
+  }
+
+  // =========================================================================
   // WEB SPEECH API — TTS (Quality-ranked es-ES, Gender Match, Prosody, Warmup)
   // =========================================================================
   let appReady = false;
@@ -3755,12 +4875,21 @@ body.theme-chat .episode-card.unlocked {
     _voicesWaiters: [],
     _fallbackTimer: null,
     warmedUp: false,
+    lastWarmupAt: 0,
     warmupPromise: null,
     lastCancelAt: 0,
+    cancelCount: 0,
+    warmupPulseCount: 0,
     pauseTimer: null,
     pauseResolver: null,
-    CANCEL_DELAY_MS: 90,
-    WARMUP_GAP_MS: 55,
+    CANCEL_DELAY_MS: 160,
+    WARMUP_COUNT: 2,
+    WARMUP_BETWEEN_MS: 80,
+    WARMUP_GAP_MS: 300,
+    FIRST_SEGMENT_DELAY_MS: 140,
+    WARMUP_STALE_MS: 120000,
+    preparing: false,
+    _utteranceActive: false,
     speaking: false,
     speakingText: '',
     speakSeq: 0,
@@ -4101,20 +5230,16 @@ body.theme-chat .episode-card.unlocked {
       }
     },
 
-    warmup(voice) {
-      if (!this.supported || this.warmedUp) return Promise.resolve(true);
-      if (this.warmupPromise) return this.warmupPromise;
-      this.warmupPromise = new Promise(resolve => {
+    _speakSilentPulse(voice) {
+      return new Promise(resolve => {
         let settled = false;
         const finish = () => {
           if (settled) return;
           settled = true;
           clearTimeout(guard);
-          this.warmedUp = true;
-          this.warmupPromise = null;
-          setTimeout(() => resolve(true), this.WARMUP_GAP_MS);
+          resolve(true);
         };
-        const guard = setTimeout(finish, 180);
+        const guard = setTimeout(finish, 160);
         try {
           const wu = new SpeechSynthesisUtterance(' ');
           if (voice) {
@@ -4128,15 +5253,38 @@ body.theme-chat .episode-card.unlocked {
           wu.pitch = 1;
           wu.onend = finish;
           wu.onerror = finish;
+          this.warmupPulseCount += 1;
           window.speechSynthesis.speak(wu);
         } catch (e) {
           finish();
         }
       });
+    },
+
+    warmup(voice) {
+      const isFresh = this.warmedUp && this.lastWarmupAt > 0 && (Date.now() - this.lastWarmupAt) < this.WARMUP_STALE_MS;
+      if (!this.supported || isFresh) return Promise.resolve(true);
+      if (this.warmupPromise) return this.warmupPromise;
+      this.warmupPromise = (async () => {
+        try {
+          for (let i = 0; i < this.WARMUP_COUNT; i++) {
+            await this._speakSilentPulse(voice);
+            if (i < this.WARMUP_COUNT - 1 && this.WARMUP_BETWEEN_MS > 0) {
+              await new Promise(r => setTimeout(r, this.WARMUP_BETWEEN_MS));
+            }
+          }
+          await new Promise(r => setTimeout(r, this.WARMUP_GAP_MS));
+        } finally {
+          this.warmedUp = true;
+          this.lastWarmupAt = Date.now();
+          this.warmupPromise = null;
+        }
+        return true;
+      })();
       return this.warmupPromise;
     },
 
-    _speakUtterance(segText, voice, prosody, mySeq) {
+    _speakUtterance(segText, voice, prosody, mySeq, onStartCb) {
       return new Promise(resolve => {
         if (mySeq !== this.speakSeq) {
           resolve(false);
@@ -4153,19 +5301,38 @@ body.theme-chat .episode-card.unlocked {
         u.pitch = prosody.pitch;
         u.volume = prosody.volume;
         let done = false;
+        let started = false;
+        const triggerStart = () => {
+          if (started || done || mySeq !== this.speakSeq) return;
+          started = true;
+          clearTimeout(startFallback);
+          if (typeof onStartCb === 'function') {
+            try { onStartCb(); } catch (e) {}
+          }
+        };
         const finish = (ok) => {
           if (done) return;
           done = true;
           clearTimeout(guard);
+          clearTimeout(startFallback);
+          this._utteranceActive = false;
           resolve(ok && mySeq === this.speakSeq);
         };
         const safetyMs = Math.max(2200, Math.min(18000, Math.ceil((segText.length * 95) / Math.max(0.6, prosody.rate)) + 1800));
         const guard = setTimeout(() => finish(true), safetyMs);
-        u.onend = () => finish(true);
+        // Fallback highlight sync after speechSynthesis.speak() if an engine omits onstart
+        const startFallback = setTimeout(triggerStart, 120);
+        u.onstart = triggerStart;
+        u.onend = () => {
+          triggerStart();
+          finish(true);
+        };
         u.onerror = () => finish(true);
         try {
+          this._utteranceActive = true;
           window.speechSynthesis.speak(u);
         } catch (e) {
+          this._utteranceActive = false;
           finish(false);
         }
       });
@@ -4179,33 +5346,39 @@ body.theme-chat .episode-card.unlocked {
       });
     },
 
-    stop() {
+    stop(forceCancel) {
       this.speakSeq += 1;
+      this.preparing = false;
       this._clearPauseTimer(false);
       if (!this.supported) return;
-      const wasBusy = this.speaking || Boolean(window.speechSynthesis.speaking || window.speechSynthesis.pending);
-      if (wasBusy) {
+      const synthBusy = Boolean(window.speechSynthesis.speaking || window.speechSynthesis.pending || this._utteranceActive);
+      if (synthBusy || forceCancel) {
         try { window.speechSynthesis.cancel(); } catch (e) {}
         this.lastCancelAt = Date.now();
+        this.cancelCount += 1;
       }
+      this._utteranceActive = false;
       this.speaking = false;
       this.speakingText = '';
       this.syncSpeakingHighlight();
     },
 
-    async speak(text, rateOverride) {
+    async speak(text, rateOverride, opts) {
       if (!this.supported) {
         showToast('이 브라우저에서는 음성 합성(TTS)을 지원하지 않아요. 자막과 텍스트로 학습할 수 있어요.', 'warn');
         return false;
       }
-      this.stop();
-      const mySeq = ++this.speakSeq;
       const clean = formatText(text);
       if (!clean) return false;
 
-      this.speaking = true;
-      this.speakingText = clean;
-      this.syncSpeakingHighlight();
+      // Minimize speechSynthesis.cancel() calls: only cancel if engine is actually active
+      const needCancel = Boolean(window.speechSynthesis.speaking || window.speechSynthesis.pending || this._utteranceActive);
+      if (needCancel || this.speaking || this.preparing || this.pauseTimer) {
+        this.stop(false);
+      }
+
+      const mySeq = ++this.speakSeq;
+      this.preparing = true;
 
       // 1. Finalize voice list after voiceschanged before first speech
       await this.ensureVoicesReady(700);
@@ -4213,13 +5386,14 @@ body.theme-chat .episode-card.unlocked {
 
       const voice = this.pickVoice();
 
-      // 2. Silent warmup utterance before first playback to avoid initial clipping
-      if (!this.warmedUp) {
+      // 2. Stronger silent warmup (2 short silent utterances + 300ms wait) before playback
+      const warmupFresh = this.warmedUp && this.lastWarmupAt > 0 && (Date.now() - this.lastWarmupAt) < this.WARMUP_STALE_MS;
+      if (!warmupFresh) {
         await this.warmup(voice);
         if (mySeq !== this.speakSeq) return false;
       }
 
-      // 3. Short delay after cancel() to prevent clipping/dropped utterance
+      // 3. Delay after cancel() only if cancel() was actually invoked recently
       const sinceCancel = Date.now() - this.lastCancelAt;
       if (this.lastCancelAt > 0 && sinceCancel < this.CANCEL_DELAY_MS) {
         const ok = await this._sleep(this.CANCEL_DELAY_MS - sinceCancel, mySeq);
@@ -4229,11 +5403,33 @@ body.theme-chat .episode-card.unlocked {
       // 4. Split into natural clauses/sentences with sentence-type prosody
       const baseRate = rateOverride || state.profile.speed || 1;
       const segments = this.splitForNaturalSpeech(clean);
+      if (!segments.length) {
+        this.preparing = false;
+        return false;
+      }
+
+      // 5. Pre-delay before first segment (stronger when sentence is split into multiple clauses)
+      const leadDelayMs = segments.length > 1
+        ? this.FIRST_SEGMENT_DELAY_MS
+        : Math.round(this.FIRST_SEGMENT_DELAY_MS * 0.65);
+      const leadOk = await this._sleep(leadDelayMs, mySeq);
+      if (!leadOk || mySeq !== this.speakSeq) return false;
+
       for (let i = 0; i < segments.length; i++) {
         if (mySeq !== this.speakSeq) return false;
         const seg = segments[i];
         const prosody = this.computeSegmentProsody(seg, baseRate);
-        const ok = await this._speakUtterance(seg.text, voice, prosody, mySeq);
+        const onSegStart = (i === 0) ? () => {
+          if (mySeq !== this.speakSeq) return;
+          this.preparing = false;
+          this.speaking = true;
+          this.speakingText = clean;
+          this.syncSpeakingHighlight();
+          if (opts && typeof opts.onStart === 'function') {
+            try { opts.onStart(); } catch (e) {}
+          }
+        } : null;
+        const ok = await this._speakUtterance(seg.text, voice, prosody, mySeq, onSegStart);
         if (!ok || mySeq !== this.speakSeq) return false;
         if (seg.pauseAfterMs > 0) {
           const pauseMs = Math.round(seg.pauseAfterMs / Math.max(0.75, baseRate));
@@ -4243,8 +5439,10 @@ body.theme-chat .episode-card.unlocked {
       }
 
       if (mySeq === this.speakSeq) {
+        this.preparing = false;
         this.speaking = false;
         this.speakingText = '';
+        this.lastWarmupAt = Date.now();
         this.syncSpeakingHighlight();
       }
       return true;
@@ -4589,17 +5787,25 @@ body.theme-chat .episode-card.unlocked {
     saveState();
   }
 
-  function buildSrsQueue(currentDayNum, todayMissedIds) {
+  function buildSrsQueue(currentDayNum, todayMissedIds, opts) {
     const now = Date.now();
     const missedSet = new Set(todayMissedIds || []);
+    const pref = getLevelPref();
+    const graduateMode = Boolean(opts && opts.graduateMode);
     const regularDue = [];
     const lowFreqDue = [];
     const added = new Set();
 
+    const tierRank = (ch) => {
+      if (pref === 'auto') return 0;
+      return getLevelMeta(ch.level).tier === pref ? 0 : 1;
+    };
+
     const pushRegular = (id, tag, priority, dueAt) => {
       if (added.has(id) || !CHUNK_BY_ID[id]) return;
       added.add(id);
-      regularDue.push({ id, chunk: CHUNK_BY_ID[id], tag, priority, dueAt });
+      const ch = CHUNK_BY_ID[id];
+      regularDue.push({ id, chunk: ch, tag, priority, dueAt, tierRank: tierRank(ch) });
     };
 
     // 1. Collect ONLY due SRS items (nextDue <= now)
@@ -4616,7 +5822,8 @@ body.theme-chat .episode-card.unlocked {
           chunk: ch,
           tag: `Day ${ch.day} · 알고 넘긴 표현 (저빈도 점검)`,
           priority: 4,
-          dueAt
+          dueAt,
+          tierRank: tierRank(ch)
         });
         return;
       }
@@ -4641,10 +5848,10 @@ body.theme-chat .episode-card.unlocked {
       }
     });
 
-    // 3. Sort strictly by due order (earliest due / most overdue first), then priority
-    const byDueOrder = (a, b) => (a.dueAt - b.dueAt) || (a.priority - b.priority);
-    regularDue.sort(byDueOrder);
-    lowFreqDue.sort(byDueOrder);
+    // 3. Sort: selected level tier first (when user chose a level), then due order, then priority
+    const byOrder = (a, b) => (a.tierRank - b.tierRank) || (a.dueAt - b.dueAt) || (a.priority - b.priority);
+    regularDue.sort(byOrder);
+    lowFreqDue.sort(byOrder);
 
     // Cap at 8 cards to prevent SRS review debt explosion (at most 1 due skipped-known item)
     const pickedLowFreq = lowFreqDue.length > 0 ? lowFreqDue[0] : null;
@@ -4652,7 +5859,38 @@ body.theme-chat .episode-card.unlocked {
       ? [...regularDue.slice(0, 7), pickedLowFreq]
       : regularDue.slice(0, 8);
 
-    finalQueue.sort(byDueOrder);
+    // 4. Graduate continuous review mode: if fewer than 6 due items, top up with level-focused practice items
+    if (graduateMode && finalQueue.length < 6) {
+      const pool = (pref !== 'auto'
+        ? ALL_CHUNKS.filter(c => getLevelMeta(c.level).tier === pref)
+        : ALL_CHUNKS.slice()
+      ).filter(c => !added.has(c.id));
+      pool.sort((a, b) => {
+        const ra = state.srs[a.id];
+        const rb = state.srs[b.id];
+        const boxA = ra ? (ra.box || 0) : -1;
+        const boxB = rb ? (rb.box || 0) : -1;
+        if (boxA !== boxB) return boxA - boxB;
+        const lastA = ra ? (ra.lastReviewed || 0) : 0;
+        const lastB = rb ? (rb.lastReviewed || 0) : 0;
+        return lastA - lastB;
+      });
+      const prefMeta = getLevelPrefMeta(pref);
+      for (let i = 0; i < pool.length && finalQueue.length < 6; i++) {
+        const ch = pool[i];
+        added.add(ch.id);
+        finalQueue.push({
+          id: ch.id,
+          chunk: ch,
+          tag: pref !== 'auto' ? `🎓 졸업 복습 · ${prefMeta.label}` : `🎓 졸업 복습 · Day ${ch.day}`,
+          priority: 5,
+          dueAt: now,
+          tierRank: tierRank(ch)
+        });
+      }
+    }
+
+    finalQueue.sort(byOrder);
     return finalQueue;
   }
 
@@ -4703,6 +5941,11 @@ body.theme-chat .episode-card.unlocked {
     libraryLevelFilter: 'all',
     libraryShowRegional: false,
     libraryQuery: '',
+    // Home collapsible sections (default collapsed for streamlined focus)
+    homeFolds: { course: false, extras: false },
+    // Vocabulary explanation toggle states
+    vocabOpen: {}, // panelUid -> vocabKey
+    vocabAllOpen: {}, // panelUid -> boolean
     // Placement diagnostic transient state
     placement: null,
     placementReturnTo: 'onboarding',
@@ -4745,23 +5988,76 @@ body.theme-chat .episode-card.unlocked {
   function buildRecallItems(dayObj, compact, sessionSkippedIds) {
     const skippedSet = new Set(sessionSkippedIds || []);
     const fast = isFastMode();
+    const pref = getLevelPref();
     const isAlreadyLowFreq = (c) => {
       if (skippedSet.has(c.id)) return true;
       if (!fast) return false;
       const rec = state.srs[c.id];
       return Boolean(rec && rec.skippedKnown && rec.nextDue > Date.now());
     };
+    const filterFast = (arr) => (fast ? arr.filter(c => !isAlreadyLowFreq(c)) : arr.slice());
+    const dedupe = (arr) => {
+      const seen = new Set();
+      return arr.filter(c => {
+        if (!c || seen.has(c.id)) return false;
+        seen.add(c.id);
+        return true;
+      });
+    };
 
+    const a1Day = dayObj.chunks.filter(c => getLevelMeta(c.level).tier === 'beginner');
+    const a2Day = dayObj.chunks.filter(c => getLevelMeta(c.level).tier === 'intermediate');
+    const b1Day = dayObj.chunks.filter(c => getLevelMeta(c.level).tier === 'advanced');
+
+    if (pref === 'beginner') {
+      const a1F = filterFast(a1Day);
+      if (compact) {
+        const picked = a1F.slice(0, 6);
+        return picked.length ? picked : a1Day.slice(0, 6);
+      }
+      const primary = fast ? a1Day.filter(c => !skippedSet.has(c.id)) : a1Day.slice();
+      return primary.length ? primary : a1Day.slice();
+    }
+
+    if (pref === 'intermediate') {
+      const otherA2 = ALL_CHUNKS.filter(c => getLevelMeta(c.level).tier === 'intermediate' && c.day !== dayObj.day);
+      const rotatedOtherA2 = deterministicShuffle(otherA2, 20260700 + dayObj.day * 17);
+      const allA2 = dedupe([...a2Day, ...rotatedOtherA2]);
+      const a2F = filterFast(allA2);
+      if (compact) {
+        const picked = a2F.slice(0, 6);
+        return picked.length ? picked : allA2.slice(0, 6);
+      }
+      const coreA2 = (fast ? allA2.filter(c => !skippedSet.has(c.id)) : allA2).slice(0, 8);
+      const extras = (fast ? [...b1Day, ...a1Day.slice(0, 2)].filter(c => !skippedSet.has(c.id)) : [...b1Day, ...a1Day.slice(0, 2)]);
+      const combined = dedupe([...coreA2, ...extras]);
+      return combined.length ? combined : allA2.slice(0, 6);
+    }
+
+    if (pref === 'advanced') {
+      const otherB1 = ALL_CHUNKS.filter(c => getLevelMeta(c.level).tier === 'advanced' && c.day !== dayObj.day);
+      const rotatedOtherB1 = deterministicShuffle(otherB1, 20260900 + dayObj.day * 23);
+      const allB1 = dedupe([...b1Day, ...rotatedOtherB1]);
+      const b1F = filterFast(allB1);
+      const a2F = filterFast(a2Day);
+      if (compact) {
+        const picked = dedupe([...b1F, ...a2F]).slice(0, 6);
+        return picked.length ? picked : dedupe([...allB1, ...a2Day]).slice(0, 6);
+      }
+      const combined = dedupe([
+        ...(fast ? allB1.filter(c => !skippedSet.has(c.id)) : allB1),
+        ...(fast ? a2Day.filter(c => !skippedSet.has(c.id)) : a2Day)
+      ]);
+      return combined.length ? combined : dedupe([...allB1, ...a2Day]);
+    }
+
+    // Default 'auto': A1 -> A2 -> B1 progression
     if (compact) {
-      // Include A1 -> A2 -> B1 chunks in order in 10-min compact mode
-      const a1 = dayObj.chunks.filter(c => getLevelMeta(c.level).tier === 'beginner');
-      const a2 = dayObj.chunks.filter(c => getLevelMeta(c.level).tier === 'intermediate');
-      const b1 = dayObj.chunks.filter(c => getLevelMeta(c.level).tier === 'advanced');
-      const a1Filtered = fast ? a1.filter(c => !isAlreadyLowFreq(c)) : a1;
-      const a2Filtered = fast ? a2.filter(c => !isAlreadyLowFreq(c)) : a2;
-      const b1Filtered = fast ? b1.filter(c => !isAlreadyLowFreq(c)) : b1;
+      const a1Filtered = filterFast(a1Day);
+      const a2Filtered = filterFast(a2Day);
+      const b1Filtered = filterFast(b1Day);
       const picked = [...a1Filtered.slice(0, 3), ...a2Filtered.slice(0, 2), ...b1Filtered.slice(0, 1)];
-      return picked.length ? picked : [...a1.slice(0, 3), ...a2.slice(0, 2), ...b1.slice(0, 1)];
+      return picked.length ? picked : [...a1Day.slice(0, 3), ...a2Day.slice(0, 2), ...b1Day.slice(0, 1)];
     }
 
     const ordered = dayObj.chunks.slice().sort((a, b) => getLevelMeta(a.level).order - getLevelMeta(b.level).order);
@@ -4898,8 +6194,72 @@ body.theme-chat .episode-card.unlocked {
     render();
   }
 
+  function startGraduateReview() {
+    stopAllMedia(true);
+    const queue = buildSrsQueue(7, [], { graduateMode: true });
+    ui.loop = {
+      day: 7,
+      graduateReview: true,
+      compact: true,
+      steps: [{ id: 'srs', label: '졸업 후 복습' }],
+      stepIndex: 0,
+      skippedIds: [],
+      listenPlaying: false,
+      listenLineIdx: -1,
+      listenPlayToken: 0,
+      showSubtitles: false,
+      listenChoice: null,
+      listenCorrect: true,
+      listenXpAwarded: true,
+      listenMistake: false,
+      listenShake: false,
+      correctStreak: 0,
+      hadMistake: false,
+      reaction: null,
+      shadowIdx: 0,
+      shadowDone: {},
+      shadowComparePhase: '',
+      compareToken: 0,
+      shadowPlayFailed: false,
+      shadowSttText: '',
+      shadowSttScore: null,
+      shadowSttListening: false,
+      recallItems: [],
+      recallIdx: 0,
+      recallTimerVal: getRecallDefaultSeconds(),
+      recallTimerMax: getRecallDefaultSeconds(),
+      recallTimedOut: false,
+      recallRevealed: false,
+      recallInterval: null,
+      recallPaused: false,
+      recallResults: {},
+      recallMissedIds: [],
+      recallSttText: '',
+      recallSttListening: false,
+      rpTurnIdx: 0,
+      rpBranch: null,
+      rpHistory: [],
+      rpWrongMsg: '',
+      rpTriedWrongIdxs: [],
+      rpShake: false,
+      rpSurpriseActive: false,
+      rpSurpriseSolved: false,
+      rpFinished: false,
+      rpShowHint: false,
+      streetLearned: false,
+      srsQueue: queue,
+      srsIdx: 0,
+      srsRevealed: false,
+      srsDoneCount: 0,
+      srsRetriedIds: {}
+    };
+    ui.view = 'loop';
+    window.scrollTo({ top: 0 });
+    render();
+  }
+
   function persistActiveSession() {
-    if (ui.view === 'loop' && ui.loop) {
+    if (ui.view === 'loop' && ui.loop && !ui.loop.graduateReview) {
       const step = ui.loop.steps[ui.loop.stepIndex];
       state.progress.activeSession = {
         day: ui.loop.day,
@@ -5036,6 +6396,7 @@ body.theme-chat .episode-card.unlocked {
 
   function completeCurrentDay() {
     stopAllMedia(true);
+    const isGradReview = Boolean(ui.loop && ui.loop.graduateReview);
     const dayNum = ui.loop.day;
     const compact = ui.loop.compact;
     const today = getTodayKey();
@@ -5059,33 +6420,33 @@ body.theme-chat .episode-card.unlocked {
       p.streak = 1;
     }
 
-    if (!p.completedDays.includes(dayNum)) {
+    if (!isGradReview && !p.completedDays.includes(dayNum)) {
       p.completedDays.push(dayNum);
       p.completedDays.sort((a, b) => a - b);
     }
 
     const dayObj = DAYS.find(d => d.day === dayNum);
-    if (!compact && dayObj && !p.unlockedStreet.includes(dayObj.street.id)) {
+    if (!isGradReview && !compact && dayObj && !p.unlockedStreet.includes(dayObj.street.id)) {
       p.unlockedStreet.push(dayObj.street.id);
     }
 
-    const intimacyGain = compact ? 6 : 10;
+    const intimacyGain = isGradReview ? 6 : (compact ? 6 : 10);
     p.intimacy += intimacyGain;
     p.activeSession = null;
 
     const recallKeys = Object.keys(ui.loop.recallResults || {});
     const recallRight = recallKeys.filter(k => ui.loop.recallResults[k]).length;
     const flawless = !ui.loop.hadMistake && (recallKeys.length === 0 || recallRight === recallKeys.length);
-    if (flawless) {
+    if (flawless && !isGradReview) {
       p.stats.flawlessLoops = (p.stats.flawlessLoops || 0) + 1;
     }
 
     const newlyUnlockedEvents = syncIntimacyEvents();
-    const baseXp = compact ? 45 : 80;
-    const flawlessBonusXp = flawless ? 20 : 0;
+    const baseXp = isGradReview ? 40 : (compact ? 45 : 80);
+    const flawlessBonusXp = flawless ? (isGradReview ? 10 : 20) : 0;
     const totalLoopXp = baseXp + flawlessBonusXp;
 
-    const xpRes = awardXp(totalLoopXp, 'loop_complete', { celebrate: true });
+    const xpRes = awardXp(totalLoopXp, isGradReview ? 'graduate_review' : 'loop_complete', { celebrate: true });
     const missionRes = updateDailyMission('complete_loop', 1);
     const extraBadges = evaluateBadges();
     const allNewBadges = [...(xpRes.newBadges || []), ...extraBadges];
@@ -5100,10 +6461,14 @@ body.theme-chat .episode-card.unlocked {
       showToast(`💌 새 친밀도 에피소드 해금: ${evCopy.title}!`, 'good');
     }
 
+    const prefMeta = getLevelPrefMeta();
     ui.completeInfo = {
+      isGradReview,
       dayNum,
-      dayTitle: dayTitle(dayObj),
-      canDo: dayObj.canDo,
+      dayTitle: isGradReview ? `졸업 후 실전 복습 (${prefMeta.label})` : dayTitle(dayObj),
+      canDo: isGradReview
+        ? '7일 완주 후에도 매일 복습·오늘의 표현·미션으로 스페인어 감각을 꾸준히 유지하고 있어요!'
+        : dayObj.canDo,
       compact,
       intimacyGain,
       xpEarned: totalLoopXp + (missionRes && missionRes.mission ? missionRes.mission.rewardXp : 0),
@@ -5115,8 +6480,9 @@ body.theme-chat .episode-card.unlocked {
       streakMsg,
       recallTotal: recallKeys.length,
       recallRight,
-      streetEs: !compact && dayObj.street ? dayObj.street.es : '',
-      nextDayNum: dayNum < 7 ? dayNum + 1 : null
+      srsDoneCount: ui.loop.srsDoneCount || 0,
+      streetEs: !isGradReview && !compact && dayObj.street ? dayObj.street.es : '',
+      nextDayNum: (!isGradReview && dayNum < 7) ? dayNum + 1 : null
     };
     ui.loop = null;
     ui.view = 'complete';
@@ -5127,6 +6493,14 @@ body.theme-chat .episode-card.unlocked {
   // =========================================================================
   // STEP 1 (LISTEN) ACTIONS
   // =========================================================================
+  function syncListenLineHighlight(activeIdx) {
+    if (typeof document === 'undefined') return;
+    document.querySelectorAll('[data-listen-line]').forEach(el => {
+      const idx = parseInt(el.dataset.listenLine, 10);
+      el.classList.toggle('is-speaking', activeIdx >= 0 && idx === activeIdx);
+    });
+  }
+
   async function playListeningMessage() {
     if (!ui.loop) return;
     if (ui.loop.listenPlaying) {
@@ -5134,6 +6508,7 @@ body.theme-chat .episode-card.unlocked {
       tts.stop();
       ui.loop.listenPlaying = false;
       ui.loop.listenLineIdx = -1;
+      syncListenLineHighlight(-1);
       render();
       return;
     }
@@ -5141,18 +6516,25 @@ body.theme-chat .episode-card.unlocked {
     const lines = effectiveConcept() === 'romance' ? dayObj.listening.romance : dayObj.listening.chat;
     const myToken = ++ui.loop.listenPlayToken;
     ui.loop.listenPlaying = true;
-    ui.loop.listenLineIdx = 0;
+    ui.loop.listenLineIdx = -1;
     render();
     for (let i = 0; i < lines.length; i++) {
       if (!ui.loop || !ui.loop.listenPlaying || ui.loop.listenPlayToken !== myToken) break;
-      ui.loop.listenLineIdx = i;
-      if (ui.loop.showSubtitles) render();
-      const ok = await tts.speak(lines[i].es);
+      const lineIdx = i;
+      const ok = await tts.speak(lines[lineIdx].es, null, {
+        onStart: () => {
+          if (ui.loop && ui.loop.listenPlaying && ui.loop.listenPlayToken === myToken) {
+            ui.loop.listenLineIdx = lineIdx;
+            syncListenLineHighlight(lineIdx);
+          }
+        }
+      });
       if (!ok) break;
     }
     if (ui.loop && ui.loop.listenPlayToken === myToken) {
       ui.loop.listenPlaying = false;
       ui.loop.listenLineIdx = -1;
+      syncListenLineHighlight(-1);
       render();
     }
   }
@@ -5658,12 +7040,17 @@ body.theme-chat .episode-card.unlocked {
       mainTitle = '🎯 Can-Do 기록';
       subTitle = `완주 ${state.progress.completedDays.length}/7일`;
     } else if (ui.view === 'loop' && ui.loop) {
-      const dayObj = DAYS.find(d => d.day === ui.loop.day);
-      const step = ui.loop.steps[ui.loop.stepIndex];
-      mainTitle = `Day ${ui.loop.day}. ${dayTitle(dayObj)}${ui.loop.compact ? ' · 10분' : ''}`;
-      subTitle = `${ui.loop.stepIndex + 1}/${ui.loop.steps.length} 단계 · ${step ? step.label : ''}`;
+      if (ui.loop.graduateReview) {
+        mainTitle = '🎓 졸업 후 실전 복습';
+        subTitle = `${getLevelPrefMeta().short} 중심 · SRS 복습`;
+      } else {
+        const dayObj = DAYS.find(d => d.day === ui.loop.day);
+        const step = ui.loop.steps[ui.loop.stepIndex];
+        mainTitle = `Day ${ui.loop.day}. ${dayTitle(dayObj)}${ui.loop.compact ? ' · 10분' : ''}`;
+        subTitle = `${ui.loop.stepIndex + 1}/${ui.loop.steps.length} 단계 · ${step ? step.label : ''}`;
+      }
     } else if (ui.view === 'complete' && ui.completeInfo) {
-      mainTitle = `🎉 Day ${ui.completeInfo.dayNum} 완료!`;
+      mainTitle = ui.completeInfo.isGradReview ? '🎓 졸업 후 복습 완료!' : `🎉 Day ${ui.completeInfo.dayNum} 완료!`;
       subTitle = `완주 ${state.progress.completedDays.length}/7일`;
     }
 
@@ -5803,9 +7190,13 @@ body.theme-chat .episode-card.unlocked {
           </div>
         </div>
         ${rt.speakEs ? `
-          <button class="btn btn-glass btn-sm" style="width:100%;" data-action="speak-text" data-text="${esc(rt.speakEs)}">
-            🔊 본토 예문 듣기: "${esc(rt.speakEs)}"
-          </button>
+          <div class="voice-card" style="gap:6px;">
+            <div class="row-between" style="align-items:flex-start; gap:8px;">
+              <div class="title-sm grow" style="color:#fff;">${renderSentenceText(rt.speakEs, { uid: 'reg_' + (dayNum || 'x') })}</div>
+              <button class="icon-btn" data-action="speak-text" data-text="${esc(rt.speakEs)}" aria-label="본토 예문 듣기">🔊</button>
+            </div>
+            ${renderVocabDetailsBlock(rt.speakEs, 'reg_' + (dayNum || 'x'), { compactBar: true })}
+          </div>
         ` : ''}
         <div class="tip-box">${esc(rt.tip)}</div>
         <div class="notice-box">⚠️ ${esc(rt.caution)}</div>
@@ -6123,12 +7514,55 @@ body.theme-chat .episode-card.unlocked {
     const dueSummary = getDueSrsSummary();
     const previewSteps = getStepsForMode(compact);
     const activeStepIdx = active ? resolveStepIndexForMode(active.stepId, compact).index : -1;
-    const all7Done = completed.length >= 7;
+    const graduated = isGraduatedMode();
     const resumeSummary = active ? formatResumeSummary(active) : '';
     const a2Count = ALL_CHUNKS.filter(c => getLevelMeta(c.level).tier === 'intermediate').length;
     const b1Count = ALL_CHUNKS.filter(c => getLevelMeta(c.level).tier === 'advanced').length;
     const a1Count = ALL_CHUNKS.length - a2Count - b1Count;
     const missionPct = Math.min(100, Math.round((mission.state.progress / Math.max(1, mission.def.target)) * 100));
+    const levelPref = getLevelPref();
+    const levelPrefMeta = getLevelPrefMeta(levelPref);
+    const folds = ui.homeFolds || { course: false, extras: false };
+
+    const intimacyEventsCardHtml = `
+      <div class="glass card col" style="gap:10px; padding:14px 16px;" data-section="intimacy-events">
+        <div class="row-between wrap" style="gap:6px;">
+          <span class="title-sm">💌 ${info.label} 이벤트 (${evStatus.unlockedList.length}/${INTIMACY_EVENTS.length})</span>
+          <span class="pill ${evStatus.nextEvent ? 'badge-friends' : 'badge-safe'}">
+            ${evStatus.nextEvent ? `다음 이벤트까지 ${evStatus.ptsNeeded} pt` : '전체 에피소드 해금!'}
+          </span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" style="width:${evStatus.pctToNext}%"></div>
+        </div>
+        ${evStatus.unlockedList.length > 0 ? (() => {
+          const latestEv = evStatus.unlockedList[evStatus.unlockedList.length - 1];
+          const latestCopy = resolveEventCopy(latestEv);
+          return `
+            <button class="episode-card unlocked" data-action="open-episode" data-id="${latestEv.id}">
+              <span style="font-size:1.5rem;">${latestEv.emoji}</span>
+              <div class="grow">
+                <div class="title-sm" style="color:#fff;">해금됨: ${esc(latestCopy.title)}</div>
+                <div class="dim">탭해서 ${esc(p.nameKo)}와의 에피소드 카드 읽기</div>
+              </div>
+              <span class="pill badge-safe">열기</span>
+            </button>
+          `;
+        })() : ''}
+        ${evStatus.nextEvent ? (() => {
+          const nextCopy = resolveEventCopy(evStatus.nextEvent);
+          return `
+            <div class="episode-card locked">
+              <span style="font-size:1.4rem;">🔒</span>
+              <div class="grow">
+                <div class="title-sm">${esc(nextCopy.title)}</div>
+                <div class="dim">${info.label} ${evStatus.nextEvent.minPts} pt 달성 시 해금 (현재 ${evStatus.pts} pt · ${evStatus.ptsNeeded} pt 남음)</div>
+              </div>
+            </div>
+          `;
+        })() : ''}
+      </div>
+    `;
 
     return `
       <div class="page">
@@ -6139,9 +7573,10 @@ body.theme-chat .episode-card.unlocked {
               <div class="row wrap" style="gap:6px;">
                 <span class="title-md">${esc(p.nameKo)} (${esc(p.name)})</span>
                 <span class="pill">${concept === 'romance' ? '❤️ 연인' : '💬 대화'}</span>
+                ${graduated ? '<span class="pill badge-fast">🎓 졸업 후 모드</span>' : ''}
                 ${is60 ? '<span class="pill badge-fast">🔍 큰 글자 · 0.75x</span>' : ''}
               </div>
-              <div class="dim">${esc(AGE_META[state.profile.age].label)} · ${fast ? '⚡ 빠른 시작(4초+α)' : '🌱 기본(5초+α)'} · 스페인 본토</div>
+              <div class="dim">${esc(AGE_META[state.profile.age].label)} · ${levelPrefMeta.short} · 🔥 ${state.progress.totalActiveDays}일 · ${completed.length}/7일</div>
             </div>
           </div>
         </div>
@@ -6155,7 +7590,7 @@ body.theme-chat .episode-card.unlocked {
           </div>
         ` : ''}
 
-        <!-- CURRENT LEVEL · XP · NEXT RANK -->
+        <!-- 1. CURRENT LEVEL · XP · USER LEVEL SELECTOR -->
         <div class="glass card col rank-card" data-section="xp-rank">
           <div class="row-between" style="gap:10px;">
             <div class="row" style="gap:11px;">
@@ -6177,14 +7612,93 @@ body.theme-chat .episode-card.unlocked {
           <div class="rank-xp-bar" aria-label="다음 등급 진행도 ${rank.progressToNext}%">
             <div class="rank-xp-fill" style="width:${rank.progressToNext}%"></div>
           </div>
+          <div class="col" style="gap:6px; margin-top:2px;">
+            <div class="row-between">
+              <span class="dim">학습 레벨 선택 (오늘의 표현·대답·복습 반영)</span>
+              <span class="dim" style="color:var(--accent-2);">${esc(levelPrefMeta.desc)}</span>
+            </div>
+            ${renderLevelPrefSelector()}
+          </div>
         </div>
 
-        <!-- TODAY'S EXPRESSION (초급 A1 -> 중급 A2 -> 고급 B1 순서) -->
+        <!-- 2. TODAY'S LOOP HERO CARD (OR GRADUATE MODE AFTER 7 DAYS) -->
+        ${graduated ? `
+          <div class="glass-strong card col grad-card" style="gap:12px;" data-section="graduate-mode">
+            <div class="row-between wrap" style="gap:6px;">
+              <span class="pill badge-fast">🎓 졸업 후 모드 · 7일 코스 완주!</span>
+              <div class="row" style="gap:6px;">
+                ${dueSummary.dueCount > 0
+                  ? `<span class="pill badge-friends">🔁 복습 대기 ${dueSummary.dueCount}개</span>`
+                  : `<span class="pill badge-safe">✨ ${levelPrefMeta.short} 맞춤 복습</span>`}
+              </div>
+            </div>
+
+            <div class="row" style="gap:12px;">
+              <div style="font-size:2.1rem;">🏆</div>
+              <div class="grow">
+                <div class="title-lg">마드리드 생존 7일 졸업!</div>
+                <div class="muted">복습 · 오늘의 표현 · 미션 · ${info.label} 이벤트가 계속 돌아가요.</div>
+              </div>
+            </div>
+
+            <div class="tip-box">
+              🔁 오늘의 ${levelPrefMeta.short} 중심 복습 루프를 돌면 <strong>+40 XP · ${info.label} +6 pt</strong>가 쌓이고, 남은 에피소드도 계속 해금돼요!
+            </div>
+
+            <button class="btn btn-primary" data-action="start-graduate-review">
+              🎓 오늘의 복습 루프 시작하기 (${dueSummary.dueCount > 0 ? dueSummary.dueCount + '개 만기' : '6문항 맞춤'}) ▶
+            </button>
+            ${active ? `
+              <button class="btn btn-glass btn-sm" style="width:100%;" data-action="start-day" data-day="${active.day}" data-resume="${active.stepId}">
+                ⏸️ 진행 중인 Day ${active.day} 이어하기 (${esc(resumeSummary)})
+              </button>
+            ` : ''}
+          </div>
+        ` : `
+          <div class="glass-strong card col" style="gap:12px;" data-section="today-loop">
+            <div class="row-between wrap" style="gap:6px;">
+              <span class="pill ${active ? 'badge-friends' : doneToday ? 'badge-safe' : ''}" style="${!active && !doneToday ? 'background:rgba(255,255,255,0.16); color:#fff;' : ''}">
+                ${active ? `⏸️ 진행 중 · Day ${targetDay.day}` : doneToday ? `✅ 오늘 학습 완료! · 다음 Day ${targetDay.day}` : `🔥 오늘의 루프 · Day ${targetDay.day}`}
+              </span>
+              <div class="row" style="gap:6px;">
+                ${dueSummary.dueCount > 0 ? `<span class="pill badge-friends">🔁 복습 ${dueSummary.dueCount}개</span>` : ''}
+                <span class="dim">${compact ? '3단계 · 약 10분' : '6단계 · 약 15~20분'}</span>
+              </div>
+            </div>
+
+            <div class="row" style="gap:12px;">
+              <div style="font-size:2rem;">${dayIcon(targetDay)}</div>
+              <div class="grow">
+                <div class="title-lg">Day ${targetDay.day}. ${esc(dayTitle(targetDay))}</div>
+                <div class="muted">${esc(targetDay.subtitle)} · ${targetDay.chunks.length}표현</div>
+              </div>
+            </div>
+
+            <div class="today-steps-strip" aria-label="오늘 진행 단계">
+              ${previewSteps.map((s, idx) => {
+                const cls = active
+                  ? (idx < activeStepIdx ? 'done' : idx === activeStepIdx ? 'current' : '')
+                  : (idx === 0 ? 'current' : '');
+                return `<span class="today-step-chip ${cls}">${active && idx < activeStepIdx ? '✓' : idx + 1}. ${esc(s.label)}</span>`;
+              }).join('')}
+            </div>
+
+            <div class="tip-box">🎯 ${esc(formatText(concept === 'romance' ? targetDay.storyRomance : targetDay.storyChat))}</div>
+
+            <button class="btn btn-primary" data-action="start-day" data-day="${targetDay.day}" data-resume="${active ? active.stepId : ''}">
+              ${active ? `${esc(resumeSummary)}부터 이어하기 ▶` : `Day ${targetDay.day} 오늘 학습 시작하기 ▶`}
+            </button>
+            ${active ? `<button class="btn btn-ghost btn-sm" style="width:100%;" data-action="start-day" data-day="${targetDay.day}" data-resume="">Day ${targetDay.day} 처음부터 다시</button>` : ''}
+          </div>
+        `}
+
+        <!-- 3. TODAY'S EXPRESSION (respects user level selection + keeps level badge) -->
         <div class="glass card col daily-expr-card ${dailyExpr.done ? 'done' : ''}" style="gap:10px; padding:15px 16px;" data-section="daily-expression">
           <div class="row-between wrap" style="gap:6px;">
             <div class="row wrap" style="gap:6px;">
               <span class="pill" style="background:rgba(251,191,36,0.18); border-color:rgba(251,191,36,0.45); color:#fde68a;">☀️ 오늘의 표현 #${dailyExpr.index + 1}/${dailyExpr.total}</span>
               ${renderLevelBadge(dailyExpr.item.level)}
+              ${levelPref !== 'auto' ? `<span class="pill" style="font-size:0.7rem;">선택: ${esc(levelPrefMeta.label)}</span>` : ''}
             </div>
             ${dailyExpr.done ? '<span class="pill badge-safe">✓ 완료 (+15 XP)</span>' : '<span class="dim">+15 XP</span>'}
           </div>
@@ -6197,18 +7711,19 @@ body.theme-chat .episode-card.unlocked {
           </div>
           <div class="row-between" style="align-items:flex-start; gap:10px;">
             <div class="grow">
-              <div class="es-mid">${highlightFillerHtml(dailyExpr.item.es, dailyExpr.item.filler)}</div>
+              <div class="es-mid">${renderSentenceText(dailyExpr.item.es, { uid: 'daily_' + dailyExpr.item.id, filler: dailyExpr.item.filler })}</div>
               <div class="muted" style="margin-top:3px;">${esc(dailyExpr.item.ko)}</div>
             </div>
             <button class="icon-btn" data-action="speak-text" data-text="${esc(dailyExpr.item.es)}" aria-label="오늘의 표현 듣기">🔊</button>
           </div>
+          ${renderVocabDetailsBlock(dailyExpr.item.es, 'daily_' + dailyExpr.item.id)}
           <div class="dim">💡 ${esc(dailyExpr.item.note)}</div>
           <button class="btn ${dailyExpr.done ? 'btn-ghost' : 'btn-glass'} btn-sm" style="width:100%;" data-action="complete-daily-expr" ${dailyExpr.done ? 'disabled' : ''}>
             ${dailyExpr.done ? '✅ 오늘의 표현 학습 완료됨' : '✓ 오늘의 표현 따라 말했어요 (+15 XP)'}
           </button>
         </div>
 
-        <!-- TODAY'S MISSION (매일 바뀌는 도전 1개 + 보상 XP) -->
+        <!-- 4. TODAY'S MISSION -->
         <div class="glass card col mission-card ${mission.state.completed ? 'done' : ''}" data-section="daily-mission">
           <div class="row-between wrap" style="gap:6px;">
             <span class="pill" style="background:rgba(168,85,247,0.18); border-color:rgba(168,85,247,0.45); color:#e9d5ff;">🎯 오늘의 미션</span>
@@ -6228,159 +7743,132 @@ body.theme-chat .episode-card.unlocked {
           </div>
         </div>
 
-        <!-- ABOVE-THE-FOLD: TODAY'S LOOP HERO CARD -->
-        <div class="glass-strong card col" style="gap:12px;">
-          <div class="row-between wrap" style="gap:6px;">
-            <span class="pill ${active ? 'badge-friends' : (doneToday || all7Done) ? 'badge-safe' : ''}" style="${!active && !doneToday && !all7Done ? 'background:rgba(255,255,255,0.16); color:#fff;' : ''}">
-              ${active ? `⏸️ 진행 중 · Day ${targetDay.day}` : all7Done ? '🏆 7일 완주 달성! · 복습 추천' : doneToday ? `✅ 오늘 학습 완료! · 다음 Day ${targetDay.day}` : `🔥 오늘 할 일 · Day ${targetDay.day}`}
-            </span>
-            <div class="row" style="gap:6px;">
-              ${dueSummary.dueCount > 0 ? `<span class="pill badge-friends">🔁 복습 ${dueSummary.dueCount}개</span>` : ''}
-              <span class="dim">${compact ? '3단계 · 약 10분' : '6단계 · 약 15~20분'}</span>
+        ${graduated ? `
+          <!-- GRADUATE MODE: ACTIVE INTIMACY EVENTS + NEXT STEP (A1 EXPANSION COURSE) -->
+          ${intimacyEventsCardHtml}
+
+          <div class="glass card col expansion-card" style="gap:11px; padding:15px 16px;" data-section="a1-expansion">
+            <div class="row-between wrap" style="gap:6px;">
+              <span class="pill badge-level-intermediate">🚀 다음 단계 안내 · A1 확장 코스</span>
+              <span class="pill">Day 8~14 예고</span>
             </div>
-          </div>
-
-          <div class="row" style="gap:12px;">
-            <div style="font-size:2rem;">${dayIcon(targetDay)}</div>
-            <div class="grow">
-              <div class="title-lg">Day ${targetDay.day}. ${esc(dayTitle(targetDay))}</div>
-              <div class="muted">${esc(targetDay.subtitle)} · ${targetDay.chunks.length}표현</div>
-            </div>
-          </div>
-
-          <div class="today-steps-strip" aria-label="오늘 진행 단계">
-            ${previewSteps.map((s, idx) => {
-              const cls = active
-                ? (idx < activeStepIdx ? 'done' : idx === activeStepIdx ? 'current' : '')
-                : (idx === 0 ? 'current' : '');
-              return `<span class="today-step-chip ${cls}">${active && idx < activeStepIdx ? '✓' : idx + 1}. ${esc(s.label)}</span>`;
-            }).join('')}
-          </div>
-
-          <div class="tip-box">🎯 ${esc(formatText(concept === 'romance' ? targetDay.storyRomance : targetDay.storyChat))}</div>
-
-          <button class="btn btn-primary" data-action="start-day" data-day="${targetDay.day}" data-resume="${active ? active.stepId : ''}">
-            ${active ? `${esc(resumeSummary)}부터 이어하기 ▶` : `Day ${targetDay.day} 오늘 학습 시작하기 ▶`}
-          </button>
-          ${active ? `<button class="btn btn-ghost btn-sm" style="width:100%;" data-action="start-day" data-day="${targetDay.day}" data-resume="">Day ${targetDay.day} 처음부터 다시</button>` : ''}
-        </div>
-
-        <div class="stat-grid">
-          <div class="stat-box">
-            <div class="dim">🔥 누적 학습일</div>
-            <div class="stat-val">${state.progress.totalActiveDays}일</div>
-          </div>
-          <div class="stat-box">
-            <div class="dim">${info.icon} ${info.label}</div>
-            <div class="stat-val">Lv.${info.level}</div>
-          </div>
-          <div class="stat-box">
-            <div class="dim">✅ 완주</div>
-            <div class="stat-val">${completed.length}/7일</div>
-          </div>
-        </div>
-
-        <div class="mode-toggle-row">
-          <button class="mode-toggle-btn ${fast ? 'on' : ''}" data-action="toggle-fast-mode" role="switch" aria-checked="${fast}">
             <div>
-              <div class="title-sm">⚡ 빠른 시작</div>
-              <div class="dim">${fast ? 'ON · 4초+α' : 'OFF · 5초+α'}</div>
+              <div class="title-md">A1 확장 코스: 마드리드 실전 2주차</div>
+              <div class="dim" style="margin-top:2px;">7일 생존 코스를 완주했어요! 다음 단계에서는 병원·숙소·기차·취미·약속 조율까지 확장해요.</div>
             </div>
-            <span class="pill ${fast ? 'badge-fast' : ''}">${fast ? 'ON' : 'OFF'}</span>
-          </button>
-          <button class="mode-toggle-btn ${compact ? 'on' : ''}" data-action="toggle-compact" role="switch" aria-checked="${compact}">
-            <div>
-              <div class="title-sm">⏱️ 10분 축소</div>
-              <div class="dim">${compact ? '3단계 핵심' : '6단계 풀루프'}</div>
-            </div>
-            <span class="pill ${compact ? 'badge-safe' : ''}">${compact ? 'ON' : 'OFF'}</span>
-          </button>
-        </div>
-
-        <!-- INTIMACY EVENTS PREVIEW -->
-        <div class="glass card col" style="gap:10px; padding:14px 16px;" data-section="intimacy-events">
-          <div class="row-between wrap" style="gap:6px;">
-            <span class="title-sm">💌 ${info.label} 이벤트 (${evStatus.unlockedList.length}/${INTIMACY_EVENTS.length})</span>
-            <span class="pill ${evStatus.nextEvent ? 'badge-friends' : 'badge-safe'}">
-              ${evStatus.nextEvent ? `다음 이벤트까지 ${evStatus.ptsNeeded} pt` : '전체 에피소드 해금!'}
-            </span>
-          </div>
-          <div class="progress-track">
-            <div class="progress-fill" style="width:${evStatus.pctToNext}%"></div>
-          </div>
-          ${evStatus.unlockedList.length > 0 ? (() => {
-            const latestEv = evStatus.unlockedList[evStatus.unlockedList.length - 1];
-            const latestCopy = resolveEventCopy(latestEv);
-            return `
-              <button class="episode-card unlocked" data-action="open-episode" data-id="${latestEv.id}">
-                <span style="font-size:1.5rem;">${latestEv.emoji}</span>
-                <div class="grow">
-                  <div class="title-sm" style="color:#fff;">해금됨: ${esc(latestCopy.title)}</div>
-                  <div class="dim">탭해서 ${esc(p.nameKo)}와의 에피소드 카드 읽기</div>
+            <div class="expansion-list">
+              ${A1_EXPANSION_PREVIEW.map(item => `
+                <div class="expansion-item">
+                  <span style="font-size:1.15rem;">${item.icon}</span>
+                  <div class="grow">
+                    <div class="title-sm" style="font-size:0.84rem;">Day ${item.day}. ${esc(item.title)}</div>
+                    <div class="dim">${esc(item.sample)}</div>
+                  </div>
                 </div>
-                <span class="pill badge-safe">열기</span>
-              </button>
-            `;
-          })() : ''}
-          ${evStatus.nextEvent ? (() => {
-            const nextCopy = resolveEventCopy(evStatus.nextEvent);
-            return `
-              <div class="episode-card locked">
-                <span style="font-size:1.4rem;">🔒</span>
-                <div class="grow">
-                  <div class="title-sm">${esc(nextCopy.title)}</div>
-                  <div class="dim">${info.label} ${evStatus.nextEvent.minPts} pt 달성 시 해금 (현재 ${evStatus.pts} pt · ${evStatus.ptsNeeded} pt 남음)</div>
+              `).join('')}
+            </div>
+            <div class="tip-box">
+              💡 확장 코스가 열리기 전까지 위 <strong>학습 레벨 선택</strong>을 <strong>🌿 중급(A2)</strong> 또는 <strong>🔥 고급(B1)</strong>으로 바꿔 매일 복습과 오늘의 표현을 이어가 보세요!
+            </div>
+          </div>
+        ` : ''}
+
+        <!-- COLLAPSED SECONDARY SECTIONS (Course list, Stats, Modes, Badges/Events) -->
+        <div class="glass card home-fold-card" data-fold="course">
+          <button class="home-fold-btn" data-action="toggle-home-fold" data-fold="course" aria-expanded="${Boolean(folds.course)}">
+            <span>📅 7일 코스 전체 · 학습 옵션 (${completed.length}/7일 완주)</span>
+            <span class="home-fold-chev" aria-hidden="true">▼</span>
+          </button>
+          ${folds.course ? `
+            <div class="home-fold-body">
+              <div class="stat-grid">
+                <div class="stat-box">
+                  <div class="dim">🔥 누적 학습일</div>
+                  <div class="stat-val">${state.progress.totalActiveDays}일</div>
+                </div>
+                <div class="stat-box">
+                  <div class="dim">${info.icon} ${info.label}</div>
+                  <div class="stat-val">Lv.${info.level}</div>
+                </div>
+                <div class="stat-box">
+                  <div class="dim">✅ 완주</div>
+                  <div class="stat-val">${completed.length}/7일</div>
                 </div>
               </div>
-            `;
-          })() : ''}
-        </div>
 
-        <!-- BADGE COLLECTION SUMMARY -->
-        <div class="glass card col" style="gap:10px; padding:14px 16px;" data-section="badges-summary">
-          <div class="row-between">
-            <span class="title-sm">🏅 배지 컬렉션 (${unlockedBadges.length}/${BADGE_DEFS.length})</span>
-            <button class="btn-link-sm" style="min-height:32px; padding:4px 8px;" data-action="go-tab" data-tab="record">전체 보기 ›</button>
-          </div>
-          <div class="badge-grid">
-            ${BADGE_DEFS.slice(0, 4).map(b => {
-              const on = unlockedBadges.includes(b.id);
-              return `
-                <div class="badge-chip ${on ? 'unlocked' : 'locked'}">
-                  <span class="badge-chip-ico">${b.emoji}</span>
+              <div class="mode-toggle-row">
+                <button class="mode-toggle-btn ${fast ? 'on' : ''}" data-action="toggle-fast-mode" role="switch" aria-checked="${fast}">
                   <div>
-                    <div class="badge-chip-title">${esc(b.title)}</div>
-                    <div class="badge-chip-desc">${esc(b.desc)}</div>
+                    <div class="title-sm">⚡ 빠른 시작</div>
+                    <div class="dim">${fast ? 'ON · 4초+α' : 'OFF · 5초+α'}</div>
                   </div>
-                </div>
-              `;
-            }).join('')}
-          </div>
+                  <span class="pill ${fast ? 'badge-fast' : ''}">${fast ? 'ON' : 'OFF'}</span>
+                </button>
+                <button class="mode-toggle-btn ${compact ? 'on' : ''}" data-action="toggle-compact" role="switch" aria-checked="${compact}">
+                  <div>
+                    <div class="title-sm">⏱️ 10분 축소</div>
+                    <div class="dim">${compact ? '3단계 핵심' : '6단계 풀루프'}</div>
+                  </div>
+                  <span class="pill ${compact ? 'badge-safe' : ''}">${compact ? 'ON' : 'OFF'}</span>
+                </button>
+              </div>
+
+              <div class="row-between" style="margin-top:2px;">
+                <span class="dim">초급 ${a1Count} · 중급 ${a2Count} · 고급 ${b1Count}</span>
+                <span class="dim">밀린 날 벌칙 없음</span>
+              </div>
+              ${DAYS.map(d => {
+                const isDone = completed.includes(d.day);
+                const isRec = !graduated && d.day === nextDayNum;
+                const isActiveDay = active && active.day === d.day;
+                return `
+                  <button class="day-item ${isDone ? 'completed' : ''} ${isRec ? 'recommended' : ''}" data-action="start-day" data-day="${d.day}" data-resume="${isActiveDay ? active.stepId : ''}">
+                    <div class="day-num">${isDone ? '✓' : 'D' + d.day}</div>
+                    <div class="grow">
+                      <div class="row wrap" style="gap:6px;">
+                        <span class="title-sm">${dayIcon(d)} ${esc(dayTitle(d))}</span>
+                        ${isActiveDay ? '<span class="pill badge-friends" style="font-size:0.7rem;">진행 중</span>' : isRec && !isDone ? '<span class="pill" style="font-size:0.7rem;">오늘 추천</span>' : ''}
+                      </div>
+                      <div class="dim">${esc(d.subtitle)} · ${d.chunks.length}표현 + 스트리트·지역팁</div>
+                    </div>
+                    <span class="dim">›</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          ` : ''}
         </div>
 
-        <div class="col" style="gap:9px;">
-          <div class="row-between">
-            <span class="title-sm">7일 회화 코스 (초급 ${a1Count} · 중급 ${a2Count} · 고급 ${b1Count})</span>
-            <span class="dim">밀린 날 벌칙 없음</span>
-          </div>
-          ${DAYS.map(d => {
-            const isDone = completed.includes(d.day);
-            const isRec = d.day === nextDayNum;
-            const isActiveDay = active && active.day === d.day;
-            return `
-              <button class="day-item ${isDone ? 'completed' : ''} ${isRec ? 'recommended' : ''}" data-action="start-day" data-day="${d.day}" data-resume="${isActiveDay ? active.stepId : ''}">
-                <div class="day-num">${isDone ? '✓' : 'D' + d.day}</div>
-                <div class="grow">
-                  <div class="row wrap" style="gap:6px;">
-                    <span class="title-sm">${dayIcon(d)} ${esc(dayTitle(d))}</span>
-                    ${isActiveDay ? '<span class="pill badge-friends" style="font-size:0.7rem;">진행 중</span>' : isRec && !isDone ? '<span class="pill" style="font-size:0.7rem;">오늘 추천</span>' : ''}
-                  </div>
-                  <div class="dim">${esc(d.subtitle)} · ${d.chunks.length}표현 + 스트리트·지역팁</div>
+        <div class="glass card home-fold-card" data-fold="extras">
+          <button class="home-fold-btn" data-action="toggle-home-fold" data-fold="extras" aria-expanded="${Boolean(folds.extras)}">
+            <span>🏅 배지 (${unlockedBadges.length}/${BADGE_DEFS.length})${graduated ? '' : ` · 💌 ${info.label} 이벤트 (${evStatus.unlockedList.length}/${INTIMACY_EVENTS.length})`}</span>
+            <span class="home-fold-chev" aria-hidden="true">▼</span>
+          </button>
+          ${folds.extras ? `
+            <div class="home-fold-body">
+              ${!graduated ? intimacyEventsCardHtml : ''}
+              <div class="col" style="gap:10px;" data-section="badges-summary">
+                <div class="row-between">
+                  <span class="title-sm">🏅 배지 컬렉션 (${unlockedBadges.length}/${BADGE_DEFS.length})</span>
+                  <button class="btn-link-sm" style="min-height:32px; padding:4px 8px;" data-action="go-tab" data-tab="record">전체 보기 ›</button>
                 </div>
-                <span class="dim">›</span>
-              </button>
-            `;
-          }).join('')}
+                <div class="badge-grid">
+                  ${BADGE_DEFS.slice(0, 4).map(b => {
+                    const on = unlockedBadges.includes(b.id);
+                    return `
+                      <div class="badge-chip ${on ? 'unlocked' : 'locked'}">
+                        <span class="badge-chip-ico">${b.emoji}</span>
+                        <div>
+                          <div class="badge-chip-title">${esc(b.title)}</div>
+                          <div class="badge-chip-desc">${esc(b.desc)}</div>
+                        </div>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+            </div>
+          ` : ''}
         </div>
       </div>
     `;
@@ -6459,13 +7947,14 @@ body.theme-chat .episode-card.unlocked {
                 <span class="dim">Day ${it.day} ${it.isStreet ? '· 🔥 스트리트' : it.level === 'A2-preview' ? '· ✨ A2 미리보기' : it.level === 'B1-chunk' ? '· 🌟 B1 덩어리' : ''}</span>
                 <span class="dim">${srsTag}</span>
               </div>
-              <div class="row-between" style="align-items:flex-start;">
+              <div class="row-between" style="align-items:flex-start; gap:8px;">
                 <div class="grow">
-                  <div class="es-mid">${highlightFillerHtml(it.es, it.filler)}</div>
+                  <div class="es-mid">${renderSentenceText(it.es, { uid: 'lib_' + it.id, filler: it.filler })}</div>
                   <div class="muted" style="margin-top:3px;">${esc(it.ko)}</div>
                 </div>
                 <button class="icon-btn" data-action="speak-text" data-text="${esc(it.es)}" aria-label="발음 듣기">🔊</button>
               </div>
+              ${renderVocabDetailsBlock(it.es, 'lib_' + it.id)}
               ${renderMetaPills(it)}
               ${AGE_META[state.profile.age].ustedHint && it.ustedTip ? `<div class="dim">💡 정중한 표현: ${esc(it.ustedTip)}</div>` : ''}
             </div>
@@ -6828,12 +8317,22 @@ body.theme-chat .episode-card.unlocked {
 
         ${loop.showSubtitles ? `
           <div class="col" style="gap:8px;">
-            ${lines.map((l, lIdx) => `
-              <button class="option-btn ${loop.listenPlaying && loop.listenLineIdx === lIdx ? 'is-speaking' : ''}" style="padding:11px 13px; min-height:48px;" data-action="speak-text" data-text="${esc(formatText(l.es))}">
-                <div class="title-sm" style="color:#fff;">🔊 ${esc(formatText(l.es))}</div>
-                <div class="dim">${esc(formatText(l.ko))}</div>
-              </button>
-            `).join('')}
+            ${lines.map((l, lIdx) => {
+              const uid = `listen_${dayObj.day}_${lIdx}`;
+              const esFormatted = formatText(l.es);
+              return `
+                <div class="listen-sub-row ${loop.listenPlaying && loop.listenLineIdx === lIdx ? 'is-speaking' : ''}" data-listen-line="${lIdx}">
+                  <div class="row-between" style="align-items:flex-start; gap:8px;">
+                    <div class="grow">
+                      <div class="title-sm" style="color:#fff;">${renderSentenceText(esFormatted, { uid })}</div>
+                      <div class="dim" style="margin-top:2px;">${esc(formatText(l.ko))}</div>
+                    </div>
+                    <button class="icon-btn" data-action="speak-text" data-text="${esc(esFormatted)}" aria-label="이 문장 듣기">🔊</button>
+                  </div>
+                  ${renderVocabDetailsBlock(esFormatted, uid, { compactBar: true })}
+                </div>
+              `;
+            }).join('')}
           </div>
         ` : ''}
       </div>
@@ -6904,9 +8403,10 @@ body.theme-chat .episode-card.unlocked {
         ${renderMetaPills(item)}
 
         <div class="col" style="gap:6px; padding:8px 0;">
-          <div class="es-big">${highlightFillerHtml(item.es, item.filler)}</div>
+          <div class="es-big">${renderSentenceText(item.es, { uid: 'shadow_' + item.id, filler: item.filler })}</div>
           <div class="muted">${esc(item.ko)}</div>
         </div>
+        ${renderVocabDetailsBlock(item.es, 'shadow_' + item.id)}
 
         <div class="tip-box">💡 ${esc(item.note)}${AGE_META[state.profile.age].ustedHint && item.ustedTip ? `<br>🙇 ${esc(item.ustedTip)}` : ''}</div>
 
@@ -7025,6 +8525,7 @@ body.theme-chat .episode-card.unlocked {
           <div class="row wrap" style="gap:6px;">
             <span class="pill">대답하기 ${loop.recallIdx + 1} / ${items.length}</span>
             ${renderLevelBadge(item.level)}
+            ${getLevelPref() !== 'auto' ? `<span class="pill" style="font-size:0.7rem;">선택: ${esc(getLevelPrefMeta().label)}</span>` : ''}
             ${loop.correctStreak >= 2 ? `<span class="pill badge-friends">🔥 ${loop.correctStreak}연속</span>` : ''}
           </div>
           <span class="dim">${loop.recallTimerMax}초 인출 훈련${fast ? ' · 빠른 시작' : ''}</span>
@@ -7073,8 +8574,9 @@ body.theme-chat .episode-card.unlocked {
         ` : `
           <div class="divider"></div>
           <div class="col" style="gap:8px; width:100%;">
-            <div class="es-big">${highlightFillerHtml(item.es, item.filler)}</div>
+            <div class="es-big">${renderSentenceText(item.es, { uid: 'recall_' + item.id, filler: item.filler })}</div>
             ${renderMetaPills(item)}
+            ${renderVocabDetailsBlock(item.es, 'recall_' + item.id)}
             <div class="tip-box" style="text-align:left;">💡 ${esc(item.note)}</div>
             ${loop.recallSttText ? `<div class="dim">내 발화 인식: "${esc(loop.recallSttText)}" (일치율 ${stt.similarity(loop.recallSttText, item.es)}%)</div>` : ''}
             <button class="btn btn-glass btn-sm" style="margin:0 auto;" data-action="speak-text" data-text="${esc(item.es)}">🔊 원음 다시 듣기</button>
@@ -7130,15 +8632,22 @@ body.theme-chat .episode-card.unlocked {
         ` : ''}
 
         <div class="chat-log" id="rp-chat-log">
-          ${loop.rpHistory.map(m => m.who === 'partner' ? `
-            <button type="button" class="bubble bubble-partner" style="${m.isSurprise ? 'border-color:rgba(251,191,36,0.65); background:rgba(245,158,11,0.14);' : ''}" data-action="speak-text" data-text="${esc(m.text)}" aria-label="상대 대사 다시 듣기: ${esc(m.text)}">
-              ${m.isSurprise ? '⚡ ' : '🔊 '}${esc(m.text)}
-            </button>
-          ` : `
-            <div class="bubble bubble-user">
-              ✓ ${esc(m.text)}
-            </div>
-          `).join('')}
+          ${loop.rpHistory.map((m, mIdx) => {
+            const uid = `rp_${dayObj.day}_${mIdx}`;
+            return m.who === 'partner' ? `
+              <div class="bubble bubble-partner" style="${m.isSurprise ? 'border-color:rgba(251,191,36,0.65); background:rgba(245,158,11,0.14);' : ''}">
+                <div class="row-between" style="align-items:flex-start; gap:8px;">
+                  <div class="grow">${m.isSurprise ? '⚡ ' : ''}${renderSentenceText(m.text, { uid })}</div>
+                  <button type="button" class="mini-speak-btn" data-action="speak-text" data-text="${esc(m.text)}" aria-label="상대 대사 다시 듣기: ${esc(m.text)}">🔊</button>
+                </div>
+                ${renderVocabDetailsBlock(m.text, uid, { compactBar: true })}
+              </div>
+            ` : `
+              <div class="bubble bubble-user">
+                ✓ ${esc(m.text)}
+              </div>
+            `;
+          }).join('')}
 
           ${loop.rpWrongMsg ? `
             <div class="bubble bubble-correction ${loop.rpShake ? 'shake' : ''}">
@@ -7187,10 +8696,11 @@ body.theme-chat .episode-card.unlocked {
         </div>
 
         <div class="col center" style="gap:8px; padding:12px 0;">
-          <div style="font-size:2rem; font-weight:900; color:#fff; letter-spacing:-0.02em;">${esc(st.es)}</div>
+          <div style="font-size:2rem; font-weight:900; color:#fff; letter-spacing:-0.02em;">${renderSentenceText(st.es, { uid: 'street_' + st.id })}</div>
           <div class="title-md" style="color:var(--accent-2);">${esc(st.ko)}</div>
           <div style="margin-top:4px;">${renderMetaPills(st)}</div>
         </div>
+        ${renderVocabDetailsBlock(st.es, 'street_' + st.id)}
 
         <button class="btn btn-glass" data-action="speak-text" data-text="${esc(st.es)}">
           🔊 원어민 발음 듣기
@@ -7201,8 +8711,9 @@ body.theme-chat .episode-card.unlocked {
             <span class="dim">실전 미니 대화</span>
             <button class="btn btn-ghost btn-sm" data-action="speak-text" data-text="${esc(st.exampleEs.replace(/—/g, ''))}">🔊 예문 듣기</button>
           </div>
-          <div class="title-sm" style="color:#fff;">${esc(st.exampleEs)}</div>
+          <div class="title-sm" style="color:#fff;">${renderSentenceText(st.exampleEs, { uid: 'street_ex_' + st.id })}</div>
           <div class="muted">${esc(st.exampleKo)}</div>
+          ${renderVocabDetailsBlock(st.exampleEs, 'street_ex_' + st.id)}
         </div>
 
         <div class="tip-box"><strong>언제 쓰나요?</strong><br>${esc(st.when)}</div>
@@ -7249,8 +8760,9 @@ body.theme-chat .episode-card.unlocked {
       <div class="glass-strong card col center" style="gap:14px;">
         <div class="row-between" style="width:100%;">
           <div class="row wrap" style="gap:6px;">
-            <span class="pill">SRS 복습 ${loop.srsIdx + 1} / ${queue.length}</span>
+            <span class="pill">${loop.graduateReview ? '🎓 졸업 복습' : 'SRS 복습'} ${loop.srsIdx + 1} / ${queue.length}</span>
             ${renderLevelBadge(item.level)}
+            ${getLevelPref() !== 'auto' ? `<span class="pill" style="font-size:0.7rem;">선택: ${esc(getLevelPrefMeta().label)}</span>` : ''}
           </div>
           <span class="pill badge-friends">${esc(entry.tag)}</span>
         </div>
@@ -7270,8 +8782,9 @@ body.theme-chat .episode-card.unlocked {
         ` : `
           <div class="divider"></div>
           <div class="col" style="gap:8px; width:100%;">
-            <div class="es-big">${highlightFillerHtml(item.es, item.filler)}</div>
+            <div class="es-big">${renderSentenceText(item.es, { uid: 'srs_' + item.id + '_' + loop.srsIdx, filler: item.filler })}</div>
             ${renderMetaPills(item)}
+            ${renderVocabDetailsBlock(item.es, 'srs_' + item.id + '_' + loop.srsIdx, { section: 'srs-vocab' })}
             <div class="tip-box" style="text-align:left;">💡 ${esc(item.note)}</div>
             <button class="btn btn-glass btn-sm" style="margin:0 auto;" data-action="speak-text" data-text="${esc(item.es)}">🔊 발음 듣기</button>
           </div>
@@ -7300,9 +8813,15 @@ body.theme-chat .episode-card.unlocked {
     return `
       <div class="page" style="padding-top:24px;">
         <div class="glass-strong card col center" style="gap:15px; padding:22px 18px;">
-          <div style="font-size:3rem;">${c.dayNum === 7 && state.progress.completedDays.length >= 7 ? '🏆' : '🎉'}</div>
-          <h1 class="title-lg">Day ${c.dayNum}. ${esc(c.dayTitle)} 완료!</h1>
-          <p class="muted">${c.compact ? '10분 축소 모드로 오늘 학습을 지켜냈어요!' : '전체 6단계 루프를 완주했어요! 입이 한결 가벼워졌죠?'}</p>
+          <div style="font-size:3rem;">${c.isGradReview ? '🎓' : (c.dayNum === 7 && state.progress.completedDays.length >= 7 ? '🏆' : '🎉')}</div>
+          <h1 class="title-lg">${c.isGradReview ? `${esc(c.dayTitle)} 완료!` : `Day ${c.dayNum}. ${esc(c.dayTitle)} 완료!`}</h1>
+          <p class="muted">${c.isGradReview ? '졸업 후에도 매일 감각을 유지하는 모습이 멋져요!' : c.compact ? '10분 축소 모드로 오늘 학습을 지켜냈어요!' : '전체 6단계 루프를 완주했어요! 입이 한결 가벼워졌죠?'}</p>
+          ${!c.isGradReview && state.progress.completedDays.length >= 7 ? `
+            <div class="notice-box" style="width:100%; background:rgba(251,191,36,0.14); border-color:rgba(251,191,36,0.5); color:#fef3c7;">
+              🎓 <strong>7일 완주 달성! 졸업 후 모드가 열렸어요!</strong><br>
+              홈으로 돌아가면 복습 루프 · 오늘의 표현 · 미션 · 친밀도 이벤트와 다음 단계(A1 확장 코스) 안내를 이용할 수 있어요.
+            </div>
+          ` : ''}
 
           <div class="stat-grid" style="width:100%;">
             <div class="stat-box">
@@ -7433,6 +8952,18 @@ body.theme-chat .episode-card.unlocked {
                 <div class="title-sm">남성 · 디에고</div>
                 <div class="dim">Diego (es-ES)</div>
               </button>
+            </div>
+          </div>
+
+          <div class="col" style="gap:8px;">
+            <div class="title-sm">학습 레벨 선택 (오늘의 표현·대답·복습 반영)</div>
+            <div class="choice-grid">
+              ${LEVEL_PREF_OPTIONS.map(opt => `
+                <button class="choice-card ${getLevelPref() === opt.id ? 'selected' : ''}" style="min-height:64px; padding:11px 12px;" data-action="set-level-pref" data-val="${opt.id}">
+                  <div class="title-sm">${opt.emoji} ${esc(opt.label)}</div>
+                  <div class="dim">${esc(opt.desc)}</div>
+                </button>
+              `).join('')}
             </div>
           </div>
 
@@ -7726,6 +9257,30 @@ body.theme-chat .episode-card.unlocked {
           }
         }
         render();
+        break;
+      }
+      case 'set-level-pref': {
+        const val = btn.dataset.val;
+        if (['auto', 'beginner', 'intermediate', 'advanced'].includes(val)) {
+          state.profile.levelPref = val;
+          saveState();
+          const m = getLevelPrefMeta(val);
+          showToast(`${m.short} 선택됨 · 오늘의 표현·대답하기·복습이 ${m.desc}으로 맞춰져요`, 'good');
+          render();
+        }
+        break;
+      }
+      case 'toggle-home-fold': {
+        const key = btn.dataset.fold;
+        if (!ui.homeFolds) ui.homeFolds = { course: false, extras: false };
+        if (key) {
+          ui.homeFolds[key] = !ui.homeFolds[key];
+          render();
+        }
+        break;
+      }
+      case 'start-graduate-review': {
+        startGraduateReview();
         break;
       }
       case 'pick-start-mode':
@@ -8438,6 +9993,42 @@ body.theme-chat .episode-card.unlocked {
         break;
       }
 
+      // Interactive vocabulary tap-to-expand
+      case 'toggle-vocab': {
+        ev.stopPropagation();
+        const uid = btn.dataset.uid;
+        const word = btn.dataset.word;
+        if (!uid || !word) break;
+        if (!ui.vocabOpen) ui.vocabOpen = {};
+        if (ui.vocabOpen[uid] === word) {
+          delete ui.vocabOpen[uid];
+        } else {
+          ui.vocabOpen[uid] = word;
+        }
+        haptic.tap();
+        render();
+        break;
+      }
+      case 'close-vocab': {
+        ev.stopPropagation();
+        const uid = btn.dataset.uid;
+        if (uid && ui.vocabOpen) {
+          delete ui.vocabOpen[uid];
+          render();
+        }
+        break;
+      }
+      case 'toggle-vocab-all': {
+        ev.stopPropagation();
+        const uid = btn.dataset.uid;
+        if (!uid) break;
+        if (!ui.vocabAllOpen) ui.vocabAllOpen = {};
+        ui.vocabAllOpen[uid] = !ui.vocabAllOpen[uid];
+        haptic.tap();
+        render();
+        break;
+      }
+
       // Step 6: SRS
       case 'srs-reveal': {
         if (!ui.loop) return;
@@ -8454,8 +10045,13 @@ body.theme-chat .episode-card.unlocked {
     }
   });
 
-  // Keyboard Escape closes open modals; visibilitychange pauses/resumes Recall timer
+  // Keyboard Escape closes open modals; Enter/Space toggles focused vocab word
   document.addEventListener('keydown', (ev) => {
+    if ((ev.key === 'Enter' || ev.key === ' ') && ev.target && ev.target.classList && ev.target.classList.contains('vocab-word')) {
+      ev.preventDefault();
+      ev.target.click();
+      return;
+    }
     if (ev.key === 'Escape') {
       if (ui.levelUpModal) {
         ui.levelUpModal = null;
