@@ -1832,6 +1832,25 @@ body.theme-chat .listen-sub-row.is-speaking {
   flex-shrink: 0;
   vertical-align: middle;
 }
+.app-version-footer {
+  text-align: center;
+  font-size: 0.76rem;
+  color: var(--text-dim);
+  padding: 6px 0 4px;
+  letter-spacing: 0.01em;
+}
+.app-version-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 0.76rem;
+  font-weight: 700;
+}
 </style>
 </head>
 <body>
@@ -1843,6 +1862,9 @@ body.theme-chat .listen-sub-row.is-speaking {
   'use strict';
 
   const STORAGE_KEY = 'hola_es_mvp_v1';
+  const APP_VERSION = '1.0.0';
+  const SW_UPDATED_FLAG_KEY = 'hola_es_sw_updated_v1';
+  const SW_SEEN_VERSION_KEY = 'hola_es_seen_version_v1';
 
   // Inline SVG data URIs for partner avatars (zero external network calls)
   const AVATARS = {
@@ -4994,13 +5016,13 @@ body.theme-chat .listen-sub-row.is-speaking {
   // TOAST
   // =========================================================================
   let toastTimer = null;
-  function showToast(msg, tone) {
+  function showToast(msg, tone, duration) {
     const root = document.getElementById('toast-root');
     if (!root) return;
     const toneCls = tone === 'good' ? ' toast-good' : tone === 'warn' ? ' toast-warn' : '';
     root.innerHTML = `<div class="toast${toneCls}" role="status" aria-live="polite">${esc(msg)}</div>`;
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => { root.innerHTML = ''; }, 2800);
+    toastTimer = setTimeout(() => { root.innerHTML = ''; }, typeof duration === 'number' ? duration : 2800);
   }
 
   function esc(s) {
@@ -9296,6 +9318,10 @@ body.theme-chat .listen-sub-row.is-speaking {
             </div>
           ` : ''}
         </div>
+
+        <div class="app-version-footer" data-app-version="${esc(APP_VERSION)}">
+          Hola! 스페인어 · v${esc(APP_VERSION)} · 오프라인 지원
+        </div>
       </div>
     `;
   }
@@ -10482,6 +10508,16 @@ body.theme-chat .listen-sub-row.is-speaking {
           </div>
 
           <div class="divider"></div>
+          <div class="col" style="gap:8px;">
+            <div class="row-between">
+              <div class="title-sm">앱 정보 · 자동 업데이트</div>
+              <span class="app-version-pill" id="app-version-badge" data-app-version="${esc(APP_VERSION)}">v${esc(APP_VERSION)}</span>
+            </div>
+            <div class="dim">앱을 열 때마다 새 버전을 자동으로 확인해 적용하며, 오프라인에서도 학습할 수 있어요.</div>
+            <button class="btn btn-glass btn-sm" style="width:100%;" data-action="check-update">🔄 지금 새 버전 확인</button>
+          </div>
+
+          <div class="divider"></div>
           ${!ui.resetArmed ? `
             <button class="btn btn-bad btn-sm" style="width:100%;" data-action="reset-arm">학습 진도 초기화</button>
           ` : `
@@ -10988,6 +11024,22 @@ body.theme-chat .listen-sub-row.is-speaking {
       case 'import-data': {
         const inp = document.getElementById('import-json-input');
         if (inp) inp.click();
+        break;
+      }
+      case 'check-update': {
+        if (!('serviceWorker' in navigator) || !swRegistration) {
+          showToast(`현재 버전 v${APP_VERSION} · 이 환경에서는 자동 업데이트 확인을 지원하지 않아요.`);
+          break;
+        }
+        if (typeof navigator.onLine === 'boolean' && !navigator.onLine) {
+          showToast('오프라인 상태예요. 온라인에 연결되면 자동으로 새 버전을 확인해요.', 'warn');
+          break;
+        }
+        checkForAppUpdate(true).then((hasUpdate) => {
+          if (!hasUpdate) {
+            showToast(`최신 버전(v${APP_VERSION})을 사용 중이에요.`, 'good');
+          }
+        });
         break;
       }
       case 'reset-arm': {
@@ -11506,9 +11558,131 @@ body.theme-chat .listen-sub-row.is-speaking {
     }
   });
 
+  // =========================================================================
+  // SERVICE WORKER: AUTO UPDATE & OFFLINE CACHE
+  // =========================================================================
+  let swRegistration = null;
+  let swLastCheckAt = 0;
+
+  function safeStorageGet(store, key) {
+    try { return store ? store.getItem(key) : null; } catch (_) { return null; }
+  }
+  function safeStorageSet(store, key, val) {
+    try { if (store) store.setItem(key, val); } catch (_) {}
+  }
+  function safeStorageRemove(store, key) {
+    try { if (store) store.removeItem(key); } catch (_) {}
+  }
+
+  function consumeUpdateToastIfNeeded() {
+    const flagged = safeStorageGet(window.sessionStorage, SW_UPDATED_FLAG_KEY) === '1'
+      || safeStorageGet(window.localStorage, SW_UPDATED_FLAG_KEY) === '1';
+    if (flagged) {
+      safeStorageRemove(window.sessionStorage, SW_UPDATED_FLAG_KEY);
+      safeStorageRemove(window.localStorage, SW_UPDATED_FLAG_KEY);
+    }
+    const prevVersion = safeStorageGet(window.localStorage, SW_SEEN_VERSION_KEY);
+    const versionChanged = Boolean(prevVersion && prevVersion !== APP_VERSION);
+    safeStorageSet(window.localStorage, SW_SEEN_VERSION_KEY, APP_VERSION);
+
+    if (flagged || versionChanged) {
+      showToast('새 버전으로 업데이트됐어요', 'good', 3600);
+    }
+  }
+
+  function checkForAppUpdate(force) {
+    if (!swRegistration) return Promise.resolve(false);
+    const now = Date.now();
+    if (!force && now - swLastCheckAt < 3000) return Promise.resolve(false);
+    swLastCheckAt = now;
+    return swRegistration.update()
+      .then(() => {
+        if (!swRegistration) return false;
+        if (swRegistration.waiting) {
+          try { swRegistration.waiting.postMessage({ type: 'SKIP_WAITING' }); } catch (_) {}
+          return true;
+        }
+        return Boolean(swRegistration.installing);
+      })
+      .catch(() => false);
+  }
+
+  function initServiceWorker() {
+    if (!('serviceWorker' in navigator)) return;
+    const isSecureContext = location.protocol === 'https:'
+      || location.hostname === 'localhost'
+      || location.hostname === '127.0.0.1';
+    if (!isSecureContext) return;
+
+    let currentController = navigator.serviceWorker.controller;
+    let isRefreshing = false;
+
+    const activateWorker = (worker) => {
+      if (!worker) return;
+      try { worker.postMessage({ type: 'SKIP_WAITING' }); } catch (_) {}
+    };
+
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      const nextController = navigator.serviceWorker.controller;
+      if (!currentController) {
+        // Initial SW activation claiming this client (not an update)
+        currentController = nextController;
+        return;
+      }
+      if (isRefreshing || nextController === currentController) return;
+      isRefreshing = true;
+      safeStorageSet(window.sessionStorage, SW_UPDATED_FLAG_KEY, '1');
+      safeStorageSet(window.localStorage, SW_UPDATED_FLAG_KEY, '1');
+      window.location.reload();
+    });
+
+    const registerSw = () => {
+      navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' })
+        .then((reg) => {
+          swRegistration = reg;
+
+          if (reg.waiting && navigator.serviceWorker.controller) {
+            activateWorker(reg.waiting);
+          }
+
+          reg.addEventListener('updatefound', () => {
+            const installingWorker = reg.installing;
+            if (!installingWorker) return;
+            installingWorker.addEventListener('statechange', () => {
+              if (installingWorker.state === 'installed' && navigator.serviceWorker.controller) {
+                activateWorker(installingWorker);
+              }
+            });
+          });
+
+          // Automatically check for a new version every time the app is opened
+          checkForAppUpdate(true);
+        })
+        .catch(() => {});
+    };
+
+    if (document.readyState === 'complete') {
+      registerSw();
+    } else {
+      window.addEventListener('load', registerSw, { once: true });
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) checkForAppUpdate(false);
+    });
+    window.addEventListener('pageshow', (ev) => {
+      if (ev && ev.persisted) checkForAppUpdate(false);
+    });
+    window.addEventListener('online', () => {
+      checkForAppUpdate(false);
+    });
+  }
+
   // Initial render
   appReady = true;
   render();
+  consumeUpdateToastIfNeeded();
+  initServiceWorker();
 })();
 </script>
 </body>
