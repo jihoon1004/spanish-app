@@ -1184,44 +1184,160 @@ body.theme-chat .filter-chip.active { color: #ffffff; }
   gap: 8px;
 }
 
-/* Named Stepper for Daily Loop */
-.step-track {
-  display: grid;
-  gap: 6px;
-  width: 100%;
+/* Unified Loop Gauge (v1.1.6): fixed under the top bar, one bar = stage + in-stage progress */
+/* Gauge height = fixed px (padding 15 + border 1 + bar 10 + gaps 10) + text lines (25px + 15px at scale 1).
+   Computed on #app so body.age-60plus font-scale is picked up. */
+#app.has-loop-gauge {
+  --loop-gauge-h: calc(36px + 40px * var(--font-scale));
+  padding-top: calc(var(--top-bar-h) + var(--safe-top) + var(--loop-gauge-h));
 }
-
-.step-cell {
+.loop-gauge {
+  position: fixed;
+  top: calc(var(--top-bar-h) + var(--safe-top));
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 480px;
+  z-index: 34;
+  padding: 7px 16px 8px;
+  background: rgba(11, 13, 20, 0.9);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 4px;
+  gap: 5px;
+}
+.loop-gauge-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
   min-width: 0;
 }
-
-.step-bar {
-  width: 100%;
-  height: 6px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.12);
-  transition: background 0.25s;
-}
-
-.step-cell.done .step-bar { background: var(--safe); }
-.step-cell.active .step-bar { background: var(--accent-grad); }
-
-.step-lbl {
-  font-size: 0.68rem;
-  font-weight: 700;
-  color: var(--text-dim);
+.loop-gauge-stage {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: #fff;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  max-width: 100%;
+}
+.loop-gauge-stage .lg-inner {
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-left: 4px;
+}
+.loop-gauge-pct {
+  font-size: 1.05rem;
+  font-weight: 900;
+  color: var(--accent-2);
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+.loop-gauge-bar {
+  position: relative;
+  width: 100%;
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+.loop-gauge-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--accent-grad);
+  transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.loop-gauge-tick {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  margin-left: -1px;
+  background: rgba(11, 13, 20, 0.85);
+}
+.loop-gauge-labels {
+  display: grid;
+  gap: 2px;
+}
+.loop-gauge-labels span {
+  font-size: 0.62rem;
+  font-weight: 700;
+  color: var(--text-dim);
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.loop-gauge-labels span.done { color: #86efac; }
+.loop-gauge-labels span.active { color: #fff; }
+.loop-gauge.stage-changed .loop-gauge-bar { animation: gaugeGlow 0.9s ease-out; }
+.loop-gauge.stage-changed .loop-gauge-stage { animation: gaugeStageIn 0.45s ease-out; }
+.loop-gauge.stage-changed .loop-gauge-labels span.active { animation: gaugeStageIn 0.45s ease-out; }
+@keyframes gaugeGlow {
+  0% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.55); }
+  100% { box-shadow: 0 0 0 7px rgba(255, 255, 255, 0); }
+}
+@keyframes gaugeStageIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
-.step-cell.done .step-lbl { color: #86efac; }
-.step-cell.active .step-lbl { color: #ffffff; }
+/* Home Progress Hero (course Day n/28 + XP, large) */
+.home-gauge {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.home-gauge + .home-gauge {
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+.home-gauge-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+}
+.home-gauge-kicker {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+.home-gauge-big {
+  font-size: 1.9rem;
+  font-weight: 900;
+  line-height: 1.1;
+  color: #fff;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.home-gauge-big small {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+.home-gauge-pct {
+  font-size: 1.25rem;
+  font-weight: 900;
+  color: var(--accent-2);
+  font-variant-numeric: tabular-nums;
+}
+.home-gauge-bar {
+  width: 100%;
+  height: 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+.home-gauge-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--accent-grad);
+  transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.home-gauge-fill.course { background: linear-gradient(90deg, #22c55e, #86efac); }
 
 /* Home Today Roadmap Strip */
 .today-steps-strip {
@@ -1921,7 +2037,7 @@ body.theme-chat .listen-sub-row.is-speaking {
   'use strict';
 
   const STORAGE_KEY = 'hola_es_mvp_v1';
-  const APP_VERSION = '1.1.5';
+  const APP_VERSION = '1.1.6';
   const SW_UPDATED_FLAG_KEY = 'hola_es_sw_updated_v1';
   const SW_SEEN_VERSION_KEY = 'hola_es_seen_version_v1';
 
@@ -11820,12 +11936,12 @@ body.theme-chat .listen-sub-row.is-speaking {
     } else if (ui.view === 'loop' && ui.loop) {
       if (ui.loop.graduateReview) {
         mainTitle = '🎓 졸업 후 실전 복습';
-        subTitle = `${getLevelPrefMeta().short} 중심 · SRS 복습`;
+        subTitle = `${getLevelPrefMeta().short} 중심 맞춤 복습`;
       } else {
         const dayObj = DAYS.find(d => d.day === ui.loop.day);
-        const step = ui.loop.steps[ui.loop.stepIndex];
         mainTitle = `Day ${ui.loop.day}. ${dayTitle(dayObj)}${ui.loop.compact ? ' · 10분' : ''}`;
-        subTitle = `${ui.loop.stepIndex + 1}/${ui.loop.steps.length} 단계 · ${step ? step.label : ''}`;
+        // Stage/step progress lives in the loop gauge below the top bar (v1.1.6).
+        subTitle = `코스 Day ${ui.loop.day}/${DAYS.length}${dayObj && dayObj.subtitle ? ' · ' + dayObj.subtitle : ''}`;
       }
     } else if (ui.view === 'complete' && ui.completeInfo) {
       mainTitle = ui.completeInfo.isGradReview ? '🎓 졸업 후 복습 완료!' : `🎉 Day ${ui.completeInfo.dayNum} 완료!`;
@@ -12301,6 +12417,10 @@ body.theme-chat .listen-sub-row.is-speaking {
     const levelPref = getLevelPref();
     const levelPrefMeta = getLevelPrefMeta(levelPref);
     const folds = ui.homeFolds || { course: false, extras: false };
+    const coursePct = Math.min(100, Math.round((completed.length / Math.max(1, DAYS.length)) * 100));
+    // Animate home gauges only when values change (render() rebuilds innerHTML on every action).
+    const homePrev = ui._homeGaugePrev || { course: 0, xp: 0 };
+    ui._homeGaugePrev = { course: coursePct, xp: rank.progressToNext };
 
     const intimacyEventsCardHtml = `
       <div class="glass card col" style="gap:10px; padding:14px 16px;" data-section="intimacy-events">
@@ -12354,7 +12474,7 @@ body.theme-chat .listen-sub-row.is-speaking {
                 ${graduated ? '<span class="pill badge-fast">🎓 졸업 후 모드</span>' : ''}
                 ${is60 ? '<span class="pill badge-fast">🔍 큰 글자 · 0.75x</span>' : ''}
               </div>
-              <div class="dim">${esc(AGE_META[state.profile.age].label)} · ${levelPrefMeta.short} · 🔥 ${state.progress.totalActiveDays}일 · ${completed.length}/${DAYS.length}일</div>
+              <div class="dim">${esc(AGE_META[state.profile.age].label)} · ${levelPrefMeta.short} · 🔥 ${state.progress.totalActiveDays}일 학습</div>
             </div>
           </div>
         </div>
@@ -12368,27 +12488,39 @@ body.theme-chat .listen-sub-row.is-speaking {
           </div>
         ` : ''}
 
-        <!-- 1. CURRENT LEVEL · XP · USER LEVEL SELECTOR -->
+        <!-- 1. PROGRESS HERO (v1.1.6): COURSE Day n/28 + XP GAUGE · USER LEVEL SELECTOR -->
         <div class="glass card col rank-card" data-section="xp-rank">
-          <div class="row-between" style="gap:10px;">
-            <div class="row" style="gap:11px;">
-              <div class="rank-emoji-box" aria-hidden="true">${rank.emoji}</div>
+          <div class="home-gauge" data-section="course-gauge">
+            <div class="home-gauge-head">
               <div>
-                <div class="row wrap" style="gap:6px;">
-                  <span class="title-md">Lv.${rank.level} ${esc(rank.title)}</span>
-                  <span class="pill badge-fast">⚡ ${rank.xp} XP</span>
-                </div>
-                <div class="dim" style="margin-top:2px;">
-                  ${rank.nextRank
-                    ? `다음 등급(${rank.nextRank.emoji} ${esc(rank.nextRank.title)})까지 <strong>${rank.xpNeeded} XP</strong>`
-                    : '👑 최고 등급 달성!'}
+                <div class="home-gauge-kicker">📅 ${DAYS.length}일 코스 진도 · 완주 ${completed.length}일</div>
+                <div class="home-gauge-big">${graduated ? `${DAYS.length}<small> / ${DAYS.length} 완주 🎓</small>` : `Day ${targetDay.day}<small> / ${DAYS.length}</small>`}</div>
+              </div>
+              <span class="home-gauge-pct">${coursePct}%</span>
+            </div>
+            <div class="home-gauge-bar" role="progressbar" aria-valuemin="0" aria-valuemax="${DAYS.length}" aria-valuenow="${completed.length}" aria-label="코스 진도 ${DAYS.length}일 중 ${completed.length}일 완주 (${coursePct}%)">
+              <div class="home-gauge-fill course" data-gauge-target="${coursePct}" style="width:${homePrev.course}%"></div>
+            </div>
+          </div>
+          <div class="home-gauge" data-section="xp-gauge">
+            <div class="home-gauge-head">
+              <div class="row" style="gap:11px;">
+                <div class="rank-emoji-box" aria-hidden="true">${rank.emoji}</div>
+                <div>
+                  <div class="home-gauge-kicker">Lv.${rank.level} ${esc(rank.title)} · 오늘 +${rank.todayXp} XP</div>
+                  <div class="home-gauge-big">⚡ ${rank.xp}<small> XP</small></div>
                 </div>
               </div>
+              <span class="home-gauge-pct">${rank.progressToNext}%</span>
             </div>
-            <span class="pill badge-safe">오늘 +${rank.todayXp} XP</span>
-          </div>
-          <div class="rank-xp-bar" aria-label="다음 등급 진행도 ${rank.progressToNext}%">
-            <div class="rank-xp-fill" style="width:${rank.progressToNext}%"></div>
+            <div class="home-gauge-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${rank.progressToNext}" aria-label="다음 등급 진행도 ${rank.progressToNext}%">
+              <div class="home-gauge-fill" data-gauge-target="${rank.progressToNext}" style="width:${homePrev.xp}%"></div>
+            </div>
+            <div class="dim">
+              ${rank.nextRank
+                ? `다음 등급(${rank.nextRank.emoji} ${esc(rank.nextRank.title)})까지 <strong>${rank.xpNeeded} XP</strong>`
+                : '👑 최고 등급 달성!'}
+            </div>
           </div>
           <div class="col" style="gap:6px; margin-top:2px;">
             <div class="row-between">
@@ -13059,6 +13191,88 @@ body.theme-chat .listen-sub-row.is-speaking {
   // =========================================================================
   // DAILY LOOP VIEW (6 STEPS + PROGRESS BAR)
   // =========================================================================
+  // v1.1.6 unified loop gauge: overall % = (finished stages + in-stage fraction) / total stages.
+  function getLoopGaugeInfo(dayObj, loop) {
+    const steps = loop.steps || [];
+    const total = Math.max(1, steps.length);
+    const stepIdx = Math.min(Math.max(0, loop.stepIndex || 0), total - 1);
+    const step = steps[stepIdx] || { id: '', label: '' };
+    let done = 0;
+    let count = 1;
+    let unit = '';
+    if (step.id === 'listen') {
+      done = loop.listenCorrect ? 1 : 0; count = 1; unit = '상황 질문';
+    } else if (step.id === 'shadow' && dayObj) {
+      count = dayObj.chunks.length;
+      const cur = dayObj.chunks[loop.shadowIdx];
+      const curId = cur ? (resolveChunk(cur) || {}).id : null;
+      done = (loop.shadowIdx || 0) + (curId && loop.shadowDone && loop.shadowDone[curId] ? 1 : 0);
+      unit = '문장';
+    } else if (step.id === 'recall') {
+      const items = loop.recallItems || [];
+      count = items.length;
+      done = count === 0 ? 0 : Math.min(loop.recallIdx || 0, count);
+      unit = '문항';
+    } else if (step.id === 'roleplay' && dayObj) {
+      const hasSurprise = Boolean(dayObj.roleplay.surpriseTurn);
+      count = dayObj.roleplay.turns.length + (hasSurprise ? 1 : 0);
+      done = loop.rpFinished ? count
+        : (loop.rpSurpriseActive && hasSurprise) ? count - 1
+        : Math.min(loop.rpTurnIdx || 0, count);
+      unit = '턴';
+    } else if (step.id === 'street') {
+      done = 0; count = 1; unit = '표현';
+    } else if (step.id === 'srs') {
+      const queue = loop.srsQueue || [];
+      count = queue.length;
+      done = Math.min(loop.srsIdx || 0, count);
+      unit = '카드';
+    }
+    // Empty stage (e.g. all recall items skipped, no SRS due) counts as finished.
+    const frac = count > 0 ? Math.min(1, done / count) : 1;
+    const pct = Math.min(100, Math.round(((stepIdx + frac) / total) * 100));
+    return { steps, total, stepIdx, step, done: Math.min(done, count), count, unit, pct };
+  }
+
+  function renderLoopGauge(dayObj, loop) {
+    const g = getLoopGaugeInfo(dayObj, loop);
+    const prev = loop._gaugePrev;
+    const stageChanged = Boolean(prev && prev.stepIdx !== g.stepIdx);
+    const fromPct = prev ? prev.pct : 0;
+    loop._gaugePrev = { stepIdx: g.stepIdx, pct: g.pct };
+    const innerTxt = g.count > 0 ? `${g.unit} ${g.done}/${g.count}` : '대상 없음 · 완료';
+    const ticks = [];
+    for (let i = 1; i < g.total; i++) ticks.push(`<span class="loop-gauge-tick" style="left:${(i / g.total) * 100}%"></span>`);
+    return `
+      <div class="loop-gauge ${stageChanged ? 'stage-changed' : ''}" data-section="loop-gauge">
+        <div class="loop-gauge-head">
+          <span class="loop-gauge-stage">${g.stepIdx + 1}/${g.total}단계 · ${esc(g.step.label)}<span class="lg-inner">${esc(innerTxt)}</span></span>
+          <span class="loop-gauge-pct">${g.pct}%</span>
+        </div>
+        <div class="loop-gauge-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${g.pct}"
+          aria-label="오늘 학습 진행률 ${g.pct}% · ${g.total}단계 중 ${g.stepIdx + 1}단계 ${esc(g.step.label)} · ${esc(innerTxt)}">
+          <div class="loop-gauge-fill" data-gauge-target="${g.pct}" style="width:${fromPct}%"></div>
+          ${ticks.join('')}
+        </div>
+        ${g.total > 1 ? `
+          <div class="loop-gauge-labels" style="grid-template-columns:repeat(${g.total}, 1fr);" aria-hidden="true">
+            ${g.steps.map((s, idx) => `<span class="${idx < g.stepIdx ? 'done' : idx === g.stepIdx ? 'active' : ''}">${idx < g.stepIdx ? '✓' : ''}${esc(s.label)}</span>`).join('')}
+          </div>
+        ` : ''}
+      </div>
+    `;
+  }
+
+  // Animate gauge fills from their rendered (previous) width to the target width after innerHTML swap.
+  function animateGaugeFills() {
+    const fills = document.querySelectorAll('[data-gauge-target]');
+    if (!fills.length) return;
+    const raf = window.requestAnimationFrame || ((fn) => setTimeout(fn, 16));
+    raf(() => raf(() => {
+      fills.forEach((el) => { el.style.width = `${el.getAttribute('data-gauge-target')}%`; });
+    }));
+  }
+
   function renderLoop() {
     const loop = ui.loop;
     const dayObj = DAYS.find(d => d.day === loop.day);
@@ -13122,16 +13336,8 @@ body.theme-chat .listen-sub-row.is-speaking {
     }
 
     return `
+      ${renderLoopGauge(dayObj, loop)}
       <div class="page ${hasStickyBar ? 'has-sticky-bar' : ''}">
-        <div class="step-track" style="grid-template-columns:repeat(${loop.steps.length}, 1fr);" aria-label="학습 단계 진행 바">
-          ${loop.steps.map((s, idx) => `
-            <div class="step-cell ${idx < loop.stepIndex ? 'done' : idx === loop.stepIndex ? 'active' : ''}">
-              <div class="step-bar"></div>
-              <span class="step-lbl">${idx < loop.stepIndex ? '✓' : ''}${esc(s.label)}</span>
-            </div>
-          `).join('')}
-        </div>
-
         ${isTeenMode() ? `
           <div class="teen-banner" role="status">
             <span>🛡️ 10대 안전 보호 ON</span>
@@ -13248,7 +13454,6 @@ body.theme-chat .listen-sub-row.is-speaking {
     const srsRec = state.srs[item.id];
     const isKnown = Boolean(srsRec && srsRec.skippedKnown);
     const playFailed = Boolean(loop.shadowPlayFailed);
-    const cardPct = Math.round(((loop.shadowIdx + 1) / chunks.length) * 100);
 
     return `
       ${renderTtsStatusBanner('shadow')}
@@ -13260,10 +13465,6 @@ body.theme-chat .listen-sub-row.is-speaking {
             ${spokenThisCard ? '<span class="pill badge-safe">✓ 발화 확인</span>' : ''}
           </div>
           ${renderSpeedButtons()}
-        </div>
-
-        <div class="progress-track" aria-label="섀도잉 카드 진도">
-          <div class="progress-fill" style="width:${cardPct}%"></div>
         </div>
 
         ${renderMetaPills(item)}
@@ -13379,7 +13580,6 @@ body.theme-chat .listen-sub-row.is-speaking {
 
     const circ = 2 * Math.PI * 48;
     const offset = circ * (1 - loop.recallTimerVal / Math.max(1, loop.recallTimerMax));
-    const cardPct = Math.round(((loop.recallIdx + 1) / items.length) * 100);
 
     return `
       ${loop.reaction ? renderPartnerReaction(loop.reaction) : ''}
@@ -13392,10 +13592,6 @@ body.theme-chat .listen-sub-row.is-speaking {
             ${loop.correctStreak >= 2 ? `<span class="pill badge-friends">🔥 ${loop.correctStreak}연속</span>` : ''}
           </div>
           <span class="dim">${loop.recallTimerMax}초 인출 훈련${fast ? ' · 빠른 시작' : ''}</span>
-        </div>
-
-        <div class="progress-track" aria-label="대답하기 카드 진도">
-          <div class="progress-fill" style="width:${cardPct}%"></div>
         </div>
 
         <div class="col" style="gap:6px; padding:8px 0;">
@@ -13612,7 +13808,6 @@ body.theme-chat .listen-sub-row.is-speaking {
       `;
     }
     const item = resolveChunk(entry.chunk);
-    const cardPct = Math.round(((loop.srsIdx + 1) / queue.length) * 100);
 
     return `
       ${loop.reaction ? renderPartnerReaction(loop.reaction) : ''}
@@ -13624,10 +13819,6 @@ body.theme-chat .listen-sub-row.is-speaking {
             ${getLevelPref() !== 'auto' ? `<span class="pill" style="font-size:0.7rem;">선택: ${esc(getLevelPrefMeta().label)}</span>` : ''}
           </div>
           <span class="pill badge-friends">${esc(entry.tag)}</span>
-        </div>
-
-        <div class="progress-track" aria-label="SRS 복습 진도">
-          <div class="progress-fill" style="width:${cardPct}%"></div>
         </div>
 
         <div class="col" style="gap:8px; padding:14px 0;">
@@ -13985,7 +14176,9 @@ body.theme-chat .listen-sub-row.is-speaking {
     else if (ui.view === 'loop') html = renderLoop();
     else if (ui.view === 'complete') html = renderComplete();
 
+    app.classList.toggle('has-loop-gauge', ui.view === 'loop' && Boolean(ui.loop));
     app.innerHTML = renderTopBar() + html + renderBottomNav() + renderSettingsModal() + renderLevelUpModal() + renderEpisodeModal();
+    animateGaugeFills();
     // Re-insert the persistent native <audio controls> player in the same task.
     recorder.mountPlayer(Boolean(ui.loop && ui.loop.shadowPlayerEmphasis));
     // innerHTML rebuild drops the 🔊 "now speaking" highlight: re-apply it.
