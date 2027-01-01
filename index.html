@@ -1862,7 +1862,7 @@ body.theme-chat .listen-sub-row.is-speaking {
   'use strict';
 
   const STORAGE_KEY = 'hola_es_mvp_v1';
-  const APP_VERSION = '1.1.1';
+  const APP_VERSION = '1.1.2';
   const SW_UPDATED_FLAG_KEY = 'hola_es_sw_updated_v1';
   const SW_SEEN_VERSION_KEY = 'hola_es_seen_version_v1';
 
@@ -9813,7 +9813,7 @@ body.theme-chat .listen-sub-row.is-speaking {
   };
 
   // =========================================================================
-  // MEDIARECORDER FOR SHADOWING (session-kept stream + graceful fallback)
+  // MEDIARECORDER FOR SHADOWING (fresh mic stream per take, released on stop)
   // =========================================================================
   const recorder = {
     mediaRecorder: null,
@@ -9846,7 +9846,8 @@ body.theme-chat .listen-sub-row.is-speaking {
     playSeq: 0,
     _stopCurrent: null,
     _getCtx() {
-      if (this.audioCtx) return this.audioCtx;
+      if (this.audioCtx && this.audioCtx.state !== 'closed') return this.audioCtx;
+      this.audioCtx = null;
       const AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) return null;
       try { this.audioCtx = new AC(); } catch (e) { this.audioCtx = null; }
@@ -9893,11 +9894,16 @@ body.theme-chat .listen-sub-row.is-speaking {
       const promise = readBlob()
         .then(decode)
         .then(buf => {
-          if (this.blob !== blob) return null;
+          if (this.blob !== blob || this.audioCtx !== ctx) return null;
           this.decodedBuffer = buf || null;
           return this.decodedBuffer;
         })
-        .catch(() => null);
+        .catch(() => null)
+        .then(buf => {
+          // Do not cache a failed/stale decode; the next tap may retry.
+          if (!buf && this.decodePromise === promise) this.decodePromise = null;
+          return buf;
+        });
       this.decodePromise = promise;
       return promise;
     },
@@ -9930,10 +9936,26 @@ body.theme-chat .listen-sub-row.is-speaking {
       try { this.primedEl.pause(); } catch (e) {}
       this.primedEl = null;
     },
-    hasLiveStream() {
-      if (!this.stream || typeof this.stream.getAudioTracks !== 'function') return false;
-      const tracks = this.stream.getAudioTracks();
-      return tracks.length > 0 && tracks.some(t => t.readyState === 'live');
+    // Stop one specific mic stream. Only clears this.stream if it is still that stream,
+    // so a late onstop from an old recording never kills a newer recording's mic.
+    releaseStream(s) {
+      if (!s) return;
+      try { s.getTracks().forEach(t => { try { t.stop(); } catch (e) {} }); } catch (e) {}
+      if (this.stream === s) this.stream = null;
+    },
+    // Drop the AudioContext that lived through the previous mic session. On iOS a
+    // context created/running while the session was in record mode can stay routed
+    // to the record category (frozen clock, silent output). Each recording gets a
+    // fresh context, exactly like the first recording did.
+    resetAudioCtx() {
+      const ctx = this.audioCtx;
+      this.audioCtx = null;
+      if (ctx && typeof ctx.close === 'function' && ctx.state !== 'closed') {
+        try {
+          const p = ctx.close();
+          if (p && typeof p.catch === 'function') p.catch(() => {});
+        } catch (e) {}
+      }
     },
     getSupportedMime() {
       if (typeof MediaRecorder === 'undefined') return null;
@@ -9999,44 +10021,57 @@ body.theme-chat .listen-sub-row.is-speaking {
       try {
         this.aborted = false;
         this.resetUnavailable();
+        // Revokes the previous object URL, drops the previous decoded buffer and
+        // stops any playback (and its watchdog timers) of the previous take.
         this.clearRecording();
+        this.resetAudioCtx();
         tts.stop();
-        // Keep active mic stream across shadowing cards in the same session
-        if (!this.hasLiveStream()) {
-          this.requesting = true;
-          render();
-          this.cleanupStream();
-          const newStream = await navigator.mediaDevices.getUserMedia({ audio: true });
-          this.requesting = false;
-          if (mySeq !== this.sessionSeq) {
-            newStream.getTracks().forEach(t => { try { t.stop(); } catch (e) {} });
-            return false;
-          }
-          this.stream = newStream;
+        // Always open a fresh mic stream per take; it is stopped as soon as the
+        // take ends so iOS can switch the audio session back to playback.
+        this.cleanupStream();
+        this.requesting = true;
+        render();
+        const myStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        this.requesting = false;
+        if (mySeq !== this.sessionSeq) {
+          this.releaseStream(myStream);
+          return false;
         }
-        if (mySeq !== this.sessionSeq) return false;
-        this.chunks = [];
+        this.stream = myStream;
+        const myChunks = [];
+        this.chunks = myChunks;
         const mime = this.getSupportedMime();
         const opts = mime ? { mimeType: mime } : undefined;
-        const mr = new MediaRecorder(this.stream, opts);
+        const mr = new MediaRecorder(myStream, opts);
         this.mediaRecorder = mr;
         mr.ondataavailable = (e) => {
-          if (mySeq === this.sessionSeq && !this.aborted && e.data && e.data.size > 0) this.chunks.push(e.data);
+          if (mySeq === this.sessionSeq && !this.aborted && e.data && e.data.size > 0) myChunks.push(e.data);
         };
         mr.onstop = () => {
-          this.stopRecordingTimer();
-          this.recording = false;
+          // Release the mic first: ends the record-mode audio session before the
+          // new take is decoded/played.
+          this.releaseStream(myStream);
+          if (this.mediaRecorder === mr) this.mediaRecorder = null;
           if (this.aborted || mySeq !== this.sessionSeq) {
-            this.chunks = [];
+            if (this.chunks === myChunks) this.chunks = [];
             return;
           }
+          this.stopRecordingTimer();
+          this.recording = false;
           const elapsed = this.recordingStartedAt ? Math.max(0.2, (Date.now() - this.recordingStartedAt) / 1000) : 0;
           this.lastDurationSec = Math.round(elapsed * 10) / 10;
           const type = (mr.mimeType || mime || 'audio/webm');
-          const blob = new Blob(this.chunks, { type });
+          // New Blob / object URL / decode state for this take only.
+          const blob = new Blob(myChunks, { type });
+          this.chunks = [];
+          if (this.blobUrl) {
+            try { URL.revokeObjectURL(this.blobUrl); } catch (e) {}
+          }
+          this.discardPrimed();
           this.blob = blob;
           this.decodedBuffer = null;
           this.decodePromise = null;
+          this.playFailed = false;
           this.blobUrl = URL.createObjectURL(blob);
           // Decode in the background so the next tap can play via WebAudio immediately.
           this.ensureDecoded();
@@ -10059,11 +10094,13 @@ body.theme-chat .listen-sub-row.is-speaking {
         }, 100);
         return true;
       } catch (err) {
+        // A newer take owns the recorder now; leave its stream/timer alone.
+        if (mySeq !== this.sessionSeq) return false;
         this.requesting = false;
         this.stopRecordingTimer();
         this.cleanupStream();
         this.recording = false;
-        if (mySeq !== this.sessionSeq) return false;
+        this.mediaRecorder = null;
         this.unavailable = true;
         const name = err && err.name ? err.name : '';
         if (name === 'NotAllowedError' || name === 'PermissionDeniedError') {
@@ -10085,6 +10122,7 @@ body.theme-chat .listen-sub-row.is-speaking {
         try { this.mediaRecorder.stop(); } catch (e) {
           this.cleanupStream();
           this.recording = false;
+          this.mediaRecorder = null;
         }
       }
     },
@@ -10096,8 +10134,11 @@ body.theme-chat .listen-sub-row.is-speaking {
       if (this.mediaRecorder && this.recording) {
         try { this.mediaRecorder.stop(); } catch (e) {}
       }
+      this.mediaRecorder = null;
       this.recording = false;
       this.chunks = [];
+      // The mic is never kept between takes.
+      this.cleanupStream();
     },
     cleanupStream() {
       this.stopRecordingTimer();
@@ -10115,12 +10156,15 @@ body.theme-chat .listen-sub-row.is-speaking {
         let settled = false;
         let watchdog = null;
         let safety = null;
+        let resumeTimer = null;
         let src = null;
         const fin = (r) => {
           if (settled) return;
           settled = true;
-          if (watchdog) clearTimeout(watchdog);
-          if (safety) clearTimeout(safety);
+          if (watchdog) { clearTimeout(watchdog); watchdog = null; }
+          if (safety) { clearTimeout(safety); safety = null; }
+          if (resumeTimer) { clearTimeout(resumeTimer); resumeTimer = null; }
+          if (src) { try { src.onended = null; } catch (e) {} }
           if (this.sourceNode === src) this.sourceNode = null;
           if (this._stopCurrent === stopCb) this._stopCurrent = null;
           resolve(r);
@@ -10130,7 +10174,11 @@ body.theme-chat .listen-sub-row.is-speaking {
         const start = () => {
           if (settled) return;
           if (seq !== this.playSeq) return fin('stopped');
-          if (ctx.state !== 'running') return fin('fail');
+          // The context may have been replaced by a new take while resuming.
+          if (this.audioCtx !== ctx || ctx.state !== 'running') return fin('fail');
+          // Clear any timer left from a previous attempt before arming new ones.
+          if (watchdog) { clearTimeout(watchdog); watchdog = null; }
+          if (safety) { clearTimeout(safety); safety = null; }
           try {
             src = ctx.createBufferSource();
             src.buffer = buf;
@@ -10157,7 +10205,7 @@ body.theme-chat .listen-sub-row.is-speaking {
         } else {
           // After TTS, Safari may leave the context 'interrupted'/'suspended'. It was
           // unlocked by the tap, so resume() outside the gesture is permitted.
-          let resumeTimer = setTimeout(() => { resumeTimer = null; start(); }, 1500);
+          resumeTimer = setTimeout(() => { resumeTimer = null; start(); }, 1500);
           try {
             Promise.resolve(ctx.resume()).catch(() => {}).then(() => {
               if (resumeTimer) { clearTimeout(resumeTimer); resumeTimer = null; start(); }
