@@ -36,6 +36,7 @@
   --radius-md: 14px;
   --radius-sm: 10px;
   --font-scale: 1;
+  --top-bar-h: 58px;
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
 }
@@ -49,6 +50,7 @@ body.theme-chat {
 :root.age-60plus,
 body.age-60plus {
   --font-scale: 1.22;
+  --top-bar-h: 64px;
   --text-muted: #c2cadb;
   --text-dim: #9aa5bb;
 }
@@ -140,8 +142,89 @@ body.theme-chat::before {
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  padding-top: var(--safe-top);
+  padding-top: calc(var(--top-bar-h) + var(--safe-top));
   padding-bottom: calc(82px + var(--safe-bottom));
+}
+
+/* Fixed Top Navigation Bar with Home Button */
+.top-bar {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 480px;
+  z-index: 35;
+  padding: calc(7px + var(--safe-top)) 14px 7px;
+  background: rgba(11, 13, 20, 0.9);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.top-home-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 44px;
+  padding: 8px 13px;
+  border-radius: 13px;
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid var(--border-strong);
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 800;
+  flex-shrink: 0;
+  transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+}
+
+.top-home-btn:active {
+  transform: scale(0.97);
+}
+
+.top-home-btn.active {
+  background: rgba(255, 107, 107, 0.18);
+  border-color: var(--accent);
+}
+
+body.theme-chat .top-home-btn.active {
+  background: rgba(56, 189, 248, 0.18);
+  border-color: var(--accent);
+}
+
+.top-bar-title {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.2;
+}
+
+.top-bar-main {
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.top-bar-sub {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
 }
 
 #app.no-nav {
@@ -900,7 +983,7 @@ select.glass-select option {
 
 .toast {
   position: fixed;
-  top: calc(14px + var(--safe-top));
+  top: calc(var(--top-bar-h) + 10px + var(--safe-top));
   left: 50%;
   transform: translateX(-50%);
   max-width: 440px;
@@ -1223,6 +1306,306 @@ body.theme-chat .mode-toggle-btn.on {
 .btn-link-sm:hover {
   color: var(--text);
 }
+
+/* =========================================================================
+   LEVEL BADGES, XP, DAILY EXPRESSION, MISSIONS, BADGES, REACTIONS, EVENTS
+   ========================================================================= */
+.badge-level-beginner {
+  background: rgba(34, 197, 94, 0.16);
+  border-color: rgba(34, 197, 94, 0.45);
+  color: #86efac;
+}
+.badge-level-intermediate {
+  background: rgba(56, 189, 248, 0.18);
+  border-color: rgba(56, 189, 248, 0.48);
+  color: #bae6fd;
+}
+.badge-level-advanced {
+  background: rgba(249, 115, 22, 0.2);
+  border-color: rgba(249, 115, 22, 0.5);
+  color: #fed7aa;
+}
+
+.rank-card {
+  padding: 15px 16px;
+  gap: 10px;
+}
+.rank-emoji-box {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  font-size: 1.65rem;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--border);
+  flex-shrink: 0;
+}
+.rank-xp-bar {
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+.rank-xp-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--accent-grad);
+  transition: width 0.35s ease;
+}
+
+.daily-expr-card {
+  border-color: rgba(251, 191, 36, 0.35);
+}
+.daily-expr-card.done {
+  border-color: rgba(34, 197, 94, 0.48);
+}
+.level-flow-strip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-dim);
+}
+.level-flow-node {
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border);
+}
+.level-flow-node.active-beginner {
+  background: rgba(34, 197, 94, 0.18);
+  border-color: rgba(34, 197, 94, 0.5);
+  color: #bbf7d0;
+}
+.level-flow-node.active-intermediate {
+  background: rgba(56, 189, 248, 0.18);
+  border-color: rgba(56, 189, 248, 0.5);
+  color: #bae6fd;
+}
+.level-flow-node.active-advanced {
+  background: rgba(249, 115, 22, 0.22);
+  border-color: rgba(249, 115, 22, 0.55);
+  color: #fed7aa;
+}
+
+.mission-card {
+  padding: 14px 16px;
+  gap: 10px;
+  border-color: rgba(168, 85, 247, 0.36);
+}
+.mission-card.done {
+  border-color: rgba(34, 197, 94, 0.5);
+  background: rgba(34, 197, 94, 0.08);
+}
+
+/* Partner reaction banner */
+.reaction-banner {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 11px 13px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--border-strong);
+  animation: reactionPop 0.28s ease;
+}
+.reaction-banner.good {
+  background: rgba(34, 197, 94, 0.1);
+  border-color: rgba(34, 197, 94, 0.38);
+}
+.reaction-banner.streak {
+  background: rgba(245, 158, 11, 0.13);
+  border-color: rgba(245, 158, 11, 0.45);
+}
+.reaction-banner.warn {
+  background: rgba(251, 146, 60, 0.1);
+  border-color: rgba(251, 146, 60, 0.38);
+}
+@keyframes reactionPop {
+  0% { opacity: 0; transform: translateY(6px) scale(0.97); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+.avatar-expr-wrap {
+  position: relative;
+  flex-shrink: 0;
+}
+.avatar-expr-badge {
+  position: absolute;
+  right: -5px;
+  bottom: -4px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: rgba(15, 23, 42, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  display: grid;
+  place-items: center;
+  font-size: 0.9rem;
+  line-height: 1;
+}
+
+/* Badges grid */
+.badge-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+.badge-chip {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 11px;
+  border-radius: 13px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--border);
+  text-align: left;
+}
+.badge-chip.unlocked {
+  background: rgba(250, 204, 21, 0.1);
+  border-color: rgba(250, 204, 21, 0.42);
+}
+.badge-chip.locked {
+  opacity: 0.48;
+  filter: grayscale(0.5);
+}
+.badge-chip-ico {
+  font-size: 1.35rem;
+  flex-shrink: 0;
+}
+.badge-chip-title {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: #fff;
+}
+.badge-chip-desc {
+  font-size: 0.7rem;
+  color: var(--text-dim);
+  line-height: 1.3;
+}
+
+/* Intimacy Event Episode Cards */
+.episode-card {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 11px 13px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border);
+  text-align: left;
+  transition: border-color 0.15s, background 0.15s;
+}
+.episode-card.unlocked {
+  background: rgba(255, 107, 107, 0.11);
+  border-color: rgba(255, 107, 107, 0.42);
+}
+body.theme-chat .episode-card.unlocked {
+  background: rgba(56, 189, 248, 0.11);
+  border-color: rgba(56, 189, 248, 0.42);
+}
+.episode-card.locked {
+  opacity: 0.55;
+}
+
+/* Surprise Roleplay Banner */
+.surprise-banner {
+  padding: 11px 13px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.2), rgba(168, 85, 247, 0.18));
+  border: 1px solid rgba(251, 191, 36, 0.55);
+  color: #fef3c7;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  animation: reactionPop 0.3s ease;
+}
+
+/* Floating +XP indicator */
+.xp-float {
+  position: fixed;
+  left: 50%;
+  top: 74px;
+  transform: translateX(-50%);
+  z-index: 95;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #f59e0b, #f97316);
+  color: #111827;
+  font-weight: 900;
+  font-size: 0.88rem;
+  box-shadow: 0 8px 24px rgba(245, 158, 11, 0.45);
+  pointer-events: none;
+  animation: xpFloatUp 1.15s ease forwards;
+}
+@keyframes xpFloatUp {
+  0% { opacity: 0; transform: translate(-50%, 10px) scale(0.88); }
+  20% { opacity: 1; transform: translate(-50%, 0) scale(1.04); }
+  80% { opacity: 1; transform: translate(-50%, -18px) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -32px) scale(0.95); }
+}
+
+/* Confetti Burst */
+.confetti-piece {
+  position: fixed;
+  top: -12px;
+  width: 9px;
+  height: 14px;
+  border-radius: 2px;
+  z-index: 120;
+  pointer-events: none;
+  animation: confettiFall 1.6s cubic-bezier(0.2, 0.7, 0.3, 1) forwards;
+}
+@keyframes confettiFall {
+  0% { opacity: 1; transform: translateY(0) rotate(0deg); }
+  100% { opacity: 0; transform: translateY(92vh) rotate(540deg); }
+}
+
+/* Level-Up Celebration Modal */
+.levelup-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  background: rgba(5, 8, 22, 0.78);
+  backdrop-filter: blur(8px);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+.levelup-card {
+  width: 100%;
+  max-width: 390px;
+  padding: 24px 20px;
+  border-radius: 24px;
+  background: linear-gradient(160deg, rgba(30, 27, 56, 0.98), rgba(15, 23, 42, 0.98));
+  border: 1px solid rgba(251, 191, 36, 0.55);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 0 40px rgba(251, 191, 36, 0.2);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 13px;
+  animation: levelUpPop 0.38s cubic-bezier(0.2, 1.25, 0.4, 1);
+}
+@keyframes levelUpPop {
+  0% { opacity: 0; transform: scale(0.84) translateY(16px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+.levelup-emblem {
+  width: 82px;
+  height: 82px;
+  border-radius: 26px;
+  display: grid;
+  place-items: center;
+  font-size: 2.7rem;
+  background: radial-gradient(circle at 30% 30%, rgba(251, 191, 36, 0.35), rgba(249, 115, 22, 0.12));
+  border: 2px solid rgba(251, 191, 36, 0.65);
+  box-shadow: 0 0 28px rgba(251, 191, 36, 0.32);
+}
 </style>
 </head>
 <body>
@@ -1511,7 +1894,8 @@ body.theme-chat .mode-toggle-btn.on {
         { id: 'd1_11', es: 'Bueno, me alegro mucho de conocerte.', ko: '어쨌든, 알게 되어서 정말 기뻐.', cue: '대화를 마무리하며 만나서 정말 기쁘다고 전하세요', note: '"Bueno(자/어쨌든)"로 화제를 정리할 때 아주 자연스러워요.', filler: 'bueno', level: 'A1', situation: 'first_meeting', safety: 'safe', verified: true },
         { id: 'd1_12', es: '¡Hasta pronto!', ko: '곧 또 봐!', cue: '헤어지면서 곧 다시 보자고 인사하세요', note: 'pronto는 "곧". 친근하면서도 누구에게나 무난한 작별 인사예요.', filler: null, level: 'A1', situation: 'first_meeting', safety: 'safe', verified: true },
         { id: 'd1_a2_01', es: 'Llegué ayer a Madrid y todavía estoy conociendo el barrio.', ko: '어제 마드리드에 도착해서 아직 동네를 알아가는 중이에요.', cue: '[A2 미리보기] 어제 마드리드에 도착해서 동네를 둘러보는 중이라고 말해보세요', note: '과거 한마디(Llegué ayer) + 현재진행(estoy conociendo)으로 첫 만남 대화가 훨씬 풍성해져요.', filler: null, level: 'A2-preview', situation: 'first_meeting', safety: 'safe', verified: true },
-        { id: 'd1_a2_02', es: 'Esta semana pienso practicar español todos los días.', ko: '이번 주에는 매일 스페인어를 연습할 계획이에요.', cue: '[A2 미리보기] 이번 주에 매일 스페인어를 연습할 계획이라고 말해보세요', note: '"pensar + 동사원형"은 "~할 생각/계획이다"라는 A2 핵심 계획 표현이에요.', filler: null, level: 'A2-preview', situation: 'first_meeting', safety: 'safe', verified: true }
+        { id: 'd1_a2_02', es: 'Esta semana pienso practicar español todos los días.', ko: '이번 주에는 매일 스페인어를 연습할 계획이에요.', cue: '[A2 미리보기] 이번 주에 매일 스페인어를 연습할 계획이라고 말해보세요', note: '"pensar + 동사원형"은 "~할 생각/계획이다"라는 A2 핵심 계획 표현이에요.', filler: null, level: 'A2-preview', situation: 'first_meeting', safety: 'safe', verified: true },
+        { id: 'd1_b1_01', es: 'Ojalá podamos vernos otra vez antes de que me vaya.', ko: '내가 떠나기 전에 우리 다시 만날 수 있으면 좋겠다.', cue: '[고급 B1] 떠나기 전에 꼭 다시 볼 수 있으면 좋겠다고 말해보세요', note: 'B1 핵심 접속법 덩어리 "Ojalá podamos..."(우리가 ~할 수 있으면 좋겠다)! 통째로 외우면 원어민처럼 들려요.', filler: null, level: 'B1-chunk', situation: 'first_meeting', safety: 'safe', verified: true }
       ],
       roleplay: {
         turns: [
@@ -1550,6 +1934,17 @@ body.theme-chat .mode-toggle-btn.on {
             ]
           }
         ],
+        surpriseTurn: {
+          titleKo: '갑자기 한국어를 궁금해하는 돌발 질문!',
+          partnerChat: '¡Oye, espera una pregunta rápida! ¿Qué sitio de Madrid tienes más ganas de visitar primero?',
+          partnerRomance: '¡Espera, una última pregunta! ¿Qué rincón de Madrid te hace más ilusión ver conmigo?',
+          hintKo: '상대가 갑자기 마드리드에서 가장 가보고 싶은 곳을 물어봤어요! 자연스럽게 대답해 보세요.',
+          options: [
+            { es: 'Pues tengo muchas ganas de pasear por el parque del Retiro.', ko: '음, 레티로 공원을 꼭 산책해 보고 싶어!', correct: true, branch: 'surprise_ok' },
+            { es: 'A ver, primero quiero visitar el Museo del Prado y el centro.', ko: '어디 보자, 먼저 프라도 미술관이랑 시내를 가보고 싶어.', correct: true, branch: 'surprise_ok' },
+            { es: 'La cuenta, por favor, con tarjeta.', ko: '계산서 주세요, 카드로 할게요.', correct: false, reason: '돌발 질문은 가보고 싶은 장소예요! 마드리드 명소로 답해 보세요.' }
+          ]
+        },
         closingChat: '¡Hasta pronto! Mañana te invito a un café español de verdad.',
         closingRomance: '¡Hasta pronto! Ya tengo ganas de volver a hablar contigo mañana.'
       },
@@ -1642,7 +2037,8 @@ body.theme-chat .mode-toggle-btn.on {
         { id: 'd2_10', es: '¿Puedo pagar con tarjeta?', ko: '카드로 결제해도 되나요?', cue: '신용카드로 결제할 수 있는지 물어보세요', note: '현금은 en efectivo, 카드는 con tarjeta! 여행 필수 덩어리예요.', filler: null, level: 'A1', situation: 'cafe', safety: 'safe', verified: true },
         { id: 'd2_11', es: '¡Muchas gracias! ¡Que tengas buen día!', ko: '정말 감사합니다! 좋은 하루 보내세요!', cue: '음료를 받고 감사 인사와 좋은 하루 인사를 건네세요', note: '작은 인사 한마디에 스페인 카페 직원의 미소가 확 달라져요.', filler: null, ustedTip: '어른에게는 "¡Que tenga buen día!"라고 해요.', level: 'A1', situation: 'cafe', safety: 'safe', verified: true },
         { id: 'd2_a2_01', es: 'Ya he probado la tostada con tomate y me ha encantado.', ko: '토마토 토스트를 이미 먹어봤는데 정말 마음에 들었어요.', cue: '[A2 미리보기] 토마토 토스트를 이미 먹어봤고 정말 맛있었다고 말해보세요', note: '스페인 본토에서 경험과 최근 과거를 말할 때 최빈출인 현재완료(he probado / me ha encantado)예요.', filler: null, level: 'A2-preview', situation: 'cafe', safety: 'safe', verified: true },
-        { id: 'd2_a2_02', es: 'Después del café voy a pasar por la panadería de la esquina.', ko: '커피 마시고 나서 모퉁이 빵집에 들를 거예요.', cue: '[A2 미리보기] 커피 뒤에 모퉁이 빵집에 들를 계획이라고 말해보세요', note: '"pasar por + 장소"는 "~에 잠깐 들르다"라는 실전 A2 필수 덩어리예요.', filler: null, level: 'A2-preview', situation: 'cafe', safety: 'safe', verified: true }
+        { id: 'd2_a2_02', es: 'Después del café voy a pasar por la panadería de la esquina.', ko: '커피 마시고 나서 모퉁이 빵집에 들를 거예요.', cue: '[A2 미리보기] 커피 뒤에 모퉁이 빵집에 들를 계획이라고 말해보세요', note: '"pasar por + 장소"는 "~에 잠깐 들르다"라는 실전 A2 필수 덩어리예요.', filler: null, level: 'A2-preview', situation: 'cafe', safety: 'safe', verified: true },
+        { id: 'd2_b1_01', es: 'Si no te importa, prefiero sentarme en la terraza aunque haga un poco de fresco.', ko: '괜찮다면 조금 선선하더라도 테라스에 앉는 게 좋아요.', cue: '[고급 B1] 조금 선선해도 테라스 자리가 좋다고 정중히 말해보세요', note: '양보 표현 "aunque haga(설령 ~하더라도)"와 "Si no te importa(괜찮으시다면)"의 B1 실전 조합이에요.', filler: null, level: 'B1-chunk', situation: 'cafe', safety: 'safe', verified: true }
       ],
       roleplay: {
         turns: [
@@ -1681,6 +2077,17 @@ body.theme-chat .mode-toggle-btn.on {
             ]
           }
         ],
+        surpriseTurn: {
+          titleKo: '돌발 상황! 카페에 일반 우유가 다 떨어졌어요!',
+          partnerChat: '¡Uy, qué sorpresa! Dice el camarero que se acabó la leche normal. ¿Prefieres leche de avena o un café solo?',
+          partnerRomance: '¡Ay, mira! Se les ha acabado la leche normal. ¿Cambiamos a leche de avena o prefieres un café solo?',
+          hintKo: '갑자기 일반 우유가 품절됐어요! 귀리우유(avena)나 아메리카노(café solo) 중 편하게 골라보세요.',
+          options: [
+            { es: 'Pues con leche de avena está perfecto, ¡me encanta!', ko: '음, 귀리우유로 하면 완벽해, 완전 좋아해!', correct: true, branch: 'surprise_ok' },
+            { es: 'No pasa nada, entonces un café solo con hielo, por favor.', ko: '괜찮아, 그럼 아이스 블랙커피로 부탁할게.', correct: true, branch: 'surprise_ok' },
+            { es: 'Gira a la izquierda en el semáforo.', ko: '신호등에서 왼쪽으로 도세요.', correct: false, reason: '길 안내 표현이에요! 우유 대체 메뉴를 골라보세요.' }
+          ]
+        },
         closingChat: '¡Lo has pedido como un auténtico madrileño! Ese café está buenísimo.',
         closingRomance: '¡Qué bien lo has hecho! Ahora disfrutemos del café juntos sin prisa.'
       },
@@ -1755,7 +2162,8 @@ body.theme-chat .mode-toggle-btn.on {
         { id: 'd3_10', es: 'Vale, creo que ya me sitúo.', ko: '알겠어요, 이제 방향 감이 잡히네요.', cue: '설명을 듣고 이제 어디인지 알겠다고 답하세요', note: 'situarse = 위치를 파악하다. 스페인 본토에서 방향 감이 잡혔을 때 아주 자연스러운 표현이에요! (중남미에서는 ubicarse도 자주 써요)', filler: 'vale', level: 'A1', situation: 'directions', safety: 'safe', verified: true },
         { id: 'd3_11', es: '¡Mil gracias por tu ayuda!', ko: '도와주셔서 정말 감사해요!', cue: '길을 알려준 사람에게 크게 감사 인사를 전하세요', note: '"Mil gracias(천 번의 감사)"는 스페인 사람들이 정말 자주 쓰는 따뜻한 감사예요.', filler: null, ustedTip: '존댓말은 "¡Mil gracias por su ayuda!"예요.', level: 'A1', situation: 'directions', safety: 'safe', verified: true },
         { id: 'd3_a2_01', es: 'Antes me he perdido un poco, pero un vecino me ha ayudado enseguida.', ko: '아까 길을 살짝 잃었는데 동네 분이 금방 도와주셨어요.', cue: '[A2 미리보기] 아까 길을 살짝 잃었지만 동네 분이 바로 도와주셨다고 말해보세요', note: '스페인 본토에서는 오늘 "아까(Antes)" 있었던 일에 현재완료 "me he perdido(길 잃었다)"와 "me ha ayudado(도와주셨다)"를 써요.', filler: null, level: 'A2-preview', situation: 'directions', safety: 'safe', verified: true },
-        { id: 'd3_a2_02', es: 'Luego volveré por la misma calle para no perderme.', ko: '나중에는 길 안 잃으려고 같은 길로 돌아올 거예요.', cue: '[A2 미리보기] 나중에 길 안 잃게 같은 길로 돌아올 거라고 계획해보세요', note: '단순미래 "volveré(돌아올 것이다)" + "para no + 원형(~하지 않기 위해)" A2 패턴!', filler: null, level: 'A2-preview', situation: 'directions', safety: 'safe', verified: true }
+        { id: 'd3_a2_02', es: 'Luego volveré por la misma calle para no perderme.', ko: '나중에는 길 안 잃으려고 같은 길로 돌아올 거예요.', cue: '[A2 미리보기] 나중에 길 안 잃게 같은 길로 돌아올 거라고 계획해보세요', note: '단순미래 "volveré(돌아올 것이다)" + "para no + 원형(~하지 않기 위해)" A2 패턴!', filler: null, level: 'A2-preview', situation: 'directions', safety: 'safe', verified: true },
+        { id: 'd3_b1_01', es: 'Por si acaso me pierdo, prefiero guardar la ubicación en el móvil.', ko: '혹시 길 잃을지도 모르니 휴대폰에 위치를 저장해 두는 게 좋겠어요.', cue: '[고급 B1] 혹시 모르니 휴대폰에 위치를 저장해 두겠다고 말해보세요', note: '"Por si acaso(혹시 모르니까)"는 스페인 일상 회화 최빈출 B1 연결 덩어리예요!', filler: null, level: 'B1-chunk', situation: 'directions', safety: 'safe', verified: true }
       ],
       roleplay: {
         turns: [
@@ -1794,6 +2202,17 @@ body.theme-chat .mode-toggle-btn.on {
             ]
           }
         ],
+        surpriseTurn: {
+          titleKo: '돌발 상황! 갑자기 소나기가 떨어지기 시작해요!',
+          partnerChat: '¡Oye, empieza a llover de repente! ¿Llevas paraguas o mejor cogemos el metro?',
+          partnerRomance: '¡Uy, qué lluvia tan repentina! ¿Tienes paraguas o vamos juntos en metro para no mojarnos?',
+          hintKo: '갑자기 비가 와요! 우산이 있다고 하거나 지하철을 타자고 재치 있게 답해보세요.',
+          options: [
+            { es: 'Mejor vamos en metro, la estación está muy cerca.', ko: '지하철 타는 게 낫겠어, 역이 바로 가까워.', correct: true, branch: 'surprise_ok' },
+            { es: 'Tranquilo, llevo paraguas. ¡Podemos compartirlo!', ko: '걱정 마, 우산 챙겼어. 같이 쓰자!', correct: true, branch: 'surprise_ok' },
+            { es: '¿Cuánto cuesta esta camiseta?', ko: '이 티셔츠 얼마예요?', correct: false, reason: '갑작스러운 비 상황에 맞게 우산이나 지하철로 대답해 보세요!' }
+          ]
+        },
         closingChat: '¡De nada! Con esa orientación no te pierdes en ningún sitio.',
         closingRomance: '¡Genial! Ya te veo venir desde aquí.'
       },
@@ -1869,7 +2288,8 @@ body.theme-chat .mode-toggle-btn.on {
         { id: 'd4_11', es: 'No pasa nada, te espero aquí tranquilo.', ko: '괜찮아, 여기서 느긋하게 기다릴게.', cue: '늦어도 괜찮으니 편하게 기다리겠다고 안심시켜 주세요', note: 'No pasa nada = 별일 아니야/괜찮아. 스페인 사람들의 여유가 담긴 표현! (여성은 tranquila)', filler: null, level: 'A1', situation: 'quedar', safety: 'safe', verified: true },
         { id: 'd4_12', es: '¡Genial! Nos vemos mañana entonces.', ko: '좋아! 그럼 내일 보자.', cue: '약속을 확정하며 내일 보자고 인사하세요', note: 'Nos vemos = 우리 보자. entonces = 그러면.', filler: null, level: 'A1', situation: 'quedar', safety: 'safe', verified: true },
         { id: 'd4_a2_01', es: 'La semana pasada quedé con unos amigos cerca del Retiro.', ko: '지난주에 레티로 공원 근처에서 친구들이랑 만났어요.', cue: '[A2 미리보기] 지난주에 레티로 공원 근처에서 친구들을 만났다고 말해보세요', note: 'quedar의 과거형 "quedé con ~"으로 지난 만남을 자연스럽게 이야기해요.', filler: null, level: 'A2-preview', situation: 'quedar', safety: 'safe', verified: true },
-        { id: 'd4_a2_02', es: 'Si termino antes, te aviso y nos vemos media hora antes.', ko: '일찍 끝나면 연락할게, 30분 먼저 보자.', cue: '[A2 미리보기] 일찍 끝나면 연락해서 30분 일찍 만나자고 제안해보세요', note: '조건절 "Si termino antes" + "te aviso(연락할게)"로 일정 조율 레벨업!', filler: null, level: 'A2-preview', situation: 'quedar', safety: 'safe', verified: true }
+        { id: 'd4_a2_02', es: 'Si termino antes, te aviso y nos vemos media hora antes.', ko: '일찍 끝나면 연락할게, 30분 먼저 보자.', cue: '[A2 미리보기] 일찍 끝나면 연락해서 30분 일찍 만나자고 제안해보세요', note: '조건절 "Si termino antes" + "te aviso(연락할게)"로 일정 조율 레벨업!', filler: null, level: 'A2-preview', situation: 'quedar', safety: 'safe', verified: true },
+        { id: 'd4_b1_01', es: 'En cuanto salga de clase, te mando un mensaje para confirmar.', ko: '수업이 끝나자마자 확인 메시지 보낼게.', cue: '[고급 B1] 수업(일정) 끝나자마자 확인 문자를 보내겠다고 말해보세요', note: '"En cuanto + 접속법(salga)" = ~하자마자! 약속 조율에서 원어민이 매일 쓰는 B1 핵심 패턴이에요.', filler: null, level: 'B1-chunk', situation: 'quedar', safety: 'safe', verified: true }
       ],
       roleplay: {
         turns: [
@@ -1908,6 +2328,17 @@ body.theme-chat .mode-toggle-btn.on {
             ]
           }
         ],
+        surpriseTurn: {
+          titleKo: '돌발 상황! 상대가 15분 늦을 것 같대요!',
+          partnerChat: '¡Espera, acabo de ver que hay mucho tráfico! ¿Te importa si quedamos quince minutos más tarde?',
+          partnerRomance: '¡Perdona, hay un atasco enorme! ¿Podemos vernos quince minutos más tarde? Te invito al café.',
+          hintKo: '상대가 교통 체증 때문에 15분만 늦춰도 될지 급히 물어봤어요! 여유롭게 OK 해보세요.',
+          options: [
+            { es: '¡Sin problema! Tómate tu tiempo, te espero allí.', ko: '문제없어! 천천히 와, 거기서 기다릴게.', correct: true, branch: 'surprise_ok' },
+            { es: 'Vale, perfecto. Así llego con calma y doy un paseo.', ko: '좋아, 딱 좋아. 덕분에 여유 있게 산책하며 갈게.', correct: true, branch: 'surprise_ok' },
+            { es: 'Soy de Corea del Sur, encantado.', ko: '한국에서 왔어요, 반가워요.', correct: false, reason: '약속 시간 변경 요청이에요! 괜찮다고 여유 있게 답해 보세요.' }
+          ]
+        },
         closingChat: '¡Venga, hecho! Mañana a las seis en la puerta del museo.',
         closingRomance: '¡Venga, hecho! Me hace mucha ilusión verte mañana a las seis.'
       },
@@ -2000,7 +2431,8 @@ body.theme-chat .mode-toggle-btn.on {
         { id: 'd5_10', es: '¿Tienes una bolsa, por favor?', ko: '봉투 하나 주실 수 있나요?', cue: '물건을 담을 봉투가 있는지 물어보세요', note: '스페인은 마트·가게 대부분 봉투가 유료라 먼저 물어보는 게 자연스러워요.', filler: null, level: 'A1', situation: 'shopping', safety: 'safe', verified: true },
         { id: 'd5_11', es: '¿Me das el ticket, por favor?', ko: '영수증 주실 수 있나요?', cue: '계산 후 영수증을 달라고 요청하세요', note: '스페인에서는 영수증을 흔히 "el ticket"이라고 불러요!', filler: null, ustedTip: '정중하게는 "¿Me da el ticket, por favor?"예요.', level: 'A1', situation: 'shopping', safety: 'safe', verified: true },
         { id: 'd5_a2_01', es: 'Compré un recuerdo artesanal para mi familia en el mercado.', ko: '시장에서 가족을 위해 수공예 기념품을 샀어요.', cue: '[A2 미리보기] 시장에서 가족 선물로 수공예 기념품을 샀다고 말해보세요', note: '단순과거 "Compré(샀다)" + 목적 전치사 "para mi familia"를 자연스럽게 연결해요.', filler: null, level: 'A2-preview', situation: 'shopping', safety: 'safe', verified: true },
-        { id: 'd5_a2_02', es: 'Voy a mirar un puesto más antes de decidirme.', ko: '결정하기 전에 가게 한 군데만 더 둘러볼게요.', cue: '[A2 미리보기] 결정하기 전에 한 군데만 더 보고 오겠다고 말해보세요', note: '"antes de + 동사원형(decidirme)"은 쇼핑·일상에서 정말 자주 쓰는 A2 연결 덩어리예요.', filler: null, level: 'A2-preview', situation: 'shopping', safety: 'safe', verified: true }
+        { id: 'd5_a2_02', es: 'Voy a mirar un puesto más antes de decidirme.', ko: '결정하기 전에 가게 한 군데만 더 둘러볼게요.', cue: '[A2 미리보기] 결정하기 전에 한 군데만 더 보고 오겠다고 말해보세요', note: '"antes de + 동사원형(decidirme)"은 쇼핑·일상에서 정말 자주 쓰는 A2 연결 덩어리예요.', filler: null, level: 'A2-preview', situation: 'shopping', safety: 'safe', verified: true },
+        { id: 'd5_b1_01', es: 'Aunque sea un poco más caro, prefiero algo hecho a mano.', ko: '조금 더 비싸더라도 손으로 만든 게 더 좋아요.', cue: '[고급 B1] 조금 비싸더라도 수제품이 좋다고 취향을 말해보세요', note: '"Aunque sea..."(비록 ~일지라도) + "hecho a mano(수제)"로 시장에서 멋지게 취향을 밝혀보세요!', filler: null, level: 'B1-chunk', situation: 'shopping', safety: 'safe', verified: true }
       ],
       roleplay: {
         turns: [
@@ -2039,6 +2471,17 @@ body.theme-chat .mode-toggle-btn.on {
             ]
           }
         ],
+        surpriseTurn: {
+          titleKo: '돌발 상황! 카드 단말기가 잠깐 먹통이에요!',
+          partnerChat: '¡Huy, qué mala suerte! Ahora mismo no funciona el datáfono. ¿Llevas algo de efectivo o vamos al cajero de al lado?',
+          partnerRomance: '¡Vaya, justo ahora falla la máquina de tarjeta! ¿Tienes efectivo o te acompaño al cajero de la esquina?',
+          hintKo: '시장에서 카드 단말기가 잠시 안 돼요! 현금이 있다고 하거나 옆 ATM에 다녀오겠다고 답해보세요.',
+          options: [
+            { es: 'Sí, llevo efectivo justo. ¡Pago en metálico sin problema!', ko: '응, 현금 딱 맞게 있어. 현금으로 결제하면 돼!', correct: true, branch: 'surprise_ok' },
+            { es: 'No llevo efectivo, pero vamos al cajero de al lado en un minuto.', ko: '현금이 없는데, 바로 옆 ATM에 잠깐 갔다 오자.', correct: true, branch: 'surprise_ok' },
+            { es: 'El domingo quiero ir a pasear por el parque.', ko: '일요일에 공원 산책하러 가고 싶어.', correct: false, reason: '결제 돌발 상황이에요! 현금(efectivo)이나 ATM(cajero)으로 대처해 보세요.' }
+          ]
+        },
         closingChat: '¡Qué compra tan buena! Ya dominas los mercados españoles.',
         closingRomance: '¡Te queda increíble! Qué bien nos lo hemos pasado hoy.'
       },
@@ -2114,7 +2557,8 @@ body.theme-chat .mode-toggle-btn.on {
         { id: 'd6_11', es: 'Perdone, ¿nos trae la cuenta, por favor?', ko: '저기요, 계산서 좀 가져다주시겠어요?', cue: '식사를 마치고 직원에게 정중하게 계산서를 요청하세요', note: '스페인 식당에서는 먼저 부르지 않으면 계산서를 안 가져다줘요. "la cuenta" 필수!', filler: null, level: 'A1', situation: 'tapas', safety: 'safe', verified: true },
         { id: 'd6_12', es: '¡Qué bien hemos cenado!', ko: '저녁 정말 잘 먹었어!', cue: '저녁 식사를 기분 좋게 마치며 정말 잘 먹었다고 한마디 건네세요', note: '스페인어에서는 "cenar(저녁 먹다)" 동사로 "¡Qué bien hemos cenado!"처럼 현재완료 덩어리로 자연스럽게 감탄해요.', filler: null, level: 'A1', situation: 'tapas', safety: 'safe', verified: true },
         { id: 'd6_a2_01', es: 'La última vez pedí croquetas caseras y estaban increíbles.', ko: '지난번에 수제 크로케타를 시켰는데 엄청 맛있었어요.', cue: '[A2 미리보기] 지난번에 수제 크로케타를 시켰는데 정말 맛있었다고 말해보세요', note: '단순과거 "pedí(시켰다)" + 불완료과거 상태 묘사 "estaban(맛있었다)"의 A2 황금 조합!', filler: null, level: 'A2-preview', situation: 'tapas', safety: 'safe', verified: true },
-        { id: 'd6_a2_02', es: 'La próxima vez tengo que probar la tortilla poco hecha.', ko: '다음번에는 촉촉한 토르티야를 꼭 먹어봐야겠어요.', cue: '[A2 미리보기] 다음엔 촉촉한 스페인식 오믈렛을 꼭 먹어봐야겠다고 말해보세요', note: '"tener que + 동사원형"과 스페인 현지 주문 표현 "poco hecha(살짝 덜 익혀 촉촉하게)"!', filler: null, level: 'A2-preview', situation: 'tapas', safety: 'safe', verified: true }
+        { id: 'd6_a2_02', es: 'La próxima vez tengo que probar la tortilla poco hecha.', ko: '다음번에는 촉촉한 토르티야를 꼭 먹어봐야겠어요.', cue: '[A2 미리보기] 다음엔 촉촉한 스페인식 오믈렛을 꼭 먹어봐야겠다고 말해보세요', note: '"tener que + 동사원형"과 스페인 현지 주문 표현 "poco hecha(살짝 덜 익혀 촉촉하게)"!', filler: null, level: 'A2-preview', situation: 'tapas', safety: 'safe', verified: true },
+        { id: 'd6_b1_01', es: 'Me da igual lo que pidamos, con tal de que no lleve demasiado picante.', ko: '너무 맵지만 않다면 무엇을 시켜도 다 괜찮아요.', cue: '[고급 B1] 너무 맵지만 않으면 뭘 시켜도 괜찮다고 말해보세요', note: '"Me da igual(상관없어)" + "con tal de que + 접속법(~하기만 하면)"은 현지 식당에서 최고로 자연스러운 B1 표현이에요.', filler: null, level: 'B1-chunk', situation: 'tapas', safety: 'safe', verified: true }
       ],
       roleplay: {
         turns: [
@@ -2153,6 +2597,17 @@ body.theme-chat .mode-toggle-btn.on {
             ]
           }
         ],
+        surpriseTurn: {
+          titleKo: '돌발 상황! 사장님이 서비스 타파스를 주셨어요!',
+          partnerChat: '¡Mira qué detalle! Nos han traído unas patatas bravas de cortesía. ¿Te gusta el picante o tienes alguna alergia?',
+          partnerRomance: '¡Qué sorpresa, nos invitan a unas patatas bravas! ¿Puedes comer picante o tienes alguna alergia?',
+          hintKo: '사장님이 매콤한 파타타스 브라바스를 서비스로 주셨어요! 매운 음식 취향이나 알레르기 여부를 답해보세요.',
+          options: [
+            { es: '¡Me encanta el picante y no tengo ninguna alergia! ¡Qué rico!', ko: '매운 거 완전 좋아하고 알레르기도 없어! 너무 맛있겠다!', correct: true, branch: 'surprise_ok' },
+            { es: 'No tengo alergias, pero prefiero solo un poquito de salsa picante.', ko: '알레르기는 없는데, 매운 소스는 조금만 먹는 게 좋아.', correct: true, branch: 'surprise_ok' },
+            { es: '¿Dónde está la estación de metro más cercana?', ko: '가장 가까운 지하철역이 어디예요?', correct: false, reason: '식당에서 매운 음식·알레르기 질문이에요! 취향에 맞게 답해보세요.' }
+          ]
+        },
         closingChat: '¡Un placer tapear contigo! Ya hablas de comida como un local.',
         closingRomance: 'Ha sido una noche inolvidable. ¡Me encanta compartir estos momentos contigo!'
       },
@@ -2224,10 +2679,10 @@ body.theme-chat .mode-toggle-btn.on {
         { id: 'd7_07', es: 'Si llueve, vamos al cine o a un museo.', ko: '비가 오면 영화관이나 박물관에 가자.', cue: '비가 올 경우의 플랜 B(영화관·박물관)를 제안하세요', note: 'llueve = 비가 온다. 조건 "Si + 현재형"만 알아도 말이 확 트여요.', filler: null, level: 'A1', situation: 'weekend', safety: 'safe', verified: true },
         { id: 'd7_08', es: 'También tengo ganas de probar un sitio nuevo.', ko: '새로운 곳도 한번 가보고 싶어.', cue: '새로운 장소에도 가보고 싶다고 기대감을 표현하세요', note: '"tengo ganas de + 동사원형" = ~하고 싶어서 근질근질하다/기대된다!', filler: null, level: 'A1', situation: 'weekend', safety: 'safe', verified: true },
         { id: 'd7_09', es: 'Venga, lo organizamos hoy por la noche.', ko: '좋아, 오늘 밤에 계획 짜자.', cue: '오늘 밤에 구체적인 일정을 정하자고 말하세요', note: 'organizar = 계획을 짜다/정리하다.', filler: 'venga', level: 'A1', situation: 'weekend', safety: 'friends', verified: true },
-        { id: 'd7_10', es: '¡Qué ganas de que llegue el sábado!', ko: '토요일이 빨리 왔으면 좋겠다!', cue: '토요일이 너무 기다려진다고 신나게 말해보세요', note: 'B1 접속법 맛보기 덩어리! 문법은 몰라도 "¡Qué ganas de que llegue...!" 통째로 쓰면 원어민급!', filler: null, level: 'B1-chunk', situation: 'weekend', safety: 'safe', verified: true },
         { id: 'd7_11', es: '¡Buen fin de semana! Hablamos pronto.', ko: '좋은 주말 보내! 곧 연락해.', cue: '좋은 주말 인사와 곧 다시 연락하자고 인사하세요', note: 'Hablamos pronto = 곧 얘기하자/연락하자. 7일 완주에 딱 어울리는 인사!', filler: null, level: 'A1', situation: 'weekend', safety: 'safe', verified: true },
         { id: 'd7_a2_01', es: 'El fin de semana pasado descansé mucho y paseé por el centro.', ko: '지난 주말에는 푹 쉬고 시내를 산책했어요.', cue: '[A2 미리보기] 지난 주말에 푹 쉬고 시내를 산책했다고 과거를 말해보세요', note: '-ar 동사 단순과거 1인칭(-é: descansé, paseé)으로 주말 이야기를 매끄럽게 풀어내요.', filler: null, level: 'A2-preview', situation: 'weekend', safety: 'safe', verified: true },
-        { id: 'd7_a2_02', es: 'El mes que viene haré un viaje corto en tren por Andalucía.', ko: '다음 달에는 기차 타고 안달루시아로 짧은 여행을 갈 거예요.', cue: '[A2 미리보기] 다음 달에 기차로 안달루시아 짧은 여행을 갈 거라고 말해보세요', note: '"El mes que viene(다음 달)" + 불규칙 단순미래 "haré(할 것이다)"로 A2 도약!', filler: null, level: 'A2-preview', situation: 'weekend', safety: 'safe', verified: true }
+        { id: 'd7_a2_02', es: 'El mes que viene haré un viaje corto en tren por Andalucía.', ko: '다음 달에는 기차 타고 안달루시아로 짧은 여행을 갈 거예요.', cue: '[A2 미리보기] 다음 달에 기차로 안달루시아 짧은 여행을 갈 거라고 말해보세요', note: '"El mes que viene(다음 달)" + 불규칙 단순미래 "haré(할 것이다)"로 A2 도약!', filler: null, level: 'A2-preview', situation: 'weekend', safety: 'safe', verified: true },
+        { id: 'd7_10', es: '¡Qué ganas de que llegue el sábado!', ko: '토요일이 빨리 왔으면 좋겠다!', cue: '[고급 B1] 토요일이 너무 기다려진다고 신나게 말해보세요', note: 'B1 접속법 맛보기 덩어리! 문법은 몰라도 "¡Qué ganas de que llegue...!" 통째로 쓰면 원어민급!', filler: null, level: 'B1-chunk', situation: 'weekend', safety: 'safe', verified: true }
       ],
       roleplay: {
         turns: [
@@ -2266,6 +2721,17 @@ body.theme-chat .mode-toggle-btn.on {
             ]
           }
         ],
+        surpriseTurn: {
+          titleKo: '돌발 상황! 주말에 친구 한 명이 더 합류해도 될까요?',
+          partnerChat: '¡Oye, pregunta de última hora! Un amigo mío también quiere venir a probar ese sitio nuevo. ¿Te importa si se apunta?',
+          partnerRomance: '¡Espera, una idea de última hora! ¿Te gustaría que también reservemos mesa en la terraza con vistas al atardecer?',
+          hintKo: '마지막 돌발 제안이에요! 흔쾌히 좋다고 멋지게 답해보세요.',
+          options: [
+            { es: '¡Claro que sí, cuanto más divertido mejor! ¡Me parece genial!', ko: '당연하지, 즐거울수록 좋지! 완전 찬성이야!', correct: true, branch: 'surprise_ok' },
+            { es: '¡Por supuesto, sin problema! ¡Qué planazo nos va a quedar!', ko: '물론이지, 전혀 문제없어! 진짜 최고의 계획이 되겠다!', correct: true, branch: 'surprise_ok' },
+            { es: 'Perdona, ¿dónde está el baño?', ko: '실례합니다, 화장실이 어디예요?', correct: false, reason: '주말 계획 돌발 제안에 긍정적으로 답해보세요!' }
+          ]
+        },
         closingChat: '¡Enhorabuena! Has completado los 7 días hablando español de verdad. ¡A por el B1!',
         closingRomance: '¡Qué semana tan especial contigo! Has hablado un español increíble, ¡seguimos juntos!'
       },
@@ -2298,7 +2764,7 @@ body.theme-chat .mode-toggle-btn.on {
     }
   ];
 
-  // Flatten helper map for all 94 core chunks (80 A1 + 14 A2-preview) + 7 street expressions
+  // Flatten helper map for all core chunks (A1 + A2-preview + B1-chunk) + 7 street expressions
   const ALL_CHUNKS = [];
   const CHUNK_BY_ID = {};
   DAYS.forEach(d => {
@@ -2318,6 +2784,460 @@ body.theme-chat .mode-toggle-btn.on {
   });
 
   // =========================================================================
+  // LEVEL BADGES & DAILY EXPRESSION SEQUENCE (초급 A1 -> 중급 A2 -> 고급 B1)
+  // Benchmarked from street-chinese-app
+  // =========================================================================
+  function getLevelMeta(level) {
+    const raw = String(level || 'A1');
+    if (raw === 'B1' || raw === 'B1-chunk') {
+      return { tier: 'advanced', code: 'B1', label: '고급(B1)', emoji: '🔥', cls: 'badge-level-advanced', order: 2 };
+    }
+    if (raw === 'A2' || raw === 'A2-preview') {
+      return { tier: 'intermediate', code: 'A2', label: '중급(A2)', emoji: '🌿', cls: 'badge-level-intermediate', order: 1 };
+    }
+    return { tier: 'beginner', code: 'A1', label: '초급(A1)', emoji: '🌱', cls: 'badge-level-beginner', order: 0 };
+  }
+
+  function renderLevelBadge(level) {
+    const m = getLevelMeta(level);
+    return `<span class="pill ${m.cls}">${m.emoji} ${m.label}</span>`;
+  }
+
+  function createSeededRng(seed) {
+    let a = seed >>> 0;
+    return function next() {
+      a |= 0;
+      a = (a + 0x6d2b79f5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function deterministicShuffle(list, seed) {
+    const arr = list.slice();
+    const rand = createSeededRng(seed);
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(rand() * (i + 1));
+      const tmp = arr[i];
+      arr[i] = arr[j];
+      arr[j] = tmp;
+    }
+    return arr;
+  }
+
+  // Strictly ordered: 초급(A1) -> 중급(A2) -> 고급(B1)
+  const DAILY_EXPRESSION_POOL = [
+    ...deterministicShuffle(ALL_CHUNKS.filter(c => getLevelMeta(c.level).tier === 'beginner'), 20260101),
+    ...deterministicShuffle(ALL_CHUNKS.filter(c => getLevelMeta(c.level).tier === 'intermediate'), 20260202),
+    ...deterministicShuffle(ALL_CHUNKS.filter(c => getLevelMeta(c.level).tier === 'advanced'), 20260303)
+  ];
+
+  const DAILY_TIER_COUNTS = {
+    beginner: DAILY_EXPRESSION_POOL.filter(c => getLevelMeta(c.level).tier === 'beginner').length,
+    intermediate: DAILY_EXPRESSION_POOL.filter(c => getLevelMeta(c.level).tier === 'intermediate').length,
+    advanced: DAILY_EXPRESSION_POOL.filter(c => getLevelMeta(c.level).tier === 'advanced').length
+  };
+
+  function getEpochDay(dateObj) {
+    const d = dateObj || new Date();
+    return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000);
+  }
+
+  function getDailyExpressionIndex(dateObj, startKey) {
+    const len = DAILY_EXPRESSION_POOL.length || 1;
+    if (startKey) {
+      const parts = String(startKey).split('-').map(Number);
+      if (parts.length === 3 && parts[0] && parts[1] && parts[2]) {
+        const startEpoch = Math.floor(Date.UTC(parts[0], parts[1] - 1, parts[2]) / 86400000);
+        const diff = getEpochDay(dateObj) - startEpoch;
+        return ((diff % len) + len) % len;
+      }
+    }
+    return ((getEpochDay(dateObj) % len) + len) % len;
+  }
+
+  function getDailyExpressionInfo(dateObj) {
+    const startKey = (state && state.progress && state.progress.dailyStartDate) || getTodayKey();
+    const idx = getDailyExpressionIndex(dateObj, startKey);
+    const raw = DAILY_EXPRESSION_POOL[idx] || ALL_CHUNKS[0];
+    const item = resolveChunk(raw);
+    const lvl = getLevelMeta(item.level);
+    return {
+      index: idx,
+      total: DAILY_EXPRESSION_POOL.length,
+      item,
+      levelMeta: lvl,
+      done: Boolean(state && state.progress && state.progress.dailyExprDone && state.progress.dailyExprDone[getTodayKey()])
+    };
+  }
+
+  // =========================================================================
+  // XP & 5-TIER LEARNER RANKS, DAILY MISSIONS, BADGES, INTIMACY EVENTS
+  // =========================================================================
+  const LEARNER_RANKS = [
+    { level: 1, minXp: 0, title: '여행자', emoji: '🎒', desc: '마드리드에 막 도착한 설레는 스페인어 입문자' },
+    { level: 2, minXp: 180, title: '골목 산책러', emoji: '☕', desc: '카페와 골목에서 자연스럽게 말을 꺼내는 단계' },
+    { level: 3, minXp: 480, title: '현지인 친구', emoji: '🤝', desc: '현지 친구와 막힘없이 수다 떠는 실전 회화러' },
+    { level: 4, minXp: 900, title: '마드리드 단골', emoji: '🥘', desc: '동네 가게 사장님도 반기는 마드리드 단골' },
+    { level: 5, minXp: 1500, title: '마드리드 토박이', emoji: '👑', desc: '스페인 본토 리듬이 몸에 밴 현지 고수' }
+  ];
+
+  const DAILY_MISSIONS = [
+    { id: 'complete_loop', emoji: '🚀', title: '오늘의 학습 루프 1회 완주하기', desc: '아무 Day나 1회 끝까지 완료하면 달성!', target: 1, rewardXp: 30 },
+    { id: 'recall_streak_3', emoji: '🔥', title: '3연속 정답 콤보 달성하기', desc: '듣기·대답하기·롤플레이·복습에서 3번 연속 맞히기', target: 3, rewardXp: 25 },
+    { id: 'fast_answer_2', emoji: '⚡', title: '빠른 대답 2회 성공하기', desc: '대답하기 제한 시간의 절반 안에 말하고 정답 맞히기', target: 2, rewardXp: 25 },
+    { id: 'daily_expr_done', emoji: '☀️', title: '오늘의 표현 듣고 완료하기', desc: '홈의 오늘의 표현을 듣고 학습 완료 버튼 누르기', target: 1, rewardXp: 20 },
+    { id: 'roleplay_clear', emoji: '🎭', title: '돌발 질문 포함 롤플레이 완주', desc: '롤플레이 대화와 돌발 질문까지 끝까지 완료하기', target: 1, rewardXp: 30 },
+    { id: 'review_correct_3', emoji: '🧠', title: '대답하기·복습 총 3문제 정답', desc: '대답하기나 SRS 복습에서 3번 정답 맞히기', target: 3, rewardXp: 25 },
+    { id: 'listen_perfect', emoji: '🎧', title: '듣기 퀴즈 한 번에 맞히기', desc: '1단계 듣기 상황 이해 질문을 실수 없이 한 번에 정답!', target: 1, rewardXp: 25 }
+  ];
+
+  const BADGE_DEFS = [
+    { id: 'first_day', emoji: '🌱', title: '첫 발걸음', desc: '첫 학습 루프 완주' },
+    { id: 'active_3d', emoji: '🔥', title: '꾸준한 3일', desc: '누적 학습일 3일 달성' },
+    { id: 'active_7d', emoji: '🗓️', title: '7일 챌린저', desc: '누적 학습일 7일 달성' },
+    { id: 'flawless_loop', emoji: '💎', title: '무실수 완주', desc: '대답하기·롤플레이 오답 없이 완주' },
+    { id: 'fast_responder', emoji: '⚡', title: '번개 대답', desc: '제한 시간 절반 안 빠른 대답 3회' },
+    { id: 'streak_5', emoji: '🎯', title: '5연속 명중', desc: '루프 중 5연속 정답 달성' },
+    { id: 'surprise_master', emoji: '🎲', title: '돌발 해결사', desc: '롤플레이 돌발 질문 정답' },
+    { id: 'all_7_days', emoji: '🏆', title: '7일 코스 정복', desc: '7일 코스 전체 완주' }
+  ];
+
+  const INTIMACY_EVENTS = [
+    {
+      id: 'ev_01',
+      minPts: 10,
+      emoji: '☕',
+      titleChat: '마드리드 첫 카페 수다',
+      titleRomance: '창가 자리에서의 첫 커피',
+      titleTeen: '첫 츄러스와 핫초코 간식 타임',
+      sceneEsChat: '¡Oye, qué bien hablas ya! Hoy invito yo al café en mi sitio favorito.',
+      sceneEsRomance: 'Me encanta este café contigo. Hablar español contigo se siente muy especial.',
+      sceneEsTeen: '¡Qué guay! Hoy te invito a unos churros con chocolate caliente.',
+      sceneKoChat: '{nameKo}가 동네 숨은 카페로 데려가 주며 스페인어로 첫 긴 대화를 나눴어요. 어색함이 싹 사라졌어요!',
+      sceneKoRomance: '{nameKo}가 햇살 좋은 창가 자리를 잡아주며 수줍게 웃었어요. 스페인어 한마디마다 거리가 한 뼘 가까워졌어요.',
+      sceneKoTeen: '{nameKo}와 학교 근처 인기 츄러스 가게에 들렀어요! 따뜻한 핫초코를 나눠 마시며 즐겁게 스페인어를 연습했어요.',
+      bonusEs: '¡Hoy invito yo!',
+      bonusKo: '오늘은 내가 살게!'
+    },
+    {
+      id: 'ev_02',
+      minPts: 25,
+      emoji: '🌳',
+      titleChat: '레티로 공원 오후 산책',
+      titleRomance: '레티로 호숫가 노을 산책',
+      titleTeen: '레티로 공원 보트 구경 산책',
+      sceneEsChat: '¿Ves ese estanque? Cuando hace sol, todos los madrileños vienen aquí.',
+      sceneEsRomance: 'Qué bonito está el parque hoy. Ojalá podamos pasear así muchas veces más.',
+      sceneEsTeen: '¡Mira el estanque del Retiro! Es el mejor sitio para practicar español al sol.',
+      sceneKoChat: '레티로 공원을 걸으며 길 안내 표현과 날씨 이야기를 자연스럽게 주고받았어요. 이제 진짜 친구 같아요!',
+      sceneKoRomance: '노을이 물든 레티로 호숫가를 나란히 걸었어요. {nameKo}가 천천히 말해줘서 모든 문장이 귀에 쏙 들어왔어요.',
+      sceneKoTeen: '맑은 오후에 레티로 공원을 구경하며 보트 타는 사람들을 보고 스페인어 단어를 퀴즈처럼 주고받았어요!',
+      bonusEs: '¡Qué tarde tan buena hace hoy!',
+      bonusKo: '오늘 오후 날씨 정말 좋다!'
+    },
+    {
+      id: 'ev_03',
+      minPts: 45,
+      emoji: '🥐',
+      titleChat: '동네 단골 빵집 비밀 메뉴',
+      titleRomance: '비밀 단골집으로의 초대',
+      titleTeen: '동네 인기 빵집 간식 투어',
+      sceneEsChat: 'Aquí hacen las mejores napolitanas del barrio. ¡Pídelo tú en español!',
+      sceneEsRomance: 'Solo traigo aquí a gente muy especial para mí. A ver si te gusta tanto como a mí.',
+      sceneEsTeen: '¡Mira esta panadería! Tienen unas napolitanas de chocolate increíbles.',
+      sceneKoChat: '현지인만 아는 빵집에서 직접 스페인어로 주문에 성공! 사장님도 엄지를 치켜세워 주셨어요.',
+      sceneKoRomance: '{nameKo}가 아껴둔 단골집에 데려와 줬어요. 네가 직접 주문하는 모습을 흐뭇하게 바라보며 응원해 줬어요.',
+      sceneKoTeen: '초코 페스트리가 유명한 동네 빵집에서 직접 주문해 봤어요! {nameKo}가 발음이 현지인 같다고 칭찬했어요.',
+      bonusEs: 'Ponme lo de siempre, por favor.',
+      bonusKo: '늘 먹던 걸로 주세요.'
+    },
+    {
+      id: 'ev_04',
+      minPts: 70,
+      emoji: '🌅',
+      titleChat: '마드리드 전망대 야경 토크',
+      titleRomance: '노을 지는 전망대에서의 고백 같은 대화',
+      titleTeen: '데보드 신전 노을 사진 촬영',
+      sceneEsChat: 'Desde aquí se ve todo Madrid. ¡Hace unas semanas ni imaginabas hablar así!',
+      sceneEsRomance: 'Contigo el tiempo pasa volando. Me hace muchísima ilusión seguir compartiendo días así.',
+      sceneEsTeen: '¡Qué vistas tan increíbles! Vamos a sacar una foto para celebrar tu progreso.',
+      sceneKoChat: '노을이 깔린 마드리드 시내를 내려다보며 지난 학습을 돌아봤어요. 이제 웬만한 일상 대화는 두렵지 않아요!',
+      sceneKoRomance: '붉게 물든 하늘 아래, {nameKo}가 네 스페인어가 놀랄 만큼 늘었다며 앞으로의 주말 계획을 설레며 이야기했어요.',
+      sceneKoTeen: '데보드 신전 앞에서 멋진 노을 사진을 찍었어요! 그동안 배운 표현을 섞어 신나게 수다를 떨었어요.',
+      bonusEs: 'Contigo el tiempo pasa volando.',
+      bonusKo: '너랑 있으면 시간이 쏜살같이 가.'
+    },
+    {
+      id: 'ev_05',
+      minPts: 100,
+      emoji: '💌',
+      titleChat: '마드리드 단짝 인증 편지',
+      titleRomance: '마드리드에서 온 특별한 손편지',
+      titleTeen: '스페인어 마스터 기념 응원 카드',
+      sceneEsChat: '¡Enhorabuena! Ya eres oficialmente parte de mi grupo en Madrid. ¡A por más!',
+      sceneEsRomance: 'Gracias por cada palabra compartida. Aquí tienes siempre tu sitio en Madrid.',
+      sceneEsTeen: '¡Lo conseguiste! Hablas español genial. ¡Estoy súper {contento} de ser tu compi!',
+      sceneKoChat: '{nameKo}가 마드리드 명예 단골 인증 엽서를 건넸어요! 이제 스페인 어디를 가도 자신 있게 말할 수 있어요.',
+      sceneKoRomance: '{nameKo}가 정성껏 쓴 스페인어 손편지를 건넸어요. "마드리드에는 언제나 네 자리가 있어." 잊지 못할 순간이에요.',
+      sceneKoTeen: '{nameKo}가 직접 꾸민 스페인어 마스터 축하 카드를 선물했어요! 꾸준한 노력이 빛나는 순간이에요.',
+      bonusEs: '¡Ya hablas como un auténtico madrileño!',
+      bonusKo: '이제 진짜 마드리드 사람처럼 말하네!'
+    }
+  ];
+
+  // =========================================================================
+  // PARTNER REACTION DIALOGUES (concept × gender × age, 10s strictly safe)
+  // =========================================================================
+  function getPartnerReaction(trigger, ctx) {
+    const p = partner();
+    const concept = effectiveConcept(); // already forces 'chat' for 10s
+    const age = state.profile.age || '2030';
+    const isFemale = state.profile.gender !== 'male';
+    const streak = (ctx && ctx.streak) || 0;
+    const org = isFemale ? 'orgullosa' : 'orgulloso';
+    const cont = p.contento;
+
+    const pickByAge = (map) => map[age] || map['2030'];
+
+    if (trigger === 'surprise_ok') {
+      if (concept === 'romance') {
+        return {
+          emoji: '😍',
+          tone: 'streak',
+          label: '돌발 질문 완벽 대처!',
+          es: '¡Qué rapidez! Me encanta cómo reaccionas en español.',
+          ko: pickByAge({
+            '2030': '와, 돌발 질문인데도 순발력 대박이야! 반하겠다 진짜.',
+            '4050': '갑작스러운 질문에도 정말 여유롭게 대답하시네요. 멋져요!',
+            '60plus': '돌발 질문에도 당황하지 않고 훌륭하게 답하셨어요!'
+          })
+        };
+      }
+      return {
+        emoji: '🤩',
+        tone: 'streak',
+        label: '돌발 질문 통과!',
+        es: '¡Bravo! Has respondido como un auténtico local.',
+        ko: pickByAge({
+          '10s': '오오 대박! 돌발 질문도 바로 받아치네, 완전 센스 짱이야!',
+          '2030': '오! 갑자기 물어봤는데 현지인처럼 자연스럽게 받아쳤어!',
+          '4050': '갑작스러운 질문에도 아주 자연스럽게 대처하셨어요!',
+          '60plus': '돌발 질문까지 아주 침착하고 멋지게 답하셨습니다!'
+        })
+      };
+    }
+
+    if (trigger === 'streak') {
+      const n = Math.max(2, streak);
+      if (concept === 'romance') {
+        return {
+          emoji: n >= 4 ? '🥰' : '😍',
+          tone: 'streak',
+          label: `${n}연속 정답!`,
+          es: n >= 4
+            ? `¡${n} seguidas! Estoy súper ${org} de ti.`
+            : `¡Genial, ${n} seguidas! Qué bonito te sale el español.`,
+          ko: pickByAge({
+            '2030': n >= 4
+              ? `${n}연속 정답! 스페인어 말하는 네 목소리 너무 멋져.`
+              : `${n}연속 성공이야! 리듬 제대로 탔는데?`,
+            '4050': `${n}연속 정답이에요! 점점 더 자연스럽고 멋지게 들려요.`,
+            '60plus': `${n}연속 정답이세요! 정말 훌륭한 실력이십니다.`
+          })
+        };
+      }
+      return {
+        emoji: n >= 4 ? '🤩' : '😄',
+        tone: 'streak',
+        label: `${n}연속 정답!`,
+        es: n >= 4
+          ? `¡Brutal, ${n} seguidas! Estoy muy ${org} de ti.`
+          : `¡Toma ya, ${n} seguidas! Vas volando.`,
+        ko: pickByAge({
+          '10s': n >= 4
+            ? `우와 ${n}연속 정답! 오늘 완전 스페인어 천재 모드네!`
+            : `${n}연속 정답! 완전 잘하는데? 이대로 쭉 가자!`,
+          '2030': n >= 4
+            ? `${n}연속 정답! 오늘 입이 완전히 트였는데? 최고야!`
+            : `${n}연속 성공! 감각이 엄청 빠르게 올라오고 있어!`,
+          '4050': `${n}연속 정답이에요! 발음과 표현이 아주 탄탄해지고 있어요.`,
+          '60plus': `${n}연속으로 정확히 맞히셨어요! 천천히 꾸준히 하시니 정말 대단하세요.`
+        })
+      };
+    }
+
+    if (trigger === 'wrong') {
+      if (concept === 'romance') {
+        return {
+          emoji: '🤗',
+          tone: 'warn',
+          label: '괜찮아, 다시 해보자',
+          es: 'No pasa nada, poco a poco. Yo te ayudo.',
+          ko: pickByAge({
+            '2030': '괜찮아, 원래 한 번 틀려봐야 더 오래 기억나! 천천히 같이 해보자.',
+            '4050': '괜찮아요, 방금 본 표현은 다음 복습 때 꼭 내 것이 될 거예요.',
+            '60plus': '전혀 걱정 마세요. 천천히 한 번 더 보시면서 익히시면 충분해요.'
+          })
+        };
+      }
+      return {
+        emoji: '😊',
+        tone: 'warn',
+        label: '괜찮아요, 한 번 더!',
+        es: '¡Tranquilo, no pasa nada! Así es como se aprende.',
+        ko: pickByAge({
+          '10s': '괜찮아! 누구나 처음엔 헷갈려. 지금 봤으니 다음엔 무조건 맞힐 거야!',
+          '2030': '괜찮아, 원래 틀리면서 입에 붙는 거야! 복습에서 바로 잡자.',
+          '4050': '괜찮아요, 한 번 짚고 넘어가면 다음에는 훨씬 잘 떠올라요.',
+          '60plus': '괜찮습니다! 천천히 다시 들으시면 금방 익숙해지실 거예요.'
+        })
+      };
+    }
+
+    if (trigger === 'complete') {
+      if (concept === 'romance') {
+        return {
+          emoji: '💖',
+          tone: 'good',
+          label: `${p.nameKo}의 완주 축하`,
+          es: `¡Qué bien lo has hecho hoy! Estoy muy ${cont} de hablar contigo.`,
+          ko: pickByAge({
+            '2030': '오늘 정말 멋지게 끝냈어! 내일도 너랑 스페인어로 대화할 생각에 설레.',
+            '4050': '오늘도 끝까지 멋지게 완주하셨어요. 내일 대화도 기대할게요!',
+            '60plus': '오늘 학습을 끝까지 훌륭하게 마치셨어요. 내일도 반갑게 만나요!'
+          })
+        };
+      }
+      return {
+        emoji: '🥳',
+        tone: 'good',
+        label: `${p.nameKo}의 완주 축하`,
+        es: `¡Muy bien hecho! Estoy súper ${org} de tu progreso.`,
+        ko: pickByAge({
+          '10s': '오늘 미션 끝까지 클리어! 진짜 멋지다, 내일도 같이 즐겁게 연습하자!',
+          '2030': '오늘 루프 깔끔하게 완주했어! 하루하루 실력이 느는 게 보여.',
+          '4050': '오늘도 끝까지 완주하셨네요! 정말 수고 많으셨어요.',
+          '60plus': '오늘 하루 학습을 끝까지 해내셨습니다! 정말 박수 보내드려요!'
+        })
+      };
+    }
+
+    // Default 'correct'
+    if (concept === 'romance') {
+      return {
+        emoji: '🥰',
+        tone: 'good',
+        label: '좋아요!',
+        es: '¡Muy bien! Me encanta escucharte hablar así.',
+        ko: pickByAge({
+          '2030': '딱 맞게 말했어! 스페인어가 점점 더 잘 어울려.',
+          '4050': '아주 정확해요! 자연스럽게 잘 말하셨어요.',
+          '60plus': '정말 정확하게 잘 말씀하셨어요!'
+        })
+      };
+    }
+    return {
+      emoji: '👍',
+      tone: 'good',
+      label: '정답!',
+      es: '¡Perfecto! Así se dice en España.',
+      ko: pickByAge({
+        '10s': '정답! 스페인 현지 친구처럼 딱 맞게 말했어!',
+        '2030': '완벽해! 스페인 현지에서도 딱 그렇게 말해.',
+        '4050': '정확합니다! 현지에서 바로 쓸 수 있는 표현이에요.',
+        '60plus': '아주 정확하게 잘 맞추셨습니다!'
+      })
+    };
+  }
+
+  // =========================================================================
+  // WEBAUDIO SOUND EFFECTS (Zero external files) & HAPTICS
+  // =========================================================================
+  const soundFx = {
+    ctx: null,
+    _ensureCtx() {
+      if (state && state.profile && state.profile.soundEnabled === false) return null;
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      try {
+        if (!this.ctx) this.ctx = new AC();
+        if (this.ctx.state === 'suspended') {
+          this.ctx.resume().catch(() => {});
+        }
+        return this.ctx;
+      } catch (e) {
+        return null;
+      }
+    },
+    _tone(freq, startOffset, duration, type, peakGain) {
+      const ctx = this._ensureCtx();
+      if (!ctx) return;
+      try {
+        const now = ctx.currentTime + (startOffset || 0);
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type || 'sine';
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(peakGain || 0.12, now + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + duration + 0.02);
+      } catch (e) {}
+    },
+    playCorrect() {
+      this._tone(523.25, 0, 0.11, 'triangle', 0.12); // C5
+      this._tone(659.25, 0.08, 0.16, 'sine', 0.13);   // E5
+    },
+    playCombo(streak) {
+      const boost = Math.min(4, Math.max(0, (streak || 2) - 2)) * 35;
+      this._tone(523.25 + boost, 0, 0.09, 'triangle', 0.12);
+      this._tone(659.25 + boost, 0.07, 0.1, 'triangle', 0.13);
+      this._tone(783.99 + boost, 0.14, 0.2, 'sine', 0.14);
+    },
+    playWrong() {
+      this._tone(240, 0, 0.1, 'sine', 0.08);
+      this._tone(195, 0.09, 0.13, 'sine', 0.07);
+    },
+    playBadge() {
+      this._tone(587.33, 0, 0.1, 'triangle', 0.12); // D5
+      this._tone(739.99, 0.08, 0.1, 'triangle', 0.12); // F#5
+      this._tone(880.0, 0.16, 0.26, 'sine', 0.14); // A5
+    },
+    playLevelUp() {
+      this._tone(523.25, 0, 0.11, 'triangle', 0.14);    // C5
+      this._tone(659.25, 0.09, 0.11, 'triangle', 0.14); // E5
+      this._tone(783.99, 0.18, 0.13, 'triangle', 0.15); // G5
+      this._tone(1046.5, 0.28, 0.36, 'sine', 0.16);     // C6
+      this._tone(523.25, 0.28, 0.34, 'sine', 0.07);     // warm octave harmony
+    },
+    playComplete() {
+      this._tone(523.25, 0, 0.1, 'triangle', 0.12);
+      this._tone(659.25, 0.08, 0.1, 'triangle', 0.12);
+      this._tone(783.99, 0.16, 0.22, 'sine', 0.13);
+    }
+  };
+
+  const haptic = {
+    _run(pattern) {
+      if (state && state.profile && state.profile.hapticEnabled === false) return;
+      try {
+        if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
+          navigator.vibrate(pattern);
+        }
+      } catch (e) {}
+    },
+    tap() { this._run(10); },
+    correct() { this._run(20); },
+    wrong() { this._run([28, 36, 28]); },
+    levelUp() { this._run([35, 45, 55, 45, 95]); }
+  };
+
+  // =========================================================================
   // STATE & PERSISTENCE (localStorage)
   // =========================================================================
   function defaultState() {
@@ -2331,7 +3251,9 @@ body.theme-chat .mode-toggle-btn.on {
         speed: 1,
         compactMode: false,
         startMode: 'basic', // 'basic' (A1, 5s) | 'fast' (High A1/A2, 4s, skip known)
-        placement: null // { completed, listenScore, speakScore, totalScore, recommendedMode, chosenMode, takenAt }
+        placement: null, // { completed, listenScore, speakScore, totalScore, recommendedMode, chosenMode, takenAt }
+        soundEnabled: true,
+        hapticEnabled: true
       },
       progress: {
         completedDays: [],
@@ -2340,7 +3262,21 @@ body.theme-chat .mode-toggle-btn.on {
         lastActiveDate: null,
         intimacy: 0,
         unlockedStreet: [],
-        activeSession: null // { day: 1, stepId: 'listen' }
+        activeSession: null, // { day: 1, stepId: 'listen' }
+        xp: 0,
+        xpLog: {}, // { 'YYYY-MM-DD': xp }
+        dailyStartDate: null,
+        dailyExprDone: {}, // { 'YYYY-MM-DD': chunkId }
+        dailyMission: null, // { date, missionId, progress, completed, claimed }
+        badges: [],
+        unlockedEvents: [],
+        stats: {
+          flawlessLoops: 0,
+          fastAnswers: 0,
+          maxCombo: 0,
+          surpriseSolved: 0,
+          missionsCompleted: 0
+        }
       },
       srs: {}
     };
@@ -2357,18 +3293,27 @@ body.theme-chat .mode-toggle-btn.on {
       throw new Error('Missing expected keys');
     }
     const base = defaultState();
+    const rawProg = (payload.progress && typeof payload.progress === 'object') ? payload.progress : {};
     const merged = {
       profile: Object.assign(base.profile, (payload.profile && typeof payload.profile === 'object') ? payload.profile : {}),
-      progress: Object.assign(base.progress, (payload.progress && typeof payload.progress === 'object') ? payload.progress : {}),
+      progress: Object.assign(base.progress, rawProg),
       srs: (payload.srs && typeof payload.srs === 'object' && !Array.isArray(payload.srs)) ? payload.srs : {}
     };
     if (!Array.isArray(merged.progress.completedDays)) merged.progress.completedDays = [];
     if (!Array.isArray(merged.progress.unlockedStreet)) merged.progress.unlockedStreet = [];
+    if (!Array.isArray(merged.progress.badges)) merged.progress.badges = [];
+    if (!Array.isArray(merged.progress.unlockedEvents)) merged.progress.unlockedEvents = [];
+    if (!merged.progress.xpLog || typeof merged.progress.xpLog !== 'object' || Array.isArray(merged.progress.xpLog)) merged.progress.xpLog = {};
+    if (!merged.progress.dailyExprDone || typeof merged.progress.dailyExprDone !== 'object' || Array.isArray(merged.progress.dailyExprDone)) merged.progress.dailyExprDone = {};
+    merged.progress.stats = Object.assign({}, base.progress.stats, (rawProg.stats && typeof rawProg.stats === 'object') ? rawProg.stats : {});
+    merged.progress.xp = Math.max(0, Number(merged.progress.xp) || 0);
     merged.progress.totalActiveDays = Math.max(
       Number(merged.progress.totalActiveDays) || 0,
       Number(merged.progress.streak) || 0
     );
     merged.progress.streak = merged.progress.totalActiveDays;
+    if (typeof merged.profile.soundEnabled !== 'boolean') merged.profile.soundEnabled = true;
+    if (typeof merged.profile.hapticEnabled !== 'boolean') merged.profile.hapticEnabled = true;
     // Enforce 10s safety guardrail on load/import
     if (merged.profile.age === '10s' && merged.profile.concept === 'romance') {
       merged.profile.concept = 'chat';
@@ -2394,7 +3339,7 @@ body.theme-chat .mode-toggle-btn.on {
 
   function exportStateJson() {
     return JSON.stringify({
-      version: 1,
+      version: 2,
       storageKey: STORAGE_KEY,
       exportedAt: new Date().toISOString(),
       data: state
@@ -2406,9 +3351,12 @@ body.theme-chat .mode-toggle-btn.on {
     const nextState = sanitizeState(parsed);
     stopAllMedia(true);
     state = nextState;
+    ensureDailyStartDate();
     saveState();
     ui.settingsOpen = false;
     ui.resetArmed = false;
+    ui.levelUpModal = null;
+    ui.episodeModal = null;
     ui.loop = null;
     ui.placement = null;
     ui.view = state.profile.onboarded ? 'home' : 'onboarding';
@@ -2417,6 +3365,227 @@ body.theme-chat .mode-toggle-btn.on {
   }
 
   let state = loadState();
+
+  function ensureDailyStartDate() {
+    if (!state.progress.dailyStartDate) {
+      state.progress.dailyStartDate = getTodayKey();
+    }
+  }
+
+  // =========================================================================
+  // GAMIFICATION HELPERS (XP, RANKS, MISSIONS, BADGES, INTIMACY EVENTS, VFX)
+  // =========================================================================
+  function getRankInfo(xpOverride) {
+    const xp = xpOverride != null ? xpOverride : (state.progress.xp || 0);
+    let cur = LEARNER_RANKS[0];
+    let next = LEARNER_RANKS[1] || null;
+    for (let i = 0; i < LEARNER_RANKS.length; i++) {
+      if (xp >= LEARNER_RANKS[i].minXp) {
+        cur = LEARNER_RANKS[i];
+        next = LEARNER_RANKS[i + 1] || null;
+      }
+    }
+    const progressToNext = next
+      ? Math.min(100, Math.max(0, Math.round(((xp - cur.minXp) / (next.minXp - cur.minXp)) * 100)))
+      : 100;
+    return Object.assign({}, cur, {
+      xp,
+      nextRank: next,
+      xpNeeded: next ? Math.max(0, next.minXp - xp) : 0,
+      progressToNext,
+      todayXp: (state.progress.xpLog && state.progress.xpLog[getTodayKey()]) || 0
+    });
+  }
+
+  function showXpFloat(amount) {
+    if (!amount || typeof document === 'undefined' || !document.body) return;
+    try {
+      const el = document.createElement('div');
+      el.className = 'xp-float';
+      el.textContent = `+${amount} XP`;
+      document.body.appendChild(el);
+      setTimeout(() => { try { el.remove(); } catch (e) {} }, 1200);
+    } catch (e) {}
+  }
+
+  function burstConfetti(count) {
+    if (typeof document === 'undefined' || !document.body) return;
+    const colors = ['#ff5f6d', '#ffc371', '#38bdf8', '#22c55e', '#a855f7', '#fbbf24'];
+    const n = count || 24;
+    try {
+      for (let i = 0; i < n; i++) {
+        const p = document.createElement('div');
+        p.className = 'confetti-piece';
+        p.style.left = `${Math.random() * 100}vw`;
+        p.style.background = colors[i % colors.length];
+        p.style.animationDelay = `${(Math.random() * 0.35).toFixed(2)}s`;
+        p.style.animationDuration = `${(1.15 + Math.random() * 0.7).toFixed(2)}s`;
+        document.body.appendChild(p);
+        setTimeout(() => { try { p.remove(); } catch (e) {} }, 2100);
+      }
+    } catch (e) {}
+  }
+
+  function evaluateBadges() {
+    const unlocked = [];
+    const p = state.progress;
+    const st = p.stats || {};
+    const unlock = (id) => {
+      if (!p.badges.includes(id)) {
+        p.badges.push(id);
+        const def = BADGE_DEFS.find(b => b.id === id);
+        if (def) unlocked.push(def);
+      }
+    };
+    if (p.completedDays.length >= 1) unlock('first_day');
+    if ((p.totalActiveDays || 0) >= 3) unlock('active_3d');
+    if ((p.totalActiveDays || 0) >= 7) unlock('active_7d');
+    if ((st.flawlessLoops || 0) >= 1) unlock('flawless_loop');
+    if ((st.fastAnswers || 0) >= 3) unlock('fast_responder');
+    if ((st.maxCombo || 0) >= 5) unlock('streak_5');
+    if ((st.surpriseSolved || 0) >= 1) unlock('surprise_master');
+    if (p.completedDays.length >= 7) unlock('all_7_days');
+    return unlocked;
+  }
+
+  function syncIntimacyEvents() {
+    const pts = state.progress.intimacy || 0;
+    const newlyUnlocked = [];
+    INTIMACY_EVENTS.forEach(ev => {
+      if (pts >= ev.minPts && !state.progress.unlockedEvents.includes(ev.id)) {
+        state.progress.unlockedEvents.push(ev.id);
+        newlyUnlocked.push(ev);
+      }
+    });
+    return newlyUnlocked;
+  }
+
+  function getIntimacyEventStatus() {
+    const pts = state.progress.intimacy || 0;
+    const unlockedList = INTIMACY_EVENTS.filter(ev => pts >= ev.minPts || state.progress.unlockedEvents.includes(ev.id));
+    const nextEvent = INTIMACY_EVENTS.find(ev => pts < ev.minPts && !state.progress.unlockedEvents.includes(ev.id)) || null;
+    const prevMin = unlockedList.length ? unlockedList[unlockedList.length - 1].minPts : 0;
+    const ptsNeeded = nextEvent ? Math.max(0, nextEvent.minPts - pts) : 0;
+    const pctToNext = nextEvent
+      ? Math.min(100, Math.max(0, Math.round(((pts - prevMin) / Math.max(1, nextEvent.minPts - prevMin)) * 100)))
+      : 100;
+    return { pts, unlockedList, nextEvent, ptsNeeded, pctToNext };
+  }
+
+  function resolveEventCopy(ev) {
+    const is10s = isTeenMode();
+    const isRom = effectiveConcept() === 'romance';
+    return {
+      title: is10s ? ev.titleTeen : (isRom ? ev.titleRomance : ev.titleChat),
+      sceneEs: formatText(is10s ? ev.sceneEsTeen : (isRom ? ev.sceneEsRomance : ev.sceneEsChat)),
+      sceneKo: formatText(is10s ? ev.sceneKoTeen : (isRom ? ev.sceneKoRomance : ev.sceneKoChat))
+    };
+  }
+
+  function getTodayMissionState() {
+    const today = getTodayKey();
+    const idx = ((getEpochDay(new Date()) % DAILY_MISSIONS.length) + DAILY_MISSIONS.length) % DAILY_MISSIONS.length;
+    const def = DAILY_MISSIONS[idx];
+    if (!state.progress.dailyMission || state.progress.dailyMission.date !== today) {
+      state.progress.dailyMission = {
+        date: today,
+        missionId: def.id,
+        progress: 0,
+        completed: false,
+        claimed: false
+      };
+    }
+    const curDef = DAILY_MISSIONS.find(m => m.id === state.progress.dailyMission.missionId) || def;
+    return { def: curDef, state: state.progress.dailyMission };
+  }
+
+  function updateDailyMission(eventType, value) {
+    const m = getTodayMissionState();
+    if (m.state.completed) return null;
+    const id = m.def.id;
+    let changed = false;
+
+    if (id === 'complete_loop' && eventType === 'complete_loop') {
+      m.state.progress = Math.min(m.def.target, m.state.progress + 1);
+      changed = true;
+    } else if (id === 'recall_streak_3' && eventType === 'streak') {
+      const v = Number(value) || 0;
+      if (v > m.state.progress) {
+        m.state.progress = Math.min(m.def.target, v);
+        changed = true;
+      }
+    } else if (id === 'fast_answer_2' && eventType === 'fast_answer') {
+      m.state.progress = Math.min(m.def.target, m.state.progress + 1);
+      changed = true;
+    } else if (id === 'daily_expr_done' && eventType === 'daily_expr_done') {
+      m.state.progress = Math.min(m.def.target, m.state.progress + 1);
+      changed = true;
+    } else if (id === 'roleplay_clear' && eventType === 'roleplay_clear') {
+      m.state.progress = Math.min(m.def.target, m.state.progress + 1);
+      changed = true;
+    } else if (id === 'review_correct_3' && eventType === 'review_correct') {
+      m.state.progress = Math.min(m.def.target, m.state.progress + 1);
+      changed = true;
+    } else if (id === 'listen_perfect' && eventType === 'listen_perfect') {
+      m.state.progress = Math.min(m.def.target, m.state.progress + 1);
+      changed = true;
+    }
+
+    if (!changed) return null;
+    if (m.state.progress >= m.def.target && !m.state.completed) {
+      m.state.completed = true;
+      m.state.claimed = true;
+      state.progress.stats.missionsCompleted = (state.progress.stats.missionsCompleted || 0) + 1;
+      const reward = awardXp(m.def.rewardXp, 'mission', { skipMissionHook: true, celebrate: true });
+      showToast(`🎯 오늘의 미션 달성! "${m.def.title}" (+${m.def.rewardXp} XP)`, 'good');
+      return { mission: m.def, reward };
+    }
+    saveState();
+    return null;
+  }
+
+  function awardXp(amount, source, opts) {
+    const gain = Math.max(0, Number(amount) || 0);
+    if (!gain) return { xpGained: 0, leveledUp: false, newRank: null, newBadges: [] };
+    const prevRank = getRankInfo();
+    const today = getTodayKey();
+    state.progress.xp = (state.progress.xp || 0) + gain;
+    if (!state.progress.xpLog) state.progress.xpLog = {};
+    state.progress.xpLog[today] = (state.progress.xpLog[today] || 0) + gain;
+
+    const newBadges = evaluateBadges();
+    const nextRank = getRankInfo();
+    const leveledUp = nextRank.level > prevRank.level;
+    saveState();
+
+    showXpFloat(gain);
+    if (leveledUp) {
+      soundFx.playLevelUp();
+      haptic.levelUp();
+      burstConfetti(32);
+      ui.levelUpModal = {
+        prevLevel: prevRank.level,
+        rank: nextRank,
+        xpGained: gain
+      };
+    } else if (newBadges.length > 0) {
+      soundFx.playBadge();
+      haptic.correct();
+      burstConfetti(18);
+      showToast(`🏅 새 배지 획득: ${newBadges[0].emoji} ${newBadges[0].title}!`, 'good');
+    } else if (opts && opts.celebrate) {
+      burstConfetti(18);
+    }
+
+    return {
+      xpGained: gain,
+      leveledUp,
+      newRank: leveledUp ? nextRank : null,
+      newBadges
+    };
+  }
+
+  ensureDailyStartDate();
 
   function isFastMode() {
     return state.profile.startMode === 'fast';
@@ -2527,7 +3696,7 @@ body.theme-chat .mode-toggle-btn.on {
     const is60 = state.profile.age === '60plus';
     document.body.classList.toggle('theme-chat', concept === 'chat');
     document.body.classList.toggle('age-60plus', is60);
-    document.body.classList.toggle('modal-open', Boolean(ui && ui.settingsOpen));
+    document.body.classList.toggle('modal-open', Boolean(ui && (ui.settingsOpen || ui.levelUpModal || ui.episodeModal)));
     if (document.documentElement) {
       document.documentElement.classList.toggle('age-60plus', is60);
     }
@@ -2563,63 +3732,445 @@ body.theme-chat .mode-toggle-btn.on {
   }
 
   // =========================================================================
-  // WEB SPEECH API — TTS (es-ES preferred, fallback es-*)
+  // WEB SPEECH API — TTS (Quality-ranked es-ES, Gender Match, Prosody, Warmup)
   // =========================================================================
   let appReady = false;
+
+  function normalizeVoiceStr(s) {
+    return String(s || '')
+      .replace(/([a-z])([A-Z])/g, '$1 $2')
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '');
+  }
+
+  const MALE_VOICE_RE = /(?:^|[^a-z])(jorge|diego|carlos|juan|alvaro|pablo|enrique|sergio|raul|miguel|antonio|javier|mateo|martin|hector|alejandro|david|daniel|adrian|marcos|oscar|victor|ruben|ivan|fernando|manuel|francisco|jose|luis|pedro|alberto|rodrigo|eduardo|andres|tomas|arnau|elias|saul|nil|teo|dario|hugo|alonso|emilio|ramon|gerardo|lorenzo|sebastian|gonzalo|santiago|nicolas|felipe|rafael|gabriel|lucas|esteban|julian|ricardo|roberto|guillermo|ernesto|arturo|fabian|cristian|omar|bastian|eddy|reed|rocko|grandpa|male|man|hombre|masculino|varon)(?:[^a-z]|$)/;
+  const FEMALE_VOICE_RE = /(?:^|[^a-z])(monica|marisol|lucia|helena|elena|laura|conchita|elvira|paloma|paulina|sofia|irene|triana|vera|abril|lia|carmen|isabel|isabella|clara|marta|sara|alba|nuria|beatriz|rocio|cristina|patricia|raquel|silvia|inma|lola|ana|maria|eva|rosa|julia|claudia|noelia|andrea|natalia|angelica|dalia|salome|catalina|francisca|camila|valentina|ximena|valeria|gabriela|daniela|mariana|fernanda|carolina|alejandra|veronica|jimena|renata|lupe|mia|sabina|esmeralda|yanelis|tania|lorena|emilia|penelope|shelley|sandy|flo|grandma|female|woman|mujer|femenino|femenina)(?:[^a-z]|$)/;
 
   const tts = {
     voices: [],
     voicesChecked: false,
+    voicesFinalized: false,
+    voicesChangedSeen: false,
+    _voicesWaiters: [],
+    _fallbackTimer: null,
+    warmedUp: false,
+    warmupPromise: null,
+    lastCancelAt: 0,
+    pauseTimer: null,
+    pauseResolver: null,
+    CANCEL_DELAY_MS: 90,
+    WARMUP_GAP_MS: 55,
     speaking: false,
     speakingText: '',
     speakSeq: 0,
     supported: typeof window !== 'undefined' && 'speechSynthesis' in window,
+
     init() {
       if (!this.supported) return;
-      const load = () => {
-        const list = window.speechSynthesis.getVoices() || [];
+      const resolveWaiters = () => {
+        if (!this._voicesWaiters.length) return;
+        const waiters = this._voicesWaiters.splice(0);
+        waiters.forEach(fn => { try { fn(this.voices); } catch (e) {} });
+      };
+      const load = (fromEvent) => {
+        let list = [];
+        try { list = window.speechSynthesis.getVoices() || []; } catch (e) { list = []; }
         this.voices = list;
-        this.voicesChecked = true;
-        if (appReady && (ui.settingsOpen || ui.view === 'placement' || (ui.view === 'loop' && ui.loop && ui.loop.steps[ui.loop.stepIndex] && ui.loop.steps[ui.loop.stepIndex].id === 'listen'))) {
+        if (fromEvent) {
+          this.voicesChangedSeen = true;
+          this.voicesChecked = true;
+          this.voicesFinalized = true;
+          if (this._fallbackTimer) {
+            clearTimeout(this._fallbackTimer);
+            this._fallbackTimer = null;
+          }
+          resolveWaiters();
+        } else if (list.length > 0) {
+          this.voicesChecked = true;
+          this.voicesFinalized = true;
+          if (this._fallbackTimer) {
+            clearTimeout(this._fallbackTimer);
+            this._fallbackTimer = null;
+          }
+          resolveWaiters();
+        }
+        if (appReady && (ui.settingsOpen || ui.view === 'onboarding' || ui.view === 'home' || ui.view === 'placement' || ui.view === 'loop')) {
           render();
         }
       };
-      load();
-      window.speechSynthesis.onvoiceschanged = load;
+      load(false);
+      if (typeof window.speechSynthesis.addEventListener === 'function') {
+        window.speechSynthesis.addEventListener('voiceschanged', () => load(true));
+      } else {
+        window.speechSynthesis.onvoiceschanged = () => load(true);
+      }
+      if (!this.voicesFinalized) {
+        this._fallbackTimer = setTimeout(() => {
+          this._fallbackTimer = null;
+          let list = [];
+          try { list = window.speechSynthesis.getVoices() || []; } catch (e) { list = []; }
+          this.voices = list;
+          this.voicesChecked = true;
+          this.voicesFinalized = true;
+          resolveWaiters();
+          if (appReady && (ui.settingsOpen || ui.view === 'onboarding' || ui.view === 'home' || ui.view === 'placement' || ui.view === 'loop')) {
+            render();
+          }
+        }, 1000);
+      }
     },
-    getSpanishVoices() {
-      const esES = this.voices.filter(v => (v.lang || '').toLowerCase().startsWith('es-es'));
-      const esOther = this.voices.filter(v => {
-        const l = (v.lang || '').toLowerCase();
-        return l.startsWith('es') && !l.startsWith('es-es');
+
+    ensureVoicesReady(timeoutMs) {
+      if (!this.supported) return Promise.resolve([]);
+      if (this.voicesFinalized) return Promise.resolve(this.voices);
+      let current = [];
+      try { current = window.speechSynthesis.getVoices() || []; } catch (e) { current = []; }
+      if (current.length > 0) {
+        this.voices = current;
+        this.voicesChecked = true;
+        this.voicesFinalized = true;
+        return Promise.resolve(current);
+      }
+      return new Promise(resolve => {
+        let done = false;
+        const finish = (vList) => {
+          if (done) return;
+          done = true;
+          clearTimeout(timer);
+          resolve(vList || this.voices);
+        };
+        this._voicesWaiters.push(finish);
+        const timer = setTimeout(() => {
+          let retry = [];
+          try { retry = window.speechSynthesis.getVoices() || []; } catch (e) { retry = []; }
+          this.voices = retry;
+          this.voicesChecked = true;
+          this.voicesFinalized = true;
+          finish(retry);
+        }, typeof timeoutMs === 'number' ? timeoutMs : 700);
       });
+    },
+
+    getVoiceQualityInfo(voice) {
+      if (!voice) return { score: 0, label: '', tier: 'none' };
+      const hay = normalizeVoiceStr((voice.name || '') + ' ' + (voice.voiceURI || ''));
+      if (hay.includes('premium')) return { score: 100, label: 'Premium', tier: 'premium' };
+      if (hay.includes('enhanced') || hay.includes('mejorada') || hay.includes('mejorado')) return { score: 85, label: 'Enhanced', tier: 'enhanced' };
+      if (hay.includes('neural') || hay.includes('natural') || hay.includes('wavenet') || hay.includes('studio') || hay.includes('siri')) return { score: 75, label: 'Natural', tier: 'natural' };
+      if (hay.includes('google') || hay.includes('microsoft')) return { score: 55, label: 'HD', tier: 'hd' };
+      if (hay.includes('eloquence') || hay.includes('espeak') || hay.includes('festival') || hay.includes('novelty') || /(?:^|[^a-z])(eddy|flo|reed|sandy|shelley|rocko|grandpa|grandma|albert|whisper|wobble|zarvox)(?:[^a-z]|$)/.test(hay)) {
+        return { score: 10, label: '기본', tier: 'low' };
+      }
+      if (hay.includes('compact')) return { score: 30, label: '기본', tier: 'compact' };
+      return { score: 45, label: '표준', tier: 'standard' };
+    },
+
+    detectVoiceGender(voice) {
+      if (!voice) return 'unknown';
+      const hay = normalizeVoiceStr((voice.name || '') + ' ' + (voice.voiceURI || ''));
+      const isFemale = FEMALE_VOICE_RE.test(hay);
+      const isMale = MALE_VOICE_RE.test(hay);
+      if (isFemale && !isMale) return 'female';
+      if (isMale && !isFemale) return 'male';
+      return 'unknown';
+    },
+
+    getSpanishVoices() {
+      const sortByQuality = (a, b) => {
+        const qa = this.getVoiceQualityInfo(a).score;
+        const qb = this.getVoiceQualityInfo(b).score;
+        if (qb !== qa) return qb - qa;
+        return String(a.name || '').localeCompare(String(b.name || ''));
+      };
+      const esES = this.voices
+        .filter(v => (v.lang || '').toLowerCase().startsWith('es-es'))
+        .sort(sortByQuality);
+      const esOther = this.voices
+        .filter(v => {
+          const l = (v.lang || '').toLowerCase();
+          return l.startsWith('es') && !l.startsWith('es-es');
+        })
+        .sort(sortByQuality);
       return [...esES, ...esOther];
     },
+
+    pickVoiceInfo() {
+      const list = this.getSpanishVoices();
+      const targetGender = state.profile.gender === 'male' ? 'male' : 'female';
+      if (!list.length) {
+        return { voice: null, quality: { score: 0, label: '', tier: 'none' }, genderMatched: false, localeFallback: false, source: 'none' };
+      }
+      if (state.profile.voiceURI) {
+        const manual = list.find(v => v.voiceURI === state.profile.voiceURI);
+        if (manual) {
+          const det = this.detectVoiceGender(manual);
+          return {
+            voice: manual,
+            quality: this.getVoiceQualityInfo(manual),
+            genderMatched: det === targetGender || det === 'unknown',
+            localeFallback: !(manual.lang || '').toLowerCase().startsWith('es-es'),
+            source: 'manual'
+          };
+        }
+      }
+      const esES = list.filter(v => (v.lang || '').toLowerCase().startsWith('es-es'));
+      const esOther = list.filter(v => !(v.lang || '').toLowerCase().startsWith('es-es'));
+
+      // 1. Prefer quality-ranked es-ES voice matching requested gender
+      const esEsGenderMatch = esES.find(v => this.detectVoiceGender(v) === targetGender);
+      if (esEsGenderMatch) {
+        return {
+          voice: esEsGenderMatch,
+          quality: this.getVoiceQualityInfo(esEsGenderMatch),
+          genderMatched: true,
+          localeFallback: false,
+          source: 'auto-es-es'
+        };
+      }
+
+      // 2. Search across ALL es-* locales for requested gender (quality-ranked)
+      const esOtherGenderMatch = esOther.find(v => this.detectVoiceGender(v) === targetGender);
+      if (esOtherGenderMatch) {
+        return {
+          voice: esOtherGenderMatch,
+          quality: this.getVoiceQualityInfo(esOtherGenderMatch),
+          genderMatched: true,
+          localeFallback: true,
+          source: 'auto-es-other'
+        };
+      }
+
+      // 3. Fallback to highest quality es-ES (or es-*) voice and flag gender missing
+      const fallback = esES[0] || list[0];
+      return {
+        voice: fallback,
+        quality: this.getVoiceQualityInfo(fallback),
+        genderMatched: false,
+        localeFallback: !(fallback.lang || '').toLowerCase().startsWith('es-es'),
+        source: 'fallback'
+      };
+    },
+
+    pickVoice() {
+      return this.pickVoiceInfo().voice;
+    },
+
     getStatus() {
       const esVoices = this.getSpanishVoices();
+      const pick = this.pickVoiceInfo();
+      const requestedGender = state.profile.gender === 'male' ? 'male' : 'female';
+      const genderLabel = requestedGender === 'male' ? '남성' : '여성';
       return {
         supported: this.supported,
         hasSpanishVoice: esVoices.length > 0,
         voiceCount: esVoices.length,
         totalVoices: this.voices.length,
-        voicesChecked: this.voicesChecked
+        voicesChecked: this.voicesChecked,
+        voicesFinalized: this.voicesFinalized,
+        requestedGender,
+        genderLabel,
+        selectedVoice: pick.voice,
+        selectedVoiceName: pick.voice ? pick.voice.name : '',
+        selectedVoiceLang: pick.voice ? pick.voice.lang : '',
+        selectedVoiceQuality: pick.quality ? pick.quality.label : '',
+        selectedVoiceTier: pick.quality ? pick.quality.tier : 'none',
+        genderMatched: pick.genderMatched,
+        genderMissing: Boolean(this.voicesFinalized && esVoices.length > 0 && !pick.genderMatched && pick.source !== 'manual'),
+        localeFallback: Boolean(pick.localeFallback),
+        source: pick.source
       };
     },
-    pickVoice() {
-      const list = this.getSpanishVoices();
-      if (!list.length) return null;
-      if (state.profile.voiceURI) {
-        const manual = list.find(v => v.voiceURI === state.profile.voiceURI);
-        if (manual) return manual;
-      }
-      const esES = list.filter(v => (v.lang || '').toLowerCase().startsWith('es-es'));
-      const pool = esES.length ? esES : list;
-      const femaleHints = ['mónica', 'monica', 'marisol', 'lucía', 'lucia', 'helena', 'laura', 'conchita', 'elvira', 'paloma', 'paulina', 'sofia', 'sofía'];
-      const maleHints = ['jorge', 'álvaro', 'alvaro', 'pablo', 'enrique', 'sergio', 'diego', 'carlos', 'juan'];
-      const hints = state.profile.gender === 'male' ? maleHints : femaleHints;
-      const matched = pool.find(v => hints.some(h => (v.name || '').toLowerCase().includes(h)));
-      return matched || pool[0];
+
+    splitForNaturalSpeech(text) {
+      const clean = String(text || '').replace(/\s+/g, ' ').trim();
+      if (!clean) return [];
+      const rawSentences = (clean.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [clean])
+        .map(s => s.trim())
+        .filter(Boolean);
+
+      const segments = [];
+      rawSentences.forEach((sentence, sIdx) => {
+        const isLastSentence = sIdx === rawSentences.length - 1;
+        const sentHasQuestion = sentence.includes('?') || sentence.includes('¿');
+        const sentHasExclam = sentence.includes('!') || sentence.includes('¡');
+
+        let clauses = [sentence];
+        if (sentence.length >= 36 && /[,;:—]/.test(sentence)) {
+          const rawClauses = (sentence.match(/[^,;:—]+[,;:—]?/g) || [sentence])
+            .map(c => c.trim())
+            .filter(Boolean);
+          if (rawClauses.length > 1) {
+            const merged = [];
+            for (let i = 0; i < rawClauses.length; i++) {
+              const part = rawClauses[i];
+              if (merged.length > 0 && part.length < 10 && !/^[¿¡]/.test(part)) {
+                merged[merged.length - 1] = merged[merged.length - 1] + ' ' + part;
+              } else if (merged.length === 1 && merged[0].length < 10 && !/^[¿¡]/.test(part)) {
+                merged[0] = merged[0] + ' ' + part;
+              } else {
+                merged.push(part);
+              }
+            }
+            if (merged.length > 1) clauses = merged;
+          }
+        }
+
+        clauses.forEach((clause, cIdx) => {
+          const isLastClause = cIdx === clauses.length - 1;
+          let type = 'statement';
+          if (clause.includes('?') || clause.includes('¿') || (sentHasQuestion && isLastClause && !clause.includes('!') && !clause.includes('¡'))) {
+            type = 'question';
+          } else if (clause.includes('!') || clause.includes('¡') || (sentHasExclam && isLastClause)) {
+            type = 'exclamation';
+          }
+          let pauseAfterMs = 0;
+          if (!isLastClause) {
+            pauseAfterMs = 130;
+          } else if (!isLastSentence) {
+            pauseAfterMs = 240;
+          }
+          segments.push({
+            text: clause,
+            type,
+            clauseCount: clauses.length,
+            isLastClause,
+            pauseAfterMs
+          });
+        });
+      });
+
+      return segments;
     },
+
+    computeSegmentProsody(seg, baseRate) {
+      const clampedBase = Math.max(0.6, Math.min(1.4, Number(baseRate) || 1));
+      let pitch = 0.99;
+      let rate = clampedBase;
+      let volume = 1.0;
+
+      if (seg.type === 'question') {
+        // Rising-intonation feel for questions
+        pitch = seg.text.length <= 16 ? 1.11 : 1.09;
+        rate = Math.min(1.35, +(clampedBase * 1.02).toFixed(3));
+      } else if (seg.type === 'exclamation') {
+        // Energetic / stronger tone for exclamations
+        pitch = 1.06;
+        rate = Math.min(1.38, +(clampedBase * 1.04).toFixed(3));
+        volume = 1.0;
+      } else if (seg.clauseCount > 1) {
+        // Natural multi-clause cadence: gentle rise on lead-in, soft fall on ending
+        if (!seg.isLastClause) {
+          pitch = 1.02;
+          rate = clampedBase;
+        } else {
+          pitch = 0.96;
+          rate = Math.max(0.6, +(clampedBase * 0.97).toFixed(3));
+        }
+      }
+
+      return {
+        pitch: Math.max(0.92, Math.min(1.14, pitch)),
+        rate,
+        volume
+      };
+    },
+
+    _sleep(ms, expectedSeq) {
+      if (ms <= 0) return Promise.resolve(expectedSeq === this.speakSeq);
+      return new Promise(resolve => {
+        this._clearPauseTimer(false);
+        this.pauseResolver = resolve;
+        this.pauseTimer = setTimeout(() => {
+          this.pauseTimer = null;
+          this.pauseResolver = null;
+          resolve(expectedSeq === this.speakSeq);
+        }, ms);
+      });
+    },
+
+    _clearPauseTimer(result) {
+      if (this.pauseTimer) {
+        clearTimeout(this.pauseTimer);
+        this.pauseTimer = null;
+      }
+      if (this.pauseResolver) {
+        const res = this.pauseResolver;
+        this.pauseResolver = null;
+        res(Boolean(result));
+      }
+    },
+
+    warmup(voice) {
+      if (!this.supported || this.warmedUp) return Promise.resolve(true);
+      if (this.warmupPromise) return this.warmupPromise;
+      this.warmupPromise = new Promise(resolve => {
+        let settled = false;
+        const finish = () => {
+          if (settled) return;
+          settled = true;
+          clearTimeout(guard);
+          this.warmedUp = true;
+          this.warmupPromise = null;
+          setTimeout(() => resolve(true), this.WARMUP_GAP_MS);
+        };
+        const guard = setTimeout(finish, 180);
+        try {
+          const wu = new SpeechSynthesisUtterance(' ');
+          if (voice) {
+            wu.voice = voice;
+            wu.lang = voice.lang;
+          } else {
+            wu.lang = 'es-ES';
+          }
+          wu.volume = 0;
+          wu.rate = 2;
+          wu.pitch = 1;
+          wu.onend = finish;
+          wu.onerror = finish;
+          window.speechSynthesis.speak(wu);
+        } catch (e) {
+          finish();
+        }
+      });
+      return this.warmupPromise;
+    },
+
+    _speakUtterance(segText, voice, prosody, mySeq) {
+      return new Promise(resolve => {
+        if (mySeq !== this.speakSeq) {
+          resolve(false);
+          return;
+        }
+        const u = new SpeechSynthesisUtterance(segText);
+        if (voice) {
+          u.voice = voice;
+          u.lang = voice.lang;
+        } else {
+          u.lang = 'es-ES';
+        }
+        u.rate = prosody.rate;
+        u.pitch = prosody.pitch;
+        u.volume = prosody.volume;
+        let done = false;
+        const finish = (ok) => {
+          if (done) return;
+          done = true;
+          clearTimeout(guard);
+          resolve(ok && mySeq === this.speakSeq);
+        };
+        const safetyMs = Math.max(2200, Math.min(18000, Math.ceil((segText.length * 95) / Math.max(0.6, prosody.rate)) + 1800));
+        const guard = setTimeout(() => finish(true), safetyMs);
+        u.onend = () => finish(true);
+        u.onerror = () => finish(true);
+        try {
+          window.speechSynthesis.speak(u);
+        } catch (e) {
+          finish(false);
+        }
+      });
+    },
+
     syncSpeakingHighlight() {
       if (typeof document === 'undefined') return;
       document.querySelectorAll('[data-action="speak-text"]').forEach(el => {
@@ -2627,59 +4178,76 @@ body.theme-chat .mode-toggle-btn.on {
         el.classList.toggle('is-speaking', Boolean(this.speaking && this.speakingText && txt === this.speakingText));
       });
     },
+
     stop() {
       this.speakSeq += 1;
+      this._clearPauseTimer(false);
       if (!this.supported) return;
-      try { window.speechSynthesis.cancel(); } catch (e) {}
+      const wasBusy = this.speaking || Boolean(window.speechSynthesis.speaking || window.speechSynthesis.pending);
+      if (wasBusy) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+        this.lastCancelAt = Date.now();
+      }
       this.speaking = false;
       this.speakingText = '';
       this.syncSpeakingHighlight();
     },
-    speak(text, rateOverride) {
-      return new Promise(resolve => {
-        if (!this.supported) {
-          showToast('이 브라우저에서는 음성 합성(TTS)을 지원하지 않아요. 자막과 텍스트로 학습할 수 있어요.', 'warn');
-          resolve(false);
-          return;
+
+    async speak(text, rateOverride) {
+      if (!this.supported) {
+        showToast('이 브라우저에서는 음성 합성(TTS)을 지원하지 않아요. 자막과 텍스트로 학습할 수 있어요.', 'warn');
+        return false;
+      }
+      this.stop();
+      const mySeq = ++this.speakSeq;
+      const clean = formatText(text);
+      if (!clean) return false;
+
+      this.speaking = true;
+      this.speakingText = clean;
+      this.syncSpeakingHighlight();
+
+      // 1. Finalize voice list after voiceschanged before first speech
+      await this.ensureVoicesReady(700);
+      if (mySeq !== this.speakSeq) return false;
+
+      const voice = this.pickVoice();
+
+      // 2. Silent warmup utterance before first playback to avoid initial clipping
+      if (!this.warmedUp) {
+        await this.warmup(voice);
+        if (mySeq !== this.speakSeq) return false;
+      }
+
+      // 3. Short delay after cancel() to prevent clipping/dropped utterance
+      const sinceCancel = Date.now() - this.lastCancelAt;
+      if (this.lastCancelAt > 0 && sinceCancel < this.CANCEL_DELAY_MS) {
+        const ok = await this._sleep(this.CANCEL_DELAY_MS - sinceCancel, mySeq);
+        if (!ok || mySeq !== this.speakSeq) return false;
+      }
+
+      // 4. Split into natural clauses/sentences with sentence-type prosody
+      const baseRate = rateOverride || state.profile.speed || 1;
+      const segments = this.splitForNaturalSpeech(clean);
+      for (let i = 0; i < segments.length; i++) {
+        if (mySeq !== this.speakSeq) return false;
+        const seg = segments[i];
+        const prosody = this.computeSegmentProsody(seg, baseRate);
+        const ok = await this._speakUtterance(seg.text, voice, prosody, mySeq);
+        if (!ok || mySeq !== this.speakSeq) return false;
+        if (seg.pauseAfterMs > 0) {
+          const pauseMs = Math.round(seg.pauseAfterMs / Math.max(0.75, baseRate));
+          const stillActive = await this._sleep(pauseMs, mySeq);
+          if (!stillActive || mySeq !== this.speakSeq) return false;
         }
-        this.stop();
-        const mySeq = ++this.speakSeq;
-        const clean = formatText(text);
-        const u = new SpeechSynthesisUtterance(clean);
-        const voice = this.pickVoice();
-        if (voice) {
-          u.voice = voice;
-          u.lang = voice.lang;
-        } else {
-          u.lang = 'es-ES';
-        }
-        const rate = rateOverride || state.profile.speed || 1;
-        u.rate = rate;
-        let done = false;
-        const finish = () => {
-          if (done) return;
-          done = true;
-          if (mySeq === this.speakSeq) {
-            this.speaking = false;
-            this.speakingText = '';
-            this.syncSpeakingHighlight();
-          }
-          resolve(true);
-        };
-        const safetyMs = Math.max(2500, Math.min(20000, Math.ceil((clean.length * 95) / rate) + 2000));
-        const guard = setTimeout(finish, safetyMs);
-        u.onend = () => { clearTimeout(guard); finish(); };
-        u.onerror = () => { clearTimeout(guard); finish(); };
-        this.speaking = true;
-        this.speakingText = clean;
+      }
+
+      if (mySeq === this.speakSeq) {
+        this.speaking = false;
+        this.speakingText = '';
         this.syncSpeakingHighlight();
-        try {
-          window.speechSynthesis.speak(u);
-        } catch (e) {
-          clearTimeout(guard);
-          finish();
-        }
-      });
+      }
+      return true;
     }
   };
   tts.init();
@@ -3128,6 +4696,8 @@ body.theme-chat .mode-toggle-btn.on {
     view: state.profile.onboarded ? 'home' : 'onboarding', // 'onboarding' | 'placement' | 'home' | 'library' | 'record' | 'loop' | 'complete'
     settingsOpen: false,
     resetArmed: false,
+    levelUpModal: null,
+    episodeModal: null,
     libraryDayFilter: 'all',
     librarySafetyFilter: 'all',
     libraryLevelFilter: 'all',
@@ -3183,19 +4753,22 @@ body.theme-chat .mode-toggle-btn.on {
     };
 
     if (compact) {
-      // Include both core A1 and the 2 A2-preview chunks in 10-min compact mode
-      const a1 = dayObj.chunks.filter(c => c.level !== 'A2-preview');
-      const a2 = dayObj.chunks.filter(c => c.level === 'A2-preview');
+      // Include A1 -> A2 -> B1 chunks in order in 10-min compact mode
+      const a1 = dayObj.chunks.filter(c => getLevelMeta(c.level).tier === 'beginner');
+      const a2 = dayObj.chunks.filter(c => getLevelMeta(c.level).tier === 'intermediate');
+      const b1 = dayObj.chunks.filter(c => getLevelMeta(c.level).tier === 'advanced');
       const a1Filtered = fast ? a1.filter(c => !isAlreadyLowFreq(c)) : a1;
       const a2Filtered = fast ? a2.filter(c => !isAlreadyLowFreq(c)) : a2;
-      const picked = [...a1Filtered.slice(0, 4), ...a2Filtered.slice(0, 2)];
-      return picked.length ? picked : [...a1.slice(0, 4), ...a2.slice(0, 2)];
+      const b1Filtered = fast ? b1.filter(c => !isAlreadyLowFreq(c)) : b1;
+      const picked = [...a1Filtered.slice(0, 3), ...a2Filtered.slice(0, 2), ...b1Filtered.slice(0, 1)];
+      return picked.length ? picked : [...a1.slice(0, 3), ...a2.slice(0, 2), ...b1.slice(0, 1)];
     }
 
+    const ordered = dayObj.chunks.slice().sort((a, b) => getLevelMeta(a.level).order - getLevelMeta(b.level).order);
     if (fast) {
-      return dayObj.chunks.filter(c => !skippedSet.has(c.id));
+      return ordered.filter(c => !skippedSet.has(c.id));
     }
-    return dayObj.chunks.slice();
+    return ordered;
   }
 
   function formatResumeSummary(activeSession) {
@@ -3214,7 +4787,9 @@ body.theme-chat .mode-toggle-btn.on {
       const total = buildRecallItems(dayObj, compact, activeSession.skippedIds || []).length;
       if (total > 0) detail = ` (${Math.min(activeSession.recallIdx + 1, total)}/${total})`;
     } else if (effectiveStep.id === 'roleplay' && typeof activeSession.rpTurnIdx === 'number' && dayObj) {
-      detail = ` (턴 ${Math.min(activeSession.rpTurnIdx + 1, dayObj.roleplay.turns.length)}/${dayObj.roleplay.turns.length})`;
+      const totalRp = dayObj.roleplay.turns.length + (dayObj.roleplay.surpriseTurn ? 1 : 0);
+      const curRp = activeSession.rpSurpriseActive ? totalRp : Math.min(activeSession.rpTurnIdx + 1, totalRp);
+      detail = ` (턴 ${curRp}/${totalRp})`;
     }
     return `${stepPos}/${steps.length} 단계 · ${effectiveStep.label}${detail}`;
   }
@@ -3263,7 +4838,13 @@ body.theme-chat .mode-toggle-btn.on {
       showSubtitles: !tts.supported,
       listenChoice: null,
       listenCorrect: Boolean(saved && saved.listenCorrect),
+      listenXpAwarded: Boolean(saved && saved.listenCorrect),
+      listenMistake: false,
       listenShake: false,
+      // Gamification runtime state
+      correctStreak: 0,
+      hadMistake: false,
+      reaction: null,
       // Step 2 Shadow
       shadowIdx: restoredShadowIdx,
       shadowDone: restoredShadowDone,
@@ -3293,6 +4874,8 @@ body.theme-chat .mode-toggle-btn.on {
       rpWrongMsg: '',
       rpTriedWrongIdxs: [],
       rpShake: false,
+      rpSurpriseActive: Boolean(saved && saved.rpSurpriseActive),
+      rpSurpriseSolved: Boolean(saved && saved.rpSurpriseSolved),
       rpFinished: Boolean(saved && saved.rpFinished),
       rpShowHint: false,
       // Step 5 Street
@@ -3331,6 +4914,8 @@ body.theme-chat .mode-toggle-btn.on {
         rpTurnIdx: ui.loop.rpTurnIdx || 0,
         rpBranch: ui.loop.rpBranch || null,
         rpHistory: ui.loop.rpHistory || [],
+        rpSurpriseActive: Boolean(ui.loop.rpSurpriseActive),
+        rpSurpriseSolved: Boolean(ui.loop.rpSurpriseSolved),
         rpFinished: Boolean(ui.loop.rpFinished),
         srsIdx: ui.loop.srsIdx || 0
       };
@@ -3487,10 +5072,33 @@ body.theme-chat .mode-toggle-btn.on {
     const intimacyGain = compact ? 6 : 10;
     p.intimacy += intimacyGain;
     p.activeSession = null;
-    saveState();
 
     const recallKeys = Object.keys(ui.loop.recallResults || {});
     const recallRight = recallKeys.filter(k => ui.loop.recallResults[k]).length;
+    const flawless = !ui.loop.hadMistake && (recallKeys.length === 0 || recallRight === recallKeys.length);
+    if (flawless) {
+      p.stats.flawlessLoops = (p.stats.flawlessLoops || 0) + 1;
+    }
+
+    const newlyUnlockedEvents = syncIntimacyEvents();
+    const baseXp = compact ? 45 : 80;
+    const flawlessBonusXp = flawless ? 20 : 0;
+    const totalLoopXp = baseXp + flawlessBonusXp;
+
+    const xpRes = awardXp(totalLoopXp, 'loop_complete', { celebrate: true });
+    const missionRes = updateDailyMission('complete_loop', 1);
+    const extraBadges = evaluateBadges();
+    const allNewBadges = [...(xpRes.newBadges || []), ...extraBadges];
+    saveState();
+
+    if (!xpRes.leveledUp) {
+      soundFx.playComplete();
+      haptic.correct();
+    }
+    if (newlyUnlockedEvents.length > 0) {
+      const evCopy = resolveEventCopy(newlyUnlockedEvents[0]);
+      showToast(`💌 새 친밀도 에피소드 해금: ${evCopy.title}!`, 'good');
+    }
 
     ui.completeInfo = {
       dayNum,
@@ -3498,6 +5106,12 @@ body.theme-chat .mode-toggle-btn.on {
       canDo: dayObj.canDo,
       compact,
       intimacyGain,
+      xpEarned: totalLoopXp + (missionRes && missionRes.mission ? missionRes.mission.rewardXp : 0),
+      flawless,
+      flawlessBonusXp,
+      newlyUnlockedEvents,
+      newlyUnlockedBadges: allNewBadges,
+      completeReaction: getPartnerReaction('complete'),
       streakMsg,
       recallTotal: recallKeys.length,
       recallRight,
@@ -3713,15 +5327,44 @@ body.theme-chat .mode-toggle-btn.on {
     if (!ui.loop) return;
     const item = ui.loop.recallItems[ui.loop.recallIdx];
     if (!item) return;
+    const isFastAns = Boolean(isCorrect && !ui.loop.recallTimedOut && ui.loop.recallTimerVal >= Math.ceil(ui.loop.recallTimerMax / 2));
     ui.loop.recallResults[item.id] = isCorrect;
     if (!isCorrect && !ui.loop.recallMissedIds.includes(item.id)) {
       ui.loop.recallMissedIds.push(item.id);
     }
     recordSrs(item.id, isCorrect ? 'good' : 'wrong');
+
+    if (isCorrect) {
+      ui.loop.correctStreak = (ui.loop.correctStreak || 0) + 1;
+      state.progress.stats.maxCombo = Math.max(state.progress.stats.maxCombo || 0, ui.loop.correctStreak);
+      if (isFastAns) {
+        state.progress.stats.fastAnswers = (state.progress.stats.fastAnswers || 0) + 1;
+        updateDailyMission('fast_answer', 1);
+      }
+      const xpGain = isFastAns ? 10 : 8;
+      awardXp(xpGain, 'recall_correct');
+      updateDailyMission('streak', ui.loop.correctStreak);
+      updateDailyMission('review_correct', 1);
+      if (ui.loop.correctStreak >= 2) {
+        soundFx.playCombo(ui.loop.correctStreak);
+        ui.loop.reaction = getPartnerReaction('streak', { streak: ui.loop.correctStreak });
+      } else {
+        soundFx.playCorrect();
+        ui.loop.reaction = getPartnerReaction('correct');
+      }
+      haptic.correct();
+    } else {
+      ui.loop.correctStreak = 0;
+      ui.loop.hadMistake = true;
+      soundFx.playWrong();
+      haptic.wrong();
+      ui.loop.reaction = getPartnerReaction('wrong');
+    }
+
     persistActiveSession();
     showToast(
       isCorrect
-        ? `✓ 맞았어요! (${getNextReviewLabelForChunk(item.id)} 복습)`
+        ? `✓ 맞았어요!${isFastAns ? ' ⚡빠른 대답 +10 XP' : ' +8 XP'} (${getNextReviewLabelForChunk(item.id)} 복습)`
         : '🔴 복습 목록에 추가했어요 · 오늘 마지막 SRS에서 다시 나와요',
       isCorrect ? 'good' : 'warn'
     );
@@ -3735,12 +5378,13 @@ body.theme-chat .mode-toggle-btn.on {
   }
 
   // =========================================================================
-  // STEP 4 (ROLEPLAY) ACTIONS
+  // STEP 4 (ROLEPLAY + SURPRISE QUESTION) ACTIONS
   // =========================================================================
   function chooseRoleplayOption(optIdx) {
     if (!ui.loop || ui.loop.rpFinished) return;
     const dayObj = DAYS.find(d => d.day === ui.loop.day);
-    const turn = dayObj.roleplay.turns[ui.loop.rpTurnIdx];
+    const isSurprise = Boolean(ui.loop.rpSurpriseActive && dayObj.roleplay.surpriseTurn);
+    const turn = isSurprise ? dayObj.roleplay.surpriseTurn : dayObj.roleplay.turns[ui.loop.rpTurnIdx];
     const opt = resolveRoleplayOption(turn.options[optIdx]);
     if (!opt) return;
 
@@ -3749,7 +5393,12 @@ body.theme-chat .mode-toggle-btn.on {
       if (!ui.loop.rpTriedWrongIdxs.includes(optIdx)) {
         ui.loop.rpTriedWrongIdxs.push(optIdx);
       }
+      ui.loop.correctStreak = 0;
+      ui.loop.hadMistake = true;
+      ui.loop.reaction = getPartnerReaction('wrong');
       ui.loop.rpShake = true;
+      soundFx.playWrong();
+      haptic.wrong();
       render();
       tts.speak('Casi. Otra vez.');
       setTimeout(() => {
@@ -3767,8 +5416,40 @@ body.theme-chat .mode-toggle-btn.on {
     ui.loop.rpShowHint = false;
     ui.loop.rpHistory.push({ who: 'user', text: formatText(opt.es) });
     ui.loop.rpBranch = opt.branch;
+    ui.loop.correctStreak = (ui.loop.correctStreak || 0) + 1;
+    state.progress.stats.maxCombo = Math.max(state.progress.stats.maxCombo || 0, ui.loop.correctStreak);
 
-    if (ui.loop.rpTurnIdx + 1 < dayObj.roleplay.turns.length) {
+    if (isSurprise) {
+      ui.loop.rpSurpriseActive = false;
+      ui.loop.rpSurpriseSolved = true;
+      state.progress.stats.surpriseSolved = (state.progress.stats.surpriseSolved || 0) + 1;
+      awardXp(15, 'roleplay_surprise', { celebrate: true });
+      updateDailyMission('streak', ui.loop.correctStreak);
+      updateDailyMission('roleplay_clear', 1);
+      soundFx.playCombo(3);
+      haptic.correct();
+      ui.loop.reaction = getPartnerReaction('surprise_ok');
+
+      const closing = effectiveConcept() === 'romance'
+        ? formatText(dayObj.roleplay.closingRomance)
+        : formatText(dayObj.roleplay.closingChat);
+      ui.loop.rpHistory.push({ who: 'partner', text: closing });
+      ui.loop.rpFinished = true;
+      persistActiveSession();
+      render();
+      tts.speak(closing);
+    } else if (ui.loop.rpTurnIdx + 1 < dayObj.roleplay.turns.length) {
+      awardXp(8, 'roleplay_turn');
+      updateDailyMission('streak', ui.loop.correctStreak);
+      if (ui.loop.correctStreak >= 2) {
+        soundFx.playCombo(ui.loop.correctStreak);
+        ui.loop.reaction = getPartnerReaction('streak', { streak: ui.loop.correctStreak });
+      } else {
+        soundFx.playCorrect();
+        ui.loop.reaction = getPartnerReaction('correct');
+      }
+      haptic.correct();
+
       ui.loop.rpTurnIdx += 1;
       const nextTurn = dayObj.roleplay.turns[ui.loop.rpTurnIdx];
       const nextLine = formatText(nextTurn.partnerByBranch[opt.branch] || Object.values(nextTurn.partnerByBranch)[0]);
@@ -3776,7 +5457,27 @@ body.theme-chat .mode-toggle-btn.on {
       persistActiveSession();
       render();
       tts.speak(nextLine);
+    } else if (dayObj.roleplay.surpriseTurn && !ui.loop.rpSurpriseSolved) {
+      // Trigger the 1 Surprise Question before closing!
+      awardXp(8, 'roleplay_turn');
+      updateDailyMission('streak', ui.loop.correctStreak);
+      soundFx.playCorrect();
+      haptic.correct();
+      ui.loop.rpSurpriseActive = true;
+      const st = dayObj.roleplay.surpriseTurn;
+      const surpriseLine = effectiveConcept() === 'romance'
+        ? formatText(st.partnerRomance)
+        : formatText(st.partnerChat);
+      ui.loop.rpHistory.push({ who: 'partner', text: surpriseLine, isSurprise: true });
+      persistActiveSession();
+      showToast('⚡ 돌발 질문 등장! 맞히면 보너스 +15 XP!', 'good');
+      render();
+      tts.speak(surpriseLine);
     } else {
+      awardXp(8, 'roleplay_turn');
+      updateDailyMission('roleplay_clear', 1);
+      soundFx.playCorrect();
+      haptic.correct();
       const closing = effectiveConcept() === 'romance'
         ? formatText(dayObj.roleplay.closingRomance)
         : formatText(dayObj.roleplay.closingChat);
@@ -3803,6 +5504,29 @@ body.theme-chat .mode-toggle-btn.on {
     if (!entry) return;
     recordSrs(entry.id, quality);
 
+    if (quality === 'wrong') {
+      ui.loop.correctStreak = 0;
+      ui.loop.hadMistake = true;
+      soundFx.playWrong();
+      haptic.wrong();
+      ui.loop.reaction = getPartnerReaction('wrong');
+    } else {
+      ui.loop.correctStreak = (ui.loop.correctStreak || 0) + 1;
+      state.progress.stats.maxCombo = Math.max(state.progress.stats.maxCombo || 0, ui.loop.correctStreak);
+      const xpGain = quality === 'good' ? 12 : 6;
+      awardXp(xpGain, 'srs_correct');
+      updateDailyMission('streak', ui.loop.correctStreak);
+      updateDailyMission('review_correct', 1);
+      if (ui.loop.correctStreak >= 2) {
+        soundFx.playCombo(ui.loop.correctStreak);
+        ui.loop.reaction = getPartnerReaction('streak', { streak: ui.loop.correctStreak });
+      } else {
+        soundFx.playCorrect();
+        ui.loop.reaction = getPartnerReaction('correct');
+      }
+      haptic.correct();
+    }
+
     if (quality === 'wrong' && !ui.loop.srsRetriedIds[entry.id]) {
       ui.loop.srsRetriedIds[entry.id] = true;
       ui.loop.srsQueue.push({
@@ -3815,9 +5539,9 @@ body.theme-chat .mode-toggle-btn.on {
     } else {
       ui.loop.srsDoneCount += 1;
       if (quality === 'good') {
-        showToast(`✓ 완벽해요! ${getNextReviewLabelForChunk(entry.id)}에 다시 복습해요`, 'good');
+        showToast(`✓ 완벽해요! +12 XP · ${getNextReviewLabelForChunk(entry.id)}에 다시 복습해요`, 'good');
       } else if (quality === 'ok') {
-        showToast('👍 좋아요! 내일 한 번 더 가볍게 점검할게요', 'good');
+        showToast('👍 좋아요! +6 XP · 내일 한 번 더 가볍게 점검할게요', 'good');
       }
     }
 
@@ -3871,7 +5595,7 @@ body.theme-chat .mode-toggle-btn.on {
         </div>
       `;
     }
-    if (st.voicesChecked && !st.hasSpanishVoice) {
+    if (st.voicesFinalized && !st.hasSpanishVoice) {
       return `
         <div class="notice-box" role="status">
           🔈 <strong>기기에 스페인어(es-ES) 음성이 설치되어 있지 않아요.</strong><br>
@@ -3881,22 +5605,180 @@ body.theme-chat .mode-toggle-btn.on {
         </div>
       `;
     }
+    if (st.genderMissing) {
+      const sampleNames = st.requestedGender === 'male'
+        ? 'Jorge, Diego, Carlos, Juan 등'
+        : 'Mónica, Marisol, Lucía, Paulina 등';
+      const fallbackInfo = st.selectedVoiceName
+        ? `"${esc(st.selectedVoiceName)}" (${esc(st.selectedVoiceLang)})`
+        : '기본 스페인어 음성';
+      return `
+        <div class="notice-box" role="status" data-notice="gender-voice-missing">
+          🔈 <strong>기기에 스페인어 ${st.genderLabel} 음성이 없어 ${fallbackInfo}으로 재생돼요.</strong><br>
+          ${context === 'settings' || context === 'onboarding'
+            ? `스페인어 계열(es-*)에서 ${st.genderLabel} 음성(${sampleNames})을 찾지 못했어요. iPhone: 설정 → 손쉬운 사용 → 콘텐츠 말하기 → 음성 → 스페인어에서 ${st.genderLabel} 음성을 추가하거나 설정에서 직접 선택해 주세요.`
+            : `기기에 ${st.genderLabel} 음성(${sampleNames})이 설치되어 있지 않아요. ⚙️ 설정에서 다른 음성을 선택하거나 기기 음성을 추가할 수 있어요.`}
+        </div>
+      `;
+    }
+    if (st.localeFallback && st.selectedVoiceName && (context === 'settings' || context === 'onboarding')) {
+      return `
+        <div class="tip-box" role="status" data-notice="gender-locale-fallback">
+          🔊 스페인 본토(es-ES) ${st.genderLabel} 음성이 없어 <strong>${esc(st.selectedVoiceLang)} ${st.genderLabel} 음성("${esc(st.selectedVoiceName)}")</strong>을 자동 선택했어요.
+        </div>
+      `;
+    }
     return '';
+  }
+
+  function renderTopBar() {
+    const p = partner();
+    const concept = effectiveConcept();
+    let mainTitle = '🇪🇸 Hola! 스페인어';
+    let subTitle = `${p.nameKo} · ${concept === 'romance' ? '연인' : '대화'}`;
+    let rightHtml = `<button class="icon-btn" data-action="open-settings" aria-label="설정">⚙️</button>`;
+
+    if (ui.view === 'onboarding') {
+      mainTitle = '🇪🇸 Hola! 스페인어';
+      subTitle = '시작 설정';
+    } else if (ui.view === 'placement') {
+      const pl = ui.placement;
+      const totalQ = PLACEMENT_TEST.listening.length + PLACEMENT_TEST.speaking.length;
+      mainTitle = '🎯 배치 진단';
+      subTitle = pl && pl.finished
+        ? '진단 완료'
+        : `${(pl ? pl.stepIdx : 0) + 1} / ${totalQ} 문항`;
+      if (pl && !pl.finished) {
+        rightHtml = `<button class="btn-link-sm" data-action="skip-placement">건너뛰기</button>`;
+      }
+    } else if (ui.view === 'library') {
+      mainTitle = '📚 표현 보관함';
+      subTitle = '7일 전체 표현';
+    } else if (ui.view === 'record') {
+      mainTitle = '🎯 Can-Do 기록';
+      subTitle = `완주 ${state.progress.completedDays.length}/7일`;
+    } else if (ui.view === 'loop' && ui.loop) {
+      const dayObj = DAYS.find(d => d.day === ui.loop.day);
+      const step = ui.loop.steps[ui.loop.stepIndex];
+      mainTitle = `Day ${ui.loop.day}. ${dayTitle(dayObj)}${ui.loop.compact ? ' · 10분' : ''}`;
+      subTitle = `${ui.loop.stepIndex + 1}/${ui.loop.steps.length} 단계 · ${step ? step.label : ''}`;
+    } else if (ui.view === 'complete' && ui.completeInfo) {
+      mainTitle = `🎉 Day ${ui.completeInfo.dayNum} 완료!`;
+      subTitle = `완주 ${state.progress.completedDays.length}/7일`;
+    }
+
+    return `
+      <header class="top-bar" role="banner">
+        <button class="top-home-btn ${ui.view === 'home' ? 'active' : ''}" data-action="go-home" aria-label="홈으로 이동">
+          <span aria-hidden="true">🏠</span>
+          <span>홈</span>
+        </button>
+        <div class="top-bar-title">
+          <div class="top-bar-main">${esc(mainTitle)}</div>
+          <div class="top-bar-sub">${esc(subTitle)}</div>
+        </div>
+        ${rightHtml}
+      </header>
+    `;
   }
 
   function renderMetaPills(item) {
     const sf = SAFETY_LABELS[item.safety] || SAFETY_LABELS.safe;
-    const isA2 = item.level === 'A2-preview';
-    const isB1 = item.level === 'B1-chunk';
-    const levelCls = isB1 ? 'badge-b1' : isA2 ? 'badge-a2' : '';
-    const levelLabel = isB1 ? '🌟 B1-chunk' : isA2 ? '✨ A2-preview' : esc(item.level || 'A1');
     return `
       <div class="row wrap" style="gap:6px;">
-        <span class="pill ${levelCls}">${levelLabel}</span>
+        ${renderLevelBadge(item.level)}
         <span class="pill ${sf.cls}">${esc(sf.text)}</span>
         ${item._teenAltApplied ? '<span class="pill badge-safe">🛡️ 10대 안전 표현</span>' : ''}
         ${item.verified ? '<span class="pill badge-verified">✓ 검증됨</span>' : ''}
         ${item.filler ? `<span class="pill badge-filler">추임새 · ${esc(item.filler)}</span>` : ''}
+      </div>
+    `;
+  }
+
+  function renderPartnerReaction(reaction) {
+    if (!reaction) return '';
+    const p = partner();
+    const cls = reaction.tone === 'streak' ? 'streak' : reaction.tone === 'warn' ? 'warn' : 'good';
+    return `
+      <div class="reaction-banner ${cls}" role="status" aria-live="polite">
+        <div class="avatar-expr-wrap">
+          <img class="avatar" src="${p.avatar}" alt="${esc(p.nameKo)}">
+          <span class="avatar-expr-badge" aria-hidden="true">${reaction.emoji}</span>
+        </div>
+        <div class="grow" style="min-width:0;">
+          <div class="row wrap" style="gap:6px;">
+            <span class="title-sm" style="color:#fff;">${esc(p.nameKo)}</span>
+            <span class="pill" style="font-size:0.7rem;">${reaction.emoji} ${esc(reaction.label)}</span>
+          </div>
+          <div style="font-size:0.86rem; font-weight:700; color:#fff; margin-top:2px;">"${esc(reaction.es)}"</div>
+          <div class="dim" style="margin-top:1px;">${esc(reaction.ko)}</div>
+        </div>
+        <button class="icon-btn" data-action="speak-text" data-text="${esc(reaction.es)}" aria-label="상대 반응 듣기">🔊</button>
+      </div>
+    `;
+  }
+
+  function renderLevelUpModal() {
+    if (!ui.levelUpModal) return '';
+    const { rank, prevLevel } = ui.levelUpModal;
+    const p = partner();
+    const rx = getPartnerReaction('complete');
+    return `
+      <div class="levelup-backdrop" data-action="close-levelup-backdrop">
+        <div class="levelup-card" role="dialog" aria-modal="true" aria-labelledby="levelup-title">
+          <span class="pill badge-friends">✨ LEVEL UP! Lv.${prevLevel} → Lv.${rank.level}</span>
+          <div class="levelup-emblem" aria-hidden="true">${rank.emoji}</div>
+          <h2 class="title-lg" id="levelup-title">Lv.${rank.level} ${esc(rank.title)} 승급!</h2>
+          <p class="muted">${esc(rank.desc)}</p>
+          <div class="pill badge-fast">⚡ 누적 ${rank.xp} XP</div>
+          <div class="tip-box" style="width:100%; text-align:left;">
+            <strong>${rx.emoji} ${esc(p.nameKo)}의 축하 한마디</strong><br>
+            "${esc(rx.es)}"<br>
+            <span class="dim">${esc(rx.ko)}</span>
+          </div>
+          <button class="btn btn-primary" data-action="close-levelup">멋져요! 계속하기 🎉</button>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderEpisodeModal() {
+    if (!ui.episodeModal) return '';
+    const ev = INTIMACY_EVENTS.find(e => e.id === ui.episodeModal);
+    if (!ev) return '';
+    const p = partner();
+    const copy = resolveEventCopy(ev);
+    return `
+      <div class="levelup-backdrop" data-action="close-episode-backdrop">
+        <div class="levelup-card" role="dialog" aria-modal="true" aria-labelledby="episode-title" style="text-align:left; align-items:stretch;">
+          <div class="row-between">
+            <span class="pill badge-safe">💌 친밀도 에피소드 · ${ev.minPts} pt 해금</span>
+            <button class="icon-btn" data-action="close-episode" aria-label="에피소드 닫기">✕</button>
+          </div>
+          <div class="row" style="gap:10px;">
+            <img class="avatar avatar-lg" src="${p.avatar}" alt="${esc(p.nameKo)}">
+            <div>
+              <div class="title-md" id="episode-title">${ev.emoji} ${esc(copy.title)}</div>
+              <div class="dim">${esc(p.nameKo)}와의 마드리드 에피소드</div>
+            </div>
+          </div>
+          <div class="voice-card" style="gap:6px;">
+            <div class="title-sm" style="color:#fff;">"${esc(copy.sceneEs)}"</div>
+            <button class="btn btn-glass btn-sm" style="width:100%;" data-action="speak-text" data-text="${esc(copy.sceneEs)}">🔊 ${esc(p.nameKo)} 목소리로 듣기</button>
+          </div>
+          <div class="muted" style="line-height:1.55;">${esc(copy.sceneKo)}</div>
+          <div class="tip-box">
+            <strong>🎁 에피소드 보너스 표현</strong><br>
+            <div class="row-between" style="margin-top:4px;">
+              <div>
+                <div class="title-sm" style="color:#fff;">${esc(ev.bonusEs)}</div>
+                <div class="dim">${esc(ev.bonusKo)}</div>
+              </div>
+              <button class="icon-btn" data-action="speak-text" data-text="${esc(ev.bonusEs)}" aria-label="보너스 표현 듣기">🔊</button>
+            </div>
+          </div>
+          <button class="btn btn-primary" data-action="close-episode">에피소드 닫기</button>
+        </div>
       </div>
     `;
   }
@@ -4001,6 +5883,7 @@ body.theme-chat .mode-toggle-btn.on {
             </button>
           </div>
           <div class="tip-box">${esc(concept === 'romance' ? p.bioRomance : p.bioChat)}</div>
+          ${renderTtsStatusBanner('onboarding')}
         </div>
 
         <div class="glass card col" style="gap:10px; padding:15px;">
@@ -4208,15 +6091,6 @@ body.theme-chat .mode-toggle-btn.on {
 
     return `
       <div class="page">
-        <div class="row-between">
-          <button class="icon-btn" data-action="exit-placement" aria-label="진단 닫기">✕</button>
-          <div class="grow center">
-            <div class="title-sm">배치 진단 · 시작 난이도 확인</div>
-            <div class="dim">${pl.stepIdx + 1} / ${totalQ} 문항 (${pct}%)</div>
-          </div>
-          <button class="btn-link-sm" data-action="skip-placement">건너뛰기</button>
-        </div>
-
         <div class="step-dots" aria-label="진단 진행 바">
           ${Array.from({ length: totalQ }).map((_, idx) => `
             <div class="step-dot ${idx < pl.stepIdx ? 'done' : idx === pl.stepIdx ? 'active' : ''}"></div>
@@ -4232,6 +6106,11 @@ body.theme-chat .mode-toggle-btn.on {
     const p = partner();
     const concept = effectiveConcept();
     const info = intimacyLevelInfo();
+    const rank = getRankInfo();
+    const dailyExpr = getDailyExpressionInfo();
+    const mission = getTodayMissionState();
+    const evStatus = getIntimacyEventStatus();
+    const unlockedBadges = state.progress.badges || [];
     const completed = state.progress.completedDays;
     const nextDayNum = [1, 2, 3, 4, 5, 6, 7].find(n => !completed.includes(n)) || 7;
     const active = state.progress.activeSession;
@@ -4246,9 +6125,10 @@ body.theme-chat .mode-toggle-btn.on {
     const activeStepIdx = active ? resolveStepIndexForMode(active.stepId, compact).index : -1;
     const all7Done = completed.length >= 7;
     const resumeSummary = active ? formatResumeSummary(active) : '';
-    const a2Count = ALL_CHUNKS.filter(c => c.level === 'A2-preview').length;
-    const b1Count = ALL_CHUNKS.filter(c => c.level === 'B1-chunk').length;
+    const a2Count = ALL_CHUNKS.filter(c => getLevelMeta(c.level).tier === 'intermediate').length;
+    const b1Count = ALL_CHUNKS.filter(c => getLevelMeta(c.level).tier === 'advanced').length;
     const a1Count = ALL_CHUNKS.length - a2Count - b1Count;
+    const missionPct = Math.min(100, Math.round((mission.state.progress / Math.max(1, mission.def.target)) * 100));
 
     return `
       <div class="page">
@@ -4264,8 +6144,9 @@ body.theme-chat .mode-toggle-btn.on {
               <div class="dim">${esc(AGE_META[state.profile.age].label)} · ${fast ? '⚡ 빠른 시작(4초+α)' : '🌱 기본(5초+α)'} · 스페인 본토</div>
             </div>
           </div>
-          <button class="icon-btn" data-action="open-settings" aria-label="설정">⚙️</button>
         </div>
+
+        ${renderTtsStatusBanner('home')}
 
         ${is10s ? `
           <div class="teen-banner" role="status">
@@ -4274,7 +6155,80 @@ body.theme-chat .mode-toggle-btn.on {
           </div>
         ` : ''}
 
-        <!-- ABOVE-THE-FOLD: TODAY'S MISSION HERO CARD -->
+        <!-- CURRENT LEVEL · XP · NEXT RANK -->
+        <div class="glass card col rank-card" data-section="xp-rank">
+          <div class="row-between" style="gap:10px;">
+            <div class="row" style="gap:11px;">
+              <div class="rank-emoji-box" aria-hidden="true">${rank.emoji}</div>
+              <div>
+                <div class="row wrap" style="gap:6px;">
+                  <span class="title-md">Lv.${rank.level} ${esc(rank.title)}</span>
+                  <span class="pill badge-fast">⚡ ${rank.xp} XP</span>
+                </div>
+                <div class="dim" style="margin-top:2px;">
+                  ${rank.nextRank
+                    ? `다음 등급(${rank.nextRank.emoji} ${esc(rank.nextRank.title)})까지 <strong>${rank.xpNeeded} XP</strong>`
+                    : '👑 최고 등급 달성!'}
+                </div>
+              </div>
+            </div>
+            <span class="pill badge-safe">오늘 +${rank.todayXp} XP</span>
+          </div>
+          <div class="rank-xp-bar" aria-label="다음 등급 진행도 ${rank.progressToNext}%">
+            <div class="rank-xp-fill" style="width:${rank.progressToNext}%"></div>
+          </div>
+        </div>
+
+        <!-- TODAY'S EXPRESSION (초급 A1 -> 중급 A2 -> 고급 B1 순서) -->
+        <div class="glass card col daily-expr-card ${dailyExpr.done ? 'done' : ''}" style="gap:10px; padding:15px 16px;" data-section="daily-expression">
+          <div class="row-between wrap" style="gap:6px;">
+            <div class="row wrap" style="gap:6px;">
+              <span class="pill" style="background:rgba(251,191,36,0.18); border-color:rgba(251,191,36,0.45); color:#fde68a;">☀️ 오늘의 표현 #${dailyExpr.index + 1}/${dailyExpr.total}</span>
+              ${renderLevelBadge(dailyExpr.item.level)}
+            </div>
+            ${dailyExpr.done ? '<span class="pill badge-safe">✓ 완료 (+15 XP)</span>' : '<span class="dim">+15 XP</span>'}
+          </div>
+          <div class="level-flow-strip" aria-label="오늘의 표현 난이도 순서">
+            <span class="level-flow-node ${dailyExpr.levelMeta.tier === 'beginner' ? 'active-beginner' : ''}">🌱 초급(A1)</span>
+            <span>→</span>
+            <span class="level-flow-node ${dailyExpr.levelMeta.tier === 'intermediate' ? 'active-intermediate' : ''}">🌿 중급(A2)</span>
+            <span>→</span>
+            <span class="level-flow-node ${dailyExpr.levelMeta.tier === 'advanced' ? 'active-advanced' : ''}">🔥 고급(B1)</span>
+          </div>
+          <div class="row-between" style="align-items:flex-start; gap:10px;">
+            <div class="grow">
+              <div class="es-mid">${highlightFillerHtml(dailyExpr.item.es, dailyExpr.item.filler)}</div>
+              <div class="muted" style="margin-top:3px;">${esc(dailyExpr.item.ko)}</div>
+            </div>
+            <button class="icon-btn" data-action="speak-text" data-text="${esc(dailyExpr.item.es)}" aria-label="오늘의 표현 듣기">🔊</button>
+          </div>
+          <div class="dim">💡 ${esc(dailyExpr.item.note)}</div>
+          <button class="btn ${dailyExpr.done ? 'btn-ghost' : 'btn-glass'} btn-sm" style="width:100%;" data-action="complete-daily-expr" ${dailyExpr.done ? 'disabled' : ''}>
+            ${dailyExpr.done ? '✅ 오늘의 표현 학습 완료됨' : '✓ 오늘의 표현 따라 말했어요 (+15 XP)'}
+          </button>
+        </div>
+
+        <!-- TODAY'S MISSION (매일 바뀌는 도전 1개 + 보상 XP) -->
+        <div class="glass card col mission-card ${mission.state.completed ? 'done' : ''}" data-section="daily-mission">
+          <div class="row-between wrap" style="gap:6px;">
+            <span class="pill" style="background:rgba(168,85,247,0.18); border-color:rgba(168,85,247,0.45); color:#e9d5ff;">🎯 오늘의 미션</span>
+            <span class="pill ${mission.state.completed ? 'badge-safe' : 'badge-friends'}">
+              ${mission.state.completed ? `✅ 달성 완료 (+${mission.def.rewardXp} XP)` : `보상 +${mission.def.rewardXp} XP`}
+            </span>
+          </div>
+          <div class="row-between" style="gap:8px;">
+            <div class="grow">
+              <div class="title-sm">${mission.def.emoji} ${esc(mission.def.title)}</div>
+              <div class="dim" style="margin-top:2px;">${esc(mission.def.desc)}</div>
+            </div>
+            <span class="title-sm" style="color:var(--accent-2); flex-shrink:0;">${mission.state.progress}/${mission.def.target}</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" style="width:${missionPct}%"></div>
+          </div>
+        </div>
+
+        <!-- ABOVE-THE-FOLD: TODAY'S LOOP HERO CARD -->
         <div class="glass-strong card col" style="gap:12px;">
           <div class="row-between wrap" style="gap:6px;">
             <span class="pill ${active ? 'badge-friends' : (doneToday || all7Done) ? 'badge-safe' : ''}" style="${!active && !doneToday && !all7Done ? 'background:rgba(255,255,255,0.16); color:#fff;' : ''}">
@@ -4343,9 +6297,70 @@ body.theme-chat .mode-toggle-btn.on {
           </button>
         </div>
 
+        <!-- INTIMACY EVENTS PREVIEW -->
+        <div class="glass card col" style="gap:10px; padding:14px 16px;" data-section="intimacy-events">
+          <div class="row-between wrap" style="gap:6px;">
+            <span class="title-sm">💌 ${info.label} 이벤트 (${evStatus.unlockedList.length}/${INTIMACY_EVENTS.length})</span>
+            <span class="pill ${evStatus.nextEvent ? 'badge-friends' : 'badge-safe'}">
+              ${evStatus.nextEvent ? `다음 이벤트까지 ${evStatus.ptsNeeded} pt` : '전체 에피소드 해금!'}
+            </span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" style="width:${evStatus.pctToNext}%"></div>
+          </div>
+          ${evStatus.unlockedList.length > 0 ? (() => {
+            const latestEv = evStatus.unlockedList[evStatus.unlockedList.length - 1];
+            const latestCopy = resolveEventCopy(latestEv);
+            return `
+              <button class="episode-card unlocked" data-action="open-episode" data-id="${latestEv.id}">
+                <span style="font-size:1.5rem;">${latestEv.emoji}</span>
+                <div class="grow">
+                  <div class="title-sm" style="color:#fff;">해금됨: ${esc(latestCopy.title)}</div>
+                  <div class="dim">탭해서 ${esc(p.nameKo)}와의 에피소드 카드 읽기</div>
+                </div>
+                <span class="pill badge-safe">열기</span>
+              </button>
+            `;
+          })() : ''}
+          ${evStatus.nextEvent ? (() => {
+            const nextCopy = resolveEventCopy(evStatus.nextEvent);
+            return `
+              <div class="episode-card locked">
+                <span style="font-size:1.4rem;">🔒</span>
+                <div class="grow">
+                  <div class="title-sm">${esc(nextCopy.title)}</div>
+                  <div class="dim">${info.label} ${evStatus.nextEvent.minPts} pt 달성 시 해금 (현재 ${evStatus.pts} pt · ${evStatus.ptsNeeded} pt 남음)</div>
+                </div>
+              </div>
+            `;
+          })() : ''}
+        </div>
+
+        <!-- BADGE COLLECTION SUMMARY -->
+        <div class="glass card col" style="gap:10px; padding:14px 16px;" data-section="badges-summary">
+          <div class="row-between">
+            <span class="title-sm">🏅 배지 컬렉션 (${unlockedBadges.length}/${BADGE_DEFS.length})</span>
+            <button class="btn-link-sm" style="min-height:32px; padding:4px 8px;" data-action="go-tab" data-tab="record">전체 보기 ›</button>
+          </div>
+          <div class="badge-grid">
+            ${BADGE_DEFS.slice(0, 4).map(b => {
+              const on = unlockedBadges.includes(b.id);
+              return `
+                <div class="badge-chip ${on ? 'unlocked' : 'locked'}">
+                  <span class="badge-chip-ico">${b.emoji}</span>
+                  <div>
+                    <div class="badge-chip-title">${esc(b.title)}</div>
+                    <div class="badge-chip-desc">${esc(b.desc)}</div>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+
         <div class="col" style="gap:9px;">
           <div class="row-between">
-            <span class="title-sm">7일 회화 코스 (A1 ${a1Count} + A2 ${a2Count}${b1Count ? ` + B1 ${b1Count}` : ''})</span>
+            <span class="title-sm">7일 회화 코스 (초급 ${a1Count} · 중급 ${a2Count} · 고급 ${b1Count})</span>
             <span class="dim">밀린 날 벌칙 없음</span>
           </div>
           ${DAYS.map(d => {
@@ -4413,11 +6428,11 @@ body.theme-chat .mode-toggle-btn.on {
       `;
     }
 
-    const filtered = items.filter(it =>
-      (safF === 'all' || it.safety === safF) &&
-      (lvlF === 'all' || it.level === lvlF) &&
-      matchesQuery([it.es, it.ko, it.note, it.when, it.filler])
-    );
+    const filtered = items.filter(it => {
+      const tier = getLevelMeta(it.level).tier;
+      const lvlOk = lvlF === 'all' || it.level === lvlF || tier === lvlF;
+      return (safF === 'all' || it.safety === safF) && lvlOk && matchesQuery([it.es, it.ko, it.note, it.when, it.filler]);
+    });
 
     if (filtered.length === 0) {
       return `
@@ -4495,9 +6510,9 @@ body.theme-chat .mode-toggle-btn.on {
 
         <div class="filter-row">
           <button class="filter-chip ${lvlF === 'all' && !showReg ? 'active' : ''}" data-action="lib-level" data-val="all" aria-pressed="${lvlF === 'all' && !showReg}">전체 레벨</button>
-          <button class="filter-chip ${lvlF === 'A1' && !showReg ? 'active' : ''}" data-action="lib-level" data-val="A1" aria-pressed="${lvlF === 'A1' && !showReg}">A1</button>
-          <button class="filter-chip ${lvlF === 'A2-preview' && !showReg ? 'active' : ''}" data-action="lib-level" data-val="A2-preview" aria-pressed="${lvlF === 'A2-preview' && !showReg}">✨ A2-preview</button>
-          <button class="filter-chip ${lvlF === 'B1-chunk' && !showReg ? 'active' : ''}" data-action="lib-level" data-val="B1-chunk" aria-pressed="${lvlF === 'B1-chunk' && !showReg}">🌟 B1-chunk</button>
+          <button class="filter-chip ${(lvlF === 'A1' || lvlF === 'beginner') && !showReg ? 'active' : ''}" data-action="lib-level" data-val="beginner" aria-pressed="${(lvlF === 'A1' || lvlF === 'beginner') && !showReg}">🌱 초급(A1)</button>
+          <button class="filter-chip ${(lvlF === 'A2-preview' || lvlF === 'intermediate') && !showReg ? 'active' : ''}" data-action="lib-level" data-val="intermediate" aria-pressed="${(lvlF === 'A2-preview' || lvlF === 'intermediate') && !showReg}">🌿 중급(A2)</button>
+          <button class="filter-chip ${(lvlF === 'B1-chunk' || lvlF === 'advanced') && !showReg ? 'active' : ''}" data-action="lib-level" data-val="advanced" aria-pressed="${(lvlF === 'B1-chunk' || lvlF === 'advanced') && !showReg}">🔥 고급(B1)</button>
           <button class="filter-chip ${showReg ? 'active' : ''}" data-action="lib-toggle-regional" aria-pressed="${showReg}">🌍 본토 vs 중남미 팁</button>
         </div>
 
@@ -4518,6 +6533,9 @@ body.theme-chat .mode-toggle-btn.on {
 
   function renderRecord() {
     const info = intimacyLevelInfo();
+    const rank = getRankInfo();
+    const evStatus = getIntimacyEventStatus();
+    const unlockedBadges = state.progress.badges || [];
     const p = partner();
     const srsEntries = Object.values(state.srs);
     const mastered = srsEntries.filter(r => r.box >= 2 && !r.lastWrong).length;
@@ -4527,11 +6545,33 @@ body.theme-chat .mode-toggle-btn.on {
     return `
       <div class="page">
         <div class="row-between">
-          <h2 class="title-lg">할 수 있는 것 (Can-Do)</h2>
-          <button class="icon-btn" data-action="open-settings" aria-label="설정">⚙️</button>
+          <h2 class="title-lg">할 수 있는 것 · 성장 기록</h2>
         </div>
 
         <div class="glass-strong card col" style="gap:12px;">
+          <div class="row">
+            <div class="rank-emoji-box" style="width:54px; height:54px; font-size:1.9rem;">${rank.emoji}</div>
+            <div class="grow">
+              <div class="row wrap" style="gap:6px;">
+                <span class="title-md">Lv.${rank.level} ${esc(rank.title)}</span>
+                <span class="pill badge-fast">⚡ ${rank.xp} XP</span>
+              </div>
+              <div class="dim" style="margin-top:2px;">
+                ${rank.nextRank ? `다음 등급(${rank.nextRank.emoji} ${esc(rank.nextRank.title)})까지 ${rank.xpNeeded} XP` : '👑 최고 등급 달성!'}
+              </div>
+              <div class="rank-xp-bar" style="margin-top:8px;">
+                <div class="rank-xp-fill" style="width:${rank.progressToNext}%"></div>
+              </div>
+            </div>
+          </div>
+          <div class="row wrap" style="gap:6px;">
+            ${LEARNER_RANKS.map(r => `
+              <span class="pill ${r.level <= rank.level ? 'badge-safe' : ''}" style="${r.level > rank.level ? 'opacity:0.45;' : ''}">
+                ${r.emoji} Lv.${r.level} ${esc(r.title)}
+              </span>
+            `).join('')}
+          </div>
+          <div class="divider"></div>
           <div class="row">
             <img class="avatar avatar-lg" src="${p.avatar}" alt="${esc(p.nameKo)}">
             <div class="grow">
@@ -4558,12 +6598,66 @@ body.theme-chat .mode-toggle-btn.on {
           </div>
           ${state.progress.completedDays.length === 0 ? `
             <div class="tip-box">
-              🌱 아직 완료한 날이 없어요! Day 1을 마치면 첫 번째 Can-Do 체크와 스트리트 표현이 열려요.
+              🌱 아직 완료한 날이 없어요! Day 1을 마치면 첫 번째 Can-Do 체크와 친밀도 에피소드, 배지가 열려요.
             </div>
             <button class="btn btn-primary" data-action="start-day" data-day="${nextDayNum}" data-resume="">
               Day ${nextDayNum} 바로 시작하기 ▶
             </button>
           ` : ''}
+        </div>
+
+        <div class="glass card col" style="gap:10px;">
+          <div class="row-between wrap" style="gap:6px;">
+            <div class="title-sm">💌 ${info.label} 이벤트 에피소드 (${evStatus.unlockedList.length}/${INTIMACY_EVENTS.length})</div>
+            <span class="pill ${evStatus.nextEvent ? 'badge-friends' : 'badge-safe'}">
+              ${evStatus.nextEvent ? `다음 이벤트까지 ${evStatus.ptsNeeded} pt` : '모두 해금됨'}
+            </span>
+          </div>
+          <div class="col" style="gap:8px;">
+            ${INTIMACY_EVENTS.map(ev => {
+              const isOpen = evStatus.pts >= ev.minPts || state.progress.unlockedEvents.includes(ev.id);
+              const copy = resolveEventCopy(ev);
+              return isOpen ? `
+                <button class="episode-card unlocked" data-action="open-episode" data-id="${ev.id}">
+                  <span style="font-size:1.45rem;">${ev.emoji}</span>
+                  <div class="grow">
+                    <div class="title-sm" style="color:#fff;">${esc(copy.title)}</div>
+                    <div class="dim">${ev.minPts} pt 해금 · 탭해서 에피소드 보기</div>
+                  </div>
+                  <span class="pill badge-safe">읽기</span>
+                </button>
+              ` : `
+                <div class="episode-card locked">
+                  <span style="font-size:1.35rem;">🔒</span>
+                  <div class="grow">
+                    <div class="title-sm">${esc(copy.title)}</div>
+                    <div class="dim">${info.label} ${ev.minPts} pt 필요 (${Math.max(0, ev.minPts - evStatus.pts)} pt 남음)</div>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+
+        <div class="glass card col" style="gap:10px;">
+          <div class="row-between">
+            <div class="title-sm">🏅 배지 컬렉션 (${unlockedBadges.length}/${BADGE_DEFS.length})</div>
+            <span class="dim">도전 달성 시 자동 획득</span>
+          </div>
+          <div class="badge-grid">
+            ${BADGE_DEFS.map(b => {
+              const on = unlockedBadges.includes(b.id);
+              return `
+                <div class="badge-chip ${on ? 'unlocked' : 'locked'}">
+                  <span class="badge-chip-ico">${b.emoji}</span>
+                  <div>
+                    <div class="badge-chip-title">${esc(b.title)}</div>
+                    <div class="badge-chip-desc">${esc(b.desc)}</div>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
         </div>
 
         <div class="glass card col" style="gap:10px;">
@@ -4674,15 +6768,6 @@ body.theme-chat .mode-toggle-btn.on {
 
     return `
       <div class="page ${hasStickyBar ? 'has-sticky-bar' : ''}">
-        <div class="row-between">
-          <button class="icon-btn" data-action="exit-loop" aria-label="저장하고 홈으로">✕</button>
-          <div class="grow center">
-            <div class="title-sm">Day ${dayObj.day}. ${esc(dayTitle(dayObj))} ${loop.compact ? '· 10분' : ''}</div>
-            <div class="dim">${loop.stepIndex + 1} / ${loop.steps.length} 단계 · ${esc(step.label)} (${pct}%)</div>
-          </div>
-          <button class="icon-btn" data-action="open-settings" aria-label="설정">⚙️</button>
-        </div>
-
         <div class="step-track" style="grid-template-columns:repeat(${loop.steps.length}, 1fr);" aria-label="학습 단계 진행 바">
           ${loop.steps.map((s, idx) => `
             <div class="step-cell ${idx < loop.stepIndex ? 'done' : idx === loop.stepIndex ? 'active' : ''}">
@@ -4784,6 +6869,7 @@ body.theme-chat .mode-toggle-btn.on {
             ${esc(q.options[loop.listenChoice].feedback)}
           </div>
         ` : ''}
+        ${loop.reaction ? renderPartnerReaction(loop.reaction) : ''}
       </div>
     `;
   }
@@ -4800,6 +6886,7 @@ body.theme-chat .mode-toggle-btn.on {
     const cardPct = Math.round(((loop.shadowIdx + 1) / chunks.length) * 100);
 
     return `
+      ${renderTtsStatusBanner('shadow')}
       <div class="glass-strong card col" style="gap:12px;">
         <div class="row-between">
           <div class="row wrap" style="gap:6px;">
@@ -4932,12 +7019,13 @@ body.theme-chat .mode-toggle-btn.on {
     const cardPct = Math.round(((loop.recallIdx + 1) / items.length) * 100);
 
     return `
+      ${loop.reaction ? renderPartnerReaction(loop.reaction) : ''}
       <div class="glass-strong card col center" style="gap:14px;">
         <div class="row-between" style="width:100%;">
           <div class="row wrap" style="gap:6px;">
             <span class="pill">대답하기 ${loop.recallIdx + 1} / ${items.length}</span>
-            ${item.level === 'A2-preview' ? '<span class="pill badge-a2">✨ A2-preview</span>' : ''}
-            ${item.level === 'B1-chunk' ? '<span class="pill badge-b1">🌟 B1-chunk</span>' : ''}
+            ${renderLevelBadge(item.level)}
+            ${loop.correctStreak >= 2 ? `<span class="pill badge-friends">🔥 ${loop.correctStreak}연속</span>` : ''}
           </div>
           <span class="dim">${loop.recallTimerMax}초 인출 훈련${fast ? ' · 빠른 시작' : ''}</span>
         </div>
@@ -5009,26 +7097,42 @@ body.theme-chat .mode-toggle-btn.on {
 
   function renderStepRoleplay(dayObj, loop) {
     const p = partner();
-    const turn = dayObj.roleplay.turns[loop.rpTurnIdx];
+    const hasSurprise = Boolean(dayObj.roleplay.surpriseTurn);
+    const totalTurns = dayObj.roleplay.turns.length + (hasSurprise ? 1 : 0);
+    const isSurprise = Boolean(loop.rpSurpriseActive && hasSurprise);
+    const turn = isSurprise ? dayObj.roleplay.surpriseTurn : dayObj.roleplay.turns[loop.rpTurnIdx];
+    const currentTurnNum = isSurprise ? totalTurns : Math.min(loop.rpTurnIdx + 1, totalTurns);
     const triedWrong = loop.rpTriedWrongIdxs || [];
 
     return `
+      ${renderTtsStatusBanner('roleplay')}
+      ${loop.reaction ? renderPartnerReaction(loop.reaction) : ''}
       <div class="glass card col" style="gap:12px;">
         <div class="row-between">
           <div class="row">
             <img class="avatar" src="${p.avatar}" alt="${esc(p.nameKo)}">
             <div>
               <div class="title-sm">${esc(p.nameKo)}와 실전 롤플레이</div>
-              <div class="dim">턴 ${Math.min(loop.rpTurnIdx + 1, dayObj.roleplay.turns.length)} / ${dayObj.roleplay.turns.length} · 말풍선을 누르면 다시 들을 수 있어요</div>
+              <div class="dim">턴 ${currentTurnNum} / ${totalTurns}${isSurprise ? ' · ⚡ 돌발 질문!' : ''} · 말풍선 탭 시 다시 듣기</div>
             </div>
           </div>
           ${renderSpeedButtons()}
         </div>
 
+        ${isSurprise ? `
+          <div class="surprise-banner" role="status" data-testid="roleplay-surprise-banner">
+            <div>
+              <div class="title-sm" style="color:#fef3c7;">⚡ 돌발 질문!</div>
+              <div class="dim" style="color:#fde68a;">${esc(turn.titleKo || '예상 밖의 질문에 스페인어로 대처해 보세요!')}</div>
+            </div>
+            <span class="pill badge-fast">+15 XP</span>
+          </div>
+        ` : ''}
+
         <div class="chat-log" id="rp-chat-log">
           ${loop.rpHistory.map(m => m.who === 'partner' ? `
-            <button type="button" class="bubble bubble-partner" data-action="speak-text" data-text="${esc(m.text)}" aria-label="상대 대사 다시 듣기: ${esc(m.text)}">
-              🔊 ${esc(m.text)}
+            <button type="button" class="bubble bubble-partner" style="${m.isSurprise ? 'border-color:rgba(251,191,36,0.65); background:rgba(245,158,11,0.14);' : ''}" data-action="speak-text" data-text="${esc(m.text)}" aria-label="상대 대사 다시 듣기: ${esc(m.text)}">
+              ${m.isSurprise ? '⚡ ' : '🔊 '}${esc(m.text)}
             </button>
           ` : `
             <div class="bubble bubble-user">
@@ -5048,7 +7152,7 @@ body.theme-chat .mode-toggle-btn.on {
       ${!loop.rpFinished ? `
         <div class="glass-strong card col" style="gap:10px;">
           <div class="row-between">
-            <span class="title-sm">어떻게 대답할까요? (소리 내어 읽고 선택)</span>
+            <span class="title-sm">${isSurprise ? '⚡ 돌발 질문에 어떻게 대답할까요?' : '어떻게 대답할까요? (소리 내어 읽고 선택)'}</span>
             <button class="btn btn-ghost btn-sm" data-action="rp-toggle-hint">${loop.rpShowHint ? '힌트 숨김' : '상황 힌트'}</button>
           </div>
           ${loop.rpShowHint ? `<div class="tip-box">${esc(turn.hintKo)}</div>` : ''}
@@ -5066,7 +7170,7 @@ body.theme-chat .mode-toggle-btn.on {
           </div>
         </div>
       ` : `
-        <div class="tip-box">🎉 롤플레이 대화를 멋지게 완주했어요! 아래 버튼으로 다음 단계로 이동하세요.</div>
+        <div class="tip-box">🎉 돌발 질문까지 롤플레이 대화를 멋지게 완주했어요! 아래 버튼으로 다음 단계로 이동하세요.</div>
       `}
     `;
   }
@@ -5141,9 +7245,13 @@ body.theme-chat .mode-toggle-btn.on {
     const cardPct = Math.round(((loop.srsIdx + 1) / queue.length) * 100);
 
     return `
+      ${loop.reaction ? renderPartnerReaction(loop.reaction) : ''}
       <div class="glass-strong card col center" style="gap:14px;">
         <div class="row-between" style="width:100%;">
-          <span class="pill">SRS 복습 ${loop.srsIdx + 1} / ${queue.length}</span>
+          <div class="row wrap" style="gap:6px;">
+            <span class="pill">SRS 복습 ${loop.srsIdx + 1} / ${queue.length}</span>
+            ${renderLevelBadge(item.level)}
+          </div>
           <span class="pill badge-friends">${esc(entry.tag)}</span>
         </div>
 
@@ -5185,34 +7293,71 @@ body.theme-chat .mode-toggle-btn.on {
     const c = ui.completeInfo;
     if (!c) return renderHome();
     const info = intimacyLevelInfo();
+    const rank = getRankInfo();
+    const evStatus = getIntimacyEventStatus();
     const p = partner();
-    const praiseEs = '¡Muy bien hecho! Hoy has hablado genial.';
+    const rx = c.completeReaction || getPartnerReaction('complete');
     return `
-      <div class="page" style="padding-top:28px;">
-        <div class="glass-strong card col center" style="gap:16px; padding:24px 18px;">
+      <div class="page" style="padding-top:24px;">
+        <div class="glass-strong card col center" style="gap:15px; padding:22px 18px;">
           <div style="font-size:3rem;">${c.dayNum === 7 && state.progress.completedDays.length >= 7 ? '🏆' : '🎉'}</div>
           <h1 class="title-lg">Day ${c.dayNum}. ${esc(c.dayTitle)} 완료!</h1>
           <p class="muted">${c.compact ? '10분 축소 모드로 오늘 학습을 지켜냈어요!' : '전체 6단계 루프를 완주했어요! 입이 한결 가벼워졌죠?'}</p>
 
           <div class="stat-grid" style="width:100%;">
             <div class="stat-box">
-              <div class="dim">🔥 누적 학습일</div>
-              <div class="stat-val">${state.progress.totalActiveDays}일</div>
+              <div class="dim">⚡ 획득 XP</div>
+              <div class="stat-val">+${c.xpEarned || 0}</div>
             </div>
             <div class="stat-box">
               <div class="dim">${info.icon} ${info.label}</div>
               <div class="stat-val">+${c.intimacyGain}</div>
             </div>
             <div class="stat-box">
-              <div class="dim">완주 진도</div>
-              <div class="stat-val">${state.progress.completedDays.length}/7일</div>
+              <div class="dim">🔥 누적 학습일</div>
+              <div class="stat-val">${state.progress.totalActiveDays}일</div>
             </div>
           </div>
 
-          ${(c.recallTotal > 0 || c.streetEs) ? `
+          <div class="glass card col" style="width:100%; padding:12px 14px; gap:8px; text-align:left;">
+            <div class="row-between">
+              <span class="title-sm">${rank.emoji} Lv.${rank.level} ${esc(rank.title)}</span>
+              <span class="dim">${rank.nextRank ? `다음 등급까지 ${rank.xpNeeded} XP` : '최고 등급!'}</span>
+            </div>
+            <div class="rank-xp-bar"><div class="rank-xp-fill" style="width:${rank.progressToNext}%"></div></div>
+          </div>
+
+          ${(c.recallTotal > 0 || c.streetEs || c.flawless) ? `
             <div class="row wrap" style="justify-content:center; gap:6px;">
+              ${c.flawless ? `<span class="pill badge-fast">💎 무실수 완주 보너스 +${c.flawlessBonusXp} XP</span>` : ''}
               ${c.recallTotal > 0 ? `<span class="pill badge-safe">🗣️ 대답하기 ${c.recallRight}/${c.recallTotal} 성공</span>` : ''}
               ${c.streetEs ? `<span class="pill badge-friends">🔥 수집: ${esc(c.streetEs)}</span>` : ''}
+            </div>
+          ` : ''}
+
+          ${c.newlyUnlockedEvents && c.newlyUnlockedEvents.length > 0 ? `
+            <div class="col" style="width:100%; gap:8px; text-align:left;">
+              ${c.newlyUnlockedEvents.map(ev => {
+                const copy = resolveEventCopy(ev);
+                return `
+                  <button class="episode-card unlocked" data-action="open-episode" data-id="${ev.id}">
+                    <span style="font-size:1.5rem;">${ev.emoji}</span>
+                    <div class="grow">
+                      <div class="title-sm" style="color:#fff;">💌 새 에피소드 해금: ${esc(copy.title)}</div>
+                      <div class="dim">탭해서 ${esc(p.nameKo)}와의 에피소드 읽기</div>
+                    </div>
+                    <span class="pill badge-safe">열기</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          ` : evStatus.nextEvent ? `
+            <div class="dim">💌 다음 친밀도 이벤트까지 ${evStatus.ptsNeeded} pt 남았어요!</div>
+          ` : ''}
+
+          ${c.newlyUnlockedBadges && c.newlyUnlockedBadges.length > 0 ? `
+            <div class="row wrap" style="justify-content:center; gap:6px;">
+              ${c.newlyUnlockedBadges.map(b => `<span class="pill badge-friends">🏅 배지 획득: ${b.emoji} ${esc(b.title)}</span>`).join('')}
             </div>
           ` : ''}
 
@@ -5223,13 +7368,8 @@ body.theme-chat .mode-toggle-btn.on {
 
           ${c.streakMsg ? `<div class="notice-box" style="width:100%;">${esc(c.streakMsg)}</div>` : ''}
 
-          <div class="row" style="width:100%; gap:10px; align-items:center; text-align:left; padding:12px; border-radius:16px; background:rgba(255,255,255,0.05); border:1px solid var(--border);">
-            <img class="avatar" src="${p.avatar}" alt="${esc(p.nameKo)}">
-            <div class="grow">
-              <div class="title-sm">${esc(p.nameKo)}의 한마디</div>
-              <div class="muted">"¡Muy bien hecho! 오늘 정말 잘했어. 내일도 같이 말하자!"</div>
-            </div>
-            <button class="icon-btn" data-action="speak-text" data-text="${esc(praiseEs)}" aria-label="칭찬 음성 듣기">🔊</button>
+          <div style="width:100%; text-align:left;">
+            ${renderPartnerReaction(rx)}
           </div>
 
           <button class="btn btn-primary" data-action="go-tab" data-tab="home">홈으로 돌아가기</button>
@@ -5245,6 +7385,7 @@ body.theme-chat .mode-toggle-btn.on {
     const is10s = prof.age === '10s';
     const concept = effectiveConcept();
     const voices = tts.getSpanishVoices();
+    const ttsStatus = tts.getStatus();
 
     return `
       <div class="modal-backdrop" data-action="close-settings-backdrop">
@@ -5323,13 +7464,22 @@ body.theme-chat .mode-toggle-btn.on {
             <div class="title-sm">스페인어 TTS 음성 선택</div>
             ${renderTtsStatusBanner('settings')}
             <select class="glass-select" id="voice-select" ${!tts.supported ? 'disabled' : ''}>
-              <option value="">자동 선택 (es-ES 우선 · ${voices.length}개 감지)</option>
-              ${voices.map(v => `
-                <option value="${esc(v.voiceURI)}" ${prof.voiceURI === v.voiceURI ? 'selected' : ''}>
-                  ${esc(v.name)} (${esc(v.lang)})
-                </option>
-              `).join('')}
+              <option value="">자동 선택 (고품질 es-ES · 성별 우선 · ${voices.length}개 감지)</option>
+              ${voices.map(v => {
+                const q = tts.getVoiceQualityInfo(v);
+                const g = tts.detectVoiceGender(v);
+                const qTag = (q.tier === 'premium' || q.tier === 'enhanced' || q.tier === 'natural') ? ` · ★${q.label}` : '';
+                const gTag = g === 'male' ? ' · 남성' : g === 'female' ? ' · 여성' : '';
+                return `
+                  <option value="${esc(v.voiceURI)}" ${prof.voiceURI === v.voiceURI ? 'selected' : ''}>
+                    ${esc(v.name)} (${esc(v.lang)})${qTag}${gTag}
+                  </option>
+                `;
+              }).join('')}
             </select>
+            ${ttsStatus.selectedVoiceName ? `
+              <div class="dim">현재 적용 음성: <strong>${esc(ttsStatus.selectedVoiceName)}</strong> (${esc(ttsStatus.selectedVoiceLang)})${ttsStatus.selectedVoiceQuality ? ` · ${esc(ttsStatus.selectedVoiceQuality)}` : ''}</div>
+            ` : ''}
             <button class="btn btn-glass btn-sm" style="width:100%;" data-action="test-voice" ${!tts.supported ? 'disabled' : ''}>🔊 선택한 음성 테스트 ("¡Hola! ¿Qué tal?")</button>
           </div>
 
@@ -5340,6 +7490,24 @@ body.theme-chat .mode-toggle-btn.on {
             </div>
             <button class="switch ${prof.compactMode ? 'on' : ''}" data-action="toggle-compact" role="switch" aria-checked="${Boolean(prof.compactMode)}" aria-label="축소 모드 (10분)"></button>
           </div>
+
+          <div class="row-between" style="padding:8px 0;">
+            <div>
+              <div class="title-sm">효과음 (WebAudio 합성)</div>
+              <div class="dim">정답·연속 콤보·레벨업 팡파레 효과음</div>
+            </div>
+            <button class="switch ${prof.soundEnabled !== false ? 'on' : ''}" data-action="toggle-sound" role="switch" aria-checked="${prof.soundEnabled !== false}" aria-label="효과음"></button>
+          </div>
+
+          <div class="row-between" style="padding:8px 0;">
+            <div>
+              <div class="title-sm">햅틱 진동 (지원 기기)</div>
+              <div class="dim">정답·오답·레벨업 시 짧은 진동 피드백</div>
+            </div>
+            <button class="switch ${prof.hapticEnabled !== false ? 'on' : ''}" data-action="toggle-haptic" role="switch" aria-checked="${prof.hapticEnabled !== false}" aria-label="햅틱 진동"></button>
+          </div>
+
+          <button class="btn btn-glass btn-sm" style="width:100%;" data-action="test-sound">🔔 정답·레벨업 효과음 테스트</button>
 
           <div class="divider"></div>
           <div class="col" style="gap:8px;">
@@ -5405,7 +7573,7 @@ body.theme-chat .mode-toggle-btn.on {
     else if (ui.view === 'loop') html = renderLoop();
     else if (ui.view === 'complete') html = renderComplete();
 
-    app.innerHTML = html + renderBottomNav() + renderSettingsModal();
+    app.innerHTML = renderTopBar() + html + renderBottomNav() + renderSettingsModal() + renderLevelUpModal() + renderEpisodeModal();
 
     const voiceSel = document.getElementById('voice-select');
     if (voiceSel) {
@@ -5413,6 +7581,7 @@ body.theme-chat .mode-toggle-btn.on {
         state.profile.voiceURI = e.target.value;
         saveState();
         showToast('음성 설정이 저장되었어요.');
+        render();
       };
     }
 
@@ -5486,6 +7655,20 @@ body.theme-chat .mode-toggle-btn.on {
       }
       return;
     }
+    if (action === 'close-levelup-backdrop') {
+      if (ev.target === btn) {
+        ui.levelUpModal = null;
+        render();
+      }
+      return;
+    }
+    if (action === 'close-episode-backdrop') {
+      if (ev.target === btn) {
+        ui.episodeModal = null;
+        render();
+      }
+      return;
+    }
 
     switch (action) {
       // Onboarding picks
@@ -5532,6 +7715,16 @@ body.theme-chat .mode-toggle-btn.on {
         state.profile.gender = btn.dataset.val;
         state.profile.voiceURI = ''; // re-match gender voice automatically
         saveState();
+        const st = tts.getStatus();
+        if (st.supported && st.voicesFinalized && st.hasSpanishVoice) {
+          if (st.genderMissing) {
+            showToast(`기기에 스페인어 ${st.genderLabel} 음성이 없어 기본 음성(${st.selectedVoiceName})으로 재생돼요.`, 'warn');
+          } else if (st.localeFallback) {
+            showToast(`🔊 ${st.selectedVoiceLang} ${st.genderLabel} 음성(${st.selectedVoiceName})을 연결했어요.`, 'good');
+          } else if (st.selectedVoiceName) {
+            showToast(`🔊 ${st.genderLabel} 음성 적용: ${st.selectedVoiceName}`, 'good');
+          }
+        }
         render();
         break;
       }
@@ -5573,13 +7766,6 @@ body.theme-chat .mode-toggle-btn.on {
       // Placement Diagnostic
       case 'start-placement': {
         startPlacement(ui.view === 'onboarding' ? 'onboarding' : 'home');
-        break;
-      }
-      case 'exit-placement': {
-        stopAllMedia(true);
-        ui.placement = null;
-        ui.view = ui.placementReturnTo || (state.profile.onboarded ? 'home' : 'onboarding');
-        render();
         break;
       }
       case 'skip-placement': {
@@ -5707,8 +7893,67 @@ body.theme-chat .mode-toggle-btn.on {
         }
         break;
       }
+      case 'close-levelup': {
+        ui.levelUpModal = null;
+        render();
+        break;
+      }
+      case 'open-episode': {
+        const id = btn.dataset.id;
+        if (id) {
+          haptic.tap();
+          ui.episodeModal = id;
+          render();
+        }
+        break;
+      }
+      case 'close-episode': {
+        ui.episodeModal = null;
+        render();
+        break;
+      }
+      case 'complete-daily-expr': {
+        const today = getTodayKey();
+        if (!state.progress.dailyExprDone) state.progress.dailyExprDone = {};
+        if (state.progress.dailyExprDone[today]) break;
+        const infoExpr = getDailyExpressionInfo();
+        state.progress.dailyExprDone[today] = infoExpr.item.id;
+        recordSrs(infoExpr.item.id, 'good');
+        soundFx.playCorrect();
+        haptic.correct();
+        awardXp(15, 'daily_expression', { celebrate: true });
+        updateDailyMission('daily_expr_done', 1);
+        saveState();
+        showToast('☀️ 오늘의 표현 학습 완료! +15 XP', 'good');
+        render();
+        break;
+      }
+      case 'toggle-sound': {
+        state.profile.soundEnabled = state.profile.soundEnabled === false;
+        saveState();
+        if (state.profile.soundEnabled) soundFx.playCorrect();
+        showToast(state.profile.soundEnabled ? '🔔 효과음 ON' : '🔇 효과음 OFF');
+        render();
+        break;
+      }
+      case 'toggle-haptic': {
+        state.profile.hapticEnabled = state.profile.hapticEnabled === false;
+        saveState();
+        if (state.profile.hapticEnabled) haptic.tap();
+        showToast(state.profile.hapticEnabled ? '📳 햅틱 진동 ON' : '햅틱 진동 OFF');
+        render();
+        break;
+      }
+      case 'test-sound': {
+        soundFx.playLevelUp();
+        haptic.levelUp();
+        showToast('🔔 레벨업 효과음(WebAudio)을 재생했어요!', 'good');
+        break;
+      }
       case 'test-voice': {
-        tts.speak('¡Hola! ¿Qué tal? Encantado de hablar contigo.');
+        const p = partner();
+        const enc = p.encantado.charAt(0).toUpperCase() + p.encantado.slice(1);
+        tts.speak(`¡Hola! ¿Qué tal? ${enc} de hablar contigo.`);
         break;
       }
       case 'toggle-compact': {
@@ -5786,6 +8031,43 @@ body.theme-chat .mode-toggle-btn.on {
       }
 
       // Navigation
+      case 'go-home': {
+        if (ui.settingsOpen) {
+          ui.settingsOpen = false;
+          ui.resetArmed = false;
+        }
+        if (ui.view === 'home') {
+          stopAllMedia(true);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          render();
+          break;
+        }
+        if (ui.view === 'loop' && ui.loop) {
+          const savedDay = ui.loop.day;
+          const savedStep = ui.loop.steps[ui.loop.stepIndex] ? ui.loop.steps[ui.loop.stepIndex].label : '';
+          stopAllMedia(true);
+          persistActiveSession();
+          ui.view = 'home';
+          showToast(`Day ${savedDay} · ${savedStep} 진행이 저장되었어요. 홈에서 바로 이어할 수 있어요!`, 'good');
+          window.scrollTo({ top: 0 });
+          render();
+          break;
+        }
+        if (ui.view === 'placement') {
+          stopAllMedia(true);
+          ui.placement = null;
+        } else {
+          stopAllMedia(true);
+        }
+        if (!state.profile.onboarded) {
+          state.profile.onboarded = true;
+          saveState();
+        }
+        ui.view = 'home';
+        window.scrollTo({ top: 0 });
+        render();
+        break;
+      }
       case 'go-tab': {
         stopAllMedia(true);
         ui.view = btn.dataset.tab;
@@ -5797,16 +8079,6 @@ body.theme-chat .mode-toggle-btn.on {
         const dayNum = parseInt(btn.dataset.day, 10) || 1;
         const resume = btn.dataset.resume || '';
         startDayLoop(dayNum, resume);
-        break;
-      }
-      case 'exit-loop': {
-        const savedDay = ui.loop ? ui.loop.day : 1;
-        const savedStep = ui.loop && ui.loop.steps[ui.loop.stepIndex] ? ui.loop.steps[ui.loop.stepIndex].label : '';
-        stopAllMedia(true);
-        persistActiveSession();
-        ui.view = 'home';
-        showToast(`Day ${savedDay} · ${savedStep} 진행이 저장되었어요. 홈에서 바로 이어할 수 있어요!`, 'good');
-        render();
         break;
       }
       case 'next-step': {
@@ -5894,10 +8166,29 @@ body.theme-chat .mode-toggle-btn.on {
         if (quiz.options[idx] && quiz.options[idx].correct) {
           ui.loop.listenCorrect = true;
           ui.loop.listenShake = false;
+          if (!ui.loop.listenXpAwarded) {
+            ui.loop.listenXpAwarded = true;
+            ui.loop.correctStreak = (ui.loop.correctStreak || 0) + 1;
+            state.progress.stats.maxCombo = Math.max(state.progress.stats.maxCombo || 0, ui.loop.correctStreak);
+            awardXp(10, 'listen_quiz');
+            updateDailyMission('streak', ui.loop.correctStreak);
+            if (!ui.loop.listenMistake) {
+              updateDailyMission('listen_perfect', 1);
+            }
+          }
+          soundFx.playCorrect();
+          haptic.correct();
+          ui.loop.reaction = getPartnerReaction(ui.loop.correctStreak >= 2 ? 'streak' : 'correct', { streak: ui.loop.correctStreak });
           persistActiveSession();
-          showToast('✓ 정확해요! 아래 버튼으로 다음 단계로 이동하세요', 'good');
+          showToast('✓ 정확해요! +10 XP · 아래 버튼으로 다음 단계로 이동하세요', 'good');
         } else {
+          ui.loop.listenMistake = true;
+          ui.loop.correctStreak = 0;
+          ui.loop.hadMistake = true;
           ui.loop.listenShake = true;
+          soundFx.playWrong();
+          haptic.wrong();
+          ui.loop.reaction = getPartnerReaction('wrong');
           setTimeout(() => {
             if (ui.loop) {
               ui.loop.listenShake = false;
@@ -6163,13 +8454,21 @@ body.theme-chat .mode-toggle-btn.on {
     }
   });
 
-  // Keyboard Escape closes Settings modal; visibilitychange pauses/resumes Recall timer
+  // Keyboard Escape closes open modals; visibilitychange pauses/resumes Recall timer
   document.addEventListener('keydown', (ev) => {
-    if (ev.key === 'Escape' && ui.settingsOpen) {
-      ui.settingsOpen = false;
-      ui.resetArmed = false;
-      resumeRecallTimer();
-      render();
+    if (ev.key === 'Escape') {
+      if (ui.levelUpModal) {
+        ui.levelUpModal = null;
+        render();
+      } else if (ui.episodeModal) {
+        ui.episodeModal = null;
+        render();
+      } else if (ui.settingsOpen) {
+        ui.settingsOpen = false;
+        ui.resetArmed = false;
+        resumeRecallTimer();
+        render();
+      }
     }
   });
 
