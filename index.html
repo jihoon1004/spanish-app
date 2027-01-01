@@ -558,6 +558,27 @@ body.theme-chat .choice-card.selected {
   border-style: dashed;
 }
 
+.rec-player-slot:empty { display: none; }
+.rec-player-slot { width: 100%; }
+.rec-player {
+  display: block;
+  width: 100%;
+  height: 44px;
+  border-radius: 999px;
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  transition: outline-color 0.2s ease, box-shadow 0.2s ease;
+}
+.rec-player.rec-player-emphasis {
+  outline-color: rgba(245, 158, 11, 0.85);
+  box-shadow: 0 0 0 6px rgba(245, 158, 11, 0.18);
+  animation: recPlayerPulse 1.4s ease-in-out 3;
+}
+@keyframes recPlayerPulse {
+  0%, 100% { box-shadow: 0 0 0 6px rgba(245, 158, 11, 0.18); }
+  50% { box-shadow: 0 0 0 10px rgba(245, 158, 11, 0.06); }
+}
+
 .notice-box {
   padding: 12px 14px;
   border-radius: var(--radius-md);
@@ -1862,7 +1883,7 @@ body.theme-chat .listen-sub-row.is-speaking {
   'use strict';
 
   const STORAGE_KEY = 'hola_es_mvp_v1';
-  const APP_VERSION = '1.1.2';
+  const APP_VERSION = '1.1.3';
   const SW_UPDATED_FLAG_KEY = 'hola_es_sw_updated_v1';
   const SW_SEEN_VERSION_KEY = 'hola_es_seen_version_v1';
 
@@ -9832,109 +9853,89 @@ body.theme-chat .listen-sub-row.is-speaking {
     unavailableReason: '',
     blobUrl: null,
     blob: null,
-    audioEl: null,
-    playFailed: false,
-    // WebAudio playback path (default). iOS Safari blocks HTMLAudio.play() once the
-    // user-gesture context is lost (e.g. after awaiting TTS). An AudioContext that was
-    // resumed + unlocked inside a tap keeps playing later, so recordings are decoded
-    // and played as AudioBuffers; HTMLAudio is only a fallback.
-    audioCtx: null,
-    decodedBuffer: null,
-    decodePromise: null,
-    sourceNode: null,
-    primedEl: null,
-    playSeq: 0,
-    _stopCurrent: null,
-    _getCtx() {
-      if (this.audioCtx && this.audioCtx.state !== 'closed') return this.audioCtx;
-      this.audioCtx = null;
-      const AC = window.AudioContext || window.webkitAudioContext;
-      if (!AC) return null;
-      try { this.audioCtx = new AC(); } catch (e) { this.audioCtx = null; }
-      return this.audioCtx;
+    // Playback model (v1.1.3): ONE native <audio controls> element per take.
+    // It is shown on screen so the user can always press ▶ themselves; the
+    // "내 녹음"/"비교" buttons only call play() on that same element.
+    // No WebAudio, no watchdog/safety timers: the only failure signal is a real
+    // play() rejection (AbortError from a deliberate pause is not a failure).
+    playerEl: null,
+    _primeToken: 0,
+    _createPlayer(url) {
+      const a = document.createElement('audio');
+      a.controls = true;
+      a.preload = 'auto';
+      a.className = 'rec-player';
+      a.setAttribute('playsinline', '');
+      a.setAttribute('webkit-playsinline', '');
+      a.setAttribute('aria-label', '내 녹음 재생');
+      a.src = url;
+      const sync = () => {
+        // Ignore events from the silent gesture-priming play().
+        const playing = !a.paused && !a.ended && !a.muted;
+        if (this.playerEl !== a) return;
+        this.playingMine = playing;
+        this.syncPlayButtons();
+      };
+      a.addEventListener('playing', sync);
+      a.addEventListener('pause', sync);
+      a.addEventListener('ended', sync);
+      a.addEventListener('volumechange', sync);
+      return a;
     },
-    // Must be called synchronously inside a user gesture (tap handler, before any await).
-    unlockAudio() {
-      const ctx = this._getCtx();
-      if (!ctx) return null;
-      try {
-        if (ctx.state !== 'running') {
-          const p = ctx.resume();
-          if (p && typeof p.catch === 'function') p.catch(() => {});
-        }
-      } catch (e) {}
-      try {
-        const silent = ctx.createBuffer(1, 1, 22050);
-        const src = ctx.createBufferSource();
-        src.buffer = silent;
-        src.connect(ctx.destination);
-        src.start(0);
-      } catch (e) {}
-      return ctx;
-    },
-    ensureDecoded() {
-      if (this.decodedBuffer) return Promise.resolve(this.decodedBuffer);
-      if (this.decodePromise) return this.decodePromise;
-      const blob = this.blob;
-      const ctx = this._getCtx();
-      if (!blob || !ctx || typeof ctx.decodeAudioData !== 'function') return Promise.resolve(null);
-      const readBlob = () => (typeof blob.arrayBuffer === 'function')
-        ? blob.arrayBuffer()
-        : new Promise((res, rej) => {
-          const fr = new FileReader();
-          fr.onload = () => res(fr.result);
-          fr.onerror = () => rej(fr.error);
-          fr.readAsArrayBuffer(blob);
-        });
-      const decode = (ab) => new Promise((res, rej) => {
-        let p;
-        try { p = ctx.decodeAudioData(ab, res, rej); } catch (e) { rej(e); return; }
-        if (p && typeof p.then === 'function') p.then(res, rej);
+    syncPlayButtons() {
+      if (typeof document === 'undefined') return;
+      document.querySelectorAll('button[data-action="play-mine"][data-rec-main]').forEach(btn => {
+        btn.textContent = this.playingMine ? '⏸ 내 녹음 정지' : '▶️ 내 녹음';
       });
-      const promise = readBlob()
-        .then(decode)
-        .then(buf => {
-          if (this.blob !== blob || this.audioCtx !== ctx) return null;
-          this.decodedBuffer = buf || null;
-          return this.decodedBuffer;
-        })
-        .catch(() => null)
-        .then(buf => {
-          // Do not cache a failed/stale decode; the next tap may retry.
-          if (!buf && this.decodePromise === promise) this.decodePromise = null;
-          return buf;
-        });
-      this.decodePromise = promise;
-      return promise;
     },
-    // Fallback only: start a muted HTMLAudio element inside the gesture so iOS lets
-    // it play later. Skipped when the WebAudio buffer is already decoded.
-    primeFallback() {
-      if (this.decodedBuffer || !this.blobUrl) return;
-      if (this.primedEl && this.primedEl._srcUrl === this.blobUrl) return;
-      this.discardPrimed();
+    // Called after every render(): render() rebuilds #app with innerHTML, so the
+    // persistent element is re-inserted synchronously (same task), which does not
+    // interrupt playback per the HTML media-removal rules.
+    mountPlayer(emphasize) {
+      if (typeof document === 'undefined') return;
+      const slot = document.getElementById('rec-player-slot');
+      if (!slot || !this.playerEl) return;
+      if (this.playerEl.parentNode !== slot) slot.appendChild(this.playerEl);
+      this.playerEl.classList.toggle('rec-player-emphasis', Boolean(emphasize));
+    },
+    // Synchronously inside a tap, before any await (compare: TTS runs first).
+    // A muted play()+pause() on the same element lets iOS allow a later play().
+    primeInGesture() {
+      const a = this.playerEl;
+      if (!a || !a.paused) return;
+      const token = ++this._primeToken;
       try {
-        const a = new Audio(this.blobUrl);
-        a._srcUrl = this.blobUrl;
         a.muted = true;
-        a.setAttribute('playsinline', '');
-        this.primedEl = a;
         const p = a.play();
-        if (p && typeof p.then === 'function') {
-          p.then(() => {
-            if (this.primedEl === a) {
-              try { a.pause(); a.currentTime = 0; } catch (e) {}
-            }
-          }).catch(() => {});
-        }
+        const done = () => {
+          if (token !== this._primeToken) return;
+          try { a.pause(); a.currentTime = 0; } catch (e) {}
+          a.muted = false;
+        };
+        if (p && typeof p.then === 'function') p.then(done, done);
+        else done();
       } catch (e) {
-        this.primedEl = null;
+        a.muted = false;
       }
     },
-    discardPrimed() {
-      if (!this.primedEl) return;
-      try { this.primedEl.pause(); } catch (e) {}
-      this.primedEl = null;
+    // Resolves 'ok' (playback started) | 'aborted' (interrupted by our own pause/stop)
+    // | 'rejected' (play() genuinely refused) | 'none' (no recording).
+    async playElement() {
+      const a = this.playerEl;
+      if (!a || !this.blobUrl) return 'none';
+      this._primeToken += 1; // cancel a pending prime's pause()
+      a.muted = false;
+      try { if (!a.paused) a.pause(); } catch (e) {}
+      try { a.currentTime = 0; } catch (e) {}
+      try {
+        const p = a.play();
+        if (p && typeof p.then === 'function') await p;
+        return 'ok';
+      } catch (err) {
+        if (this.playerEl !== a) return 'aborted';
+        if (err && err.name === 'AbortError') return 'aborted';
+        return 'rejected';
+      }
     },
     // Stop one specific mic stream. Only clears this.stream if it is still that stream,
     // so a late onstop from an old recording never kills a newer recording's mic.
@@ -9943,19 +9944,13 @@ body.theme-chat .listen-sub-row.is-speaking {
       try { s.getTracks().forEach(t => { try { t.stop(); } catch (e) {} }); } catch (e) {}
       if (this.stream === s) this.stream = null;
     },
-    // Drop the AudioContext that lived through the previous mic session. On iOS a
-    // context created/running while the session was in record mode can stay routed
-    // to the record category (frozen clock, silent output). Each recording gets a
-    // fresh context, exactly like the first recording did.
-    resetAudioCtx() {
-      const ctx = this.audioCtx;
-      this.audioCtx = null;
-      if (ctx && typeof ctx.close === 'function' && ctx.state !== 'closed') {
-        try {
-          const p = ctx.close();
-          if (p && typeof p.catch === 'function') p.catch(() => {});
-        } catch (e) {}
-      }
+    _disposePlayer() {
+      const a = this.playerEl;
+      this.playerEl = null;
+      if (!a) return;
+      try { a.pause(); } catch (e) {}
+      try { a.removeAttribute('src'); a.load(); } catch (e) {}
+      try { if (a.parentNode) a.parentNode.removeChild(a); } catch (e) {}
     },
     getSupportedMime() {
       if (typeof MediaRecorder === 'undefined') return null;
@@ -9980,12 +9975,9 @@ body.theme-chat .listen-sub-row.is-speaking {
     },
     clearRecording() {
       this.stopPlayback();
-      this.playFailed = false;
       this.lastDurationSec = 0;
-      this.discardPrimed();
+      this._disposePlayer();
       this.blob = null;
-      this.decodedBuffer = null;
-      this.decodePromise = null;
       if (this.blobUrl) {
         try { URL.revokeObjectURL(this.blobUrl); } catch (e) {}
         this.blobUrl = null;
@@ -9993,22 +9985,15 @@ body.theme-chat .listen-sub-row.is-speaking {
     },
     stopPlayback() {
       this.playingMine = false;
-      this.playSeq += 1;
-      const stopCb = this._stopCurrent;
-      this._stopCurrent = null;
-      if (this.sourceNode) {
-        try { this.sourceNode.onended = null; this.sourceNode.stop(); } catch (e) {}
-        this.sourceNode = null;
-      }
-      if (this.audioEl) {
+      this._primeToken += 1;
+      const a = this.playerEl;
+      if (a) {
         try {
-          this.audioEl.pause();
-          this.audioEl.currentTime = 0;
+          a.pause();
+          a.muted = false;
+          a.currentTime = 0;
         } catch (e) {}
-        this.audioEl = null;
       }
-      // A deliberate stop is not a playback failure.
-      if (stopCb) stopCb();
     },
     async start(onDone) {
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === 'undefined') {
@@ -10021,10 +10006,8 @@ body.theme-chat .listen-sub-row.is-speaking {
       try {
         this.aborted = false;
         this.resetUnavailable();
-        // Revokes the previous object URL, drops the previous decoded buffer and
-        // stops any playback (and its watchdog timers) of the previous take.
+        // Revokes the previous object URL and disposes the previous take's player.
         this.clearRecording();
-        this.resetAudioCtx();
         tts.stop();
         // Always open a fresh mic stream per take; it is stopped as soon as the
         // take ends so iOS can switch the audio session back to playback.
@@ -10067,14 +10050,11 @@ body.theme-chat .listen-sub-row.is-speaking {
           if (this.blobUrl) {
             try { URL.revokeObjectURL(this.blobUrl); } catch (e) {}
           }
-          this.discardPrimed();
+          this._disposePlayer();
           this.blob = blob;
-          this.decodedBuffer = null;
-          this.decodePromise = null;
-          this.playFailed = false;
           this.blobUrl = URL.createObjectURL(blob);
-          // Decode in the background so the next tap can play via WebAudio immediately.
-          this.ensureDecoded();
+          // Native controls element for this take; mounted on screen by render().
+          this.playerEl = this._createPlayer(this.blobUrl);
           if (onDone) onDone(true);
         };
         mr.start();
@@ -10147,151 +10127,6 @@ body.theme-chat .listen-sub-row.is-speaking {
         this.stream.getTracks().forEach(t => { try { t.stop(); } catch (e) {} });
         this.stream = null;
       }
-    },
-    // Resolves 'ok' | 'stopped' | 'fail'
-    _playBuffer(buf, seq) {
-      return new Promise(resolve => {
-        const ctx = this.audioCtx;
-        if (!ctx || !buf) return resolve('fail');
-        let settled = false;
-        let watchdog = null;
-        let safety = null;
-        let resumeTimer = null;
-        let src = null;
-        const fin = (r) => {
-          if (settled) return;
-          settled = true;
-          if (watchdog) { clearTimeout(watchdog); watchdog = null; }
-          if (safety) { clearTimeout(safety); safety = null; }
-          if (resumeTimer) { clearTimeout(resumeTimer); resumeTimer = null; }
-          if (src) { try { src.onended = null; } catch (e) {} }
-          if (this.sourceNode === src) this.sourceNode = null;
-          if (this._stopCurrent === stopCb) this._stopCurrent = null;
-          resolve(r);
-        };
-        const stopCb = () => fin('stopped');
-        this._stopCurrent = stopCb;
-        const start = () => {
-          if (settled) return;
-          if (seq !== this.playSeq) return fin('stopped');
-          // The context may have been replaced by a new take while resuming.
-          if (this.audioCtx !== ctx || ctx.state !== 'running') return fin('fail');
-          // Clear any timer left from a previous attempt before arming new ones.
-          if (watchdog) { clearTimeout(watchdog); watchdog = null; }
-          if (safety) { clearTimeout(safety); safety = null; }
-          try {
-            src = ctx.createBufferSource();
-            src.buffer = buf;
-            src.connect(ctx.destination);
-            src.onended = () => fin('ok');
-            this.sourceNode = src;
-            const t0 = ctx.currentTime;
-            src.start(0);
-            // iOS can report 'running' while the clock is frozen (audio session
-            // interrupted). If time does not advance, treat it as a real failure.
-            watchdog = setTimeout(() => {
-              if (!settled && ctx.currentTime <= t0) {
-                try { src.onended = null; src.stop(); } catch (e) {}
-                fin('fail');
-              }
-            }, 1200);
-            safety = setTimeout(() => fin('ok'), Math.ceil(buf.duration * 1000) + 2500);
-          } catch (e) {
-            fin('fail');
-          }
-        };
-        if (ctx.state === 'running') {
-          start();
-        } else {
-          // After TTS, Safari may leave the context 'interrupted'/'suspended'. It was
-          // unlocked by the tap, so resume() outside the gesture is permitted.
-          resumeTimer = setTimeout(() => { resumeTimer = null; start(); }, 1500);
-          try {
-            Promise.resolve(ctx.resume()).catch(() => {}).then(() => {
-              if (resumeTimer) { clearTimeout(resumeTimer); resumeTimer = null; start(); }
-            });
-          } catch (e) {
-            if (resumeTimer) { clearTimeout(resumeTimer); resumeTimer = null; }
-            start();
-          }
-        }
-      });
-    },
-    // Resolves 'ok' | 'stopped' | 'fail'
-    _playElement(seq) {
-      return new Promise(resolve => {
-        if (!this.blobUrl || seq !== this.playSeq) return resolve(seq !== this.playSeq ? 'stopped' : 'fail');
-        let audio;
-        if (this.primedEl && this.primedEl._srcUrl === this.blobUrl) {
-          audio = this.primedEl;
-          this.primedEl = null;
-        } else {
-          audio = new Audio(this.blobUrl);
-          audio.setAttribute('playsinline', '');
-        }
-        audio.muted = false;
-        try { audio.currentTime = 0; } catch (e) {}
-        this.audioEl = audio;
-        let settled = false;
-        const fin = (r) => {
-          if (settled) return;
-          settled = true;
-          audio.onended = null;
-          audio.onerror = null;
-          if (this.audioEl === audio) this.audioEl = null;
-          if (this._stopCurrent === stopCb) this._stopCurrent = null;
-          resolve(r);
-        };
-        const stopCb = () => fin('stopped');
-        this._stopCurrent = stopCb;
-        audio.onended = () => fin('ok');
-        audio.onerror = () => fin('fail');
-        try {
-          const p = audio.play();
-          if (p && typeof p.then === 'function') p.catch(() => fin('fail'));
-        } catch (e) {
-          fin('fail');
-        }
-      });
-    },
-    // Call directly from a tap handler: the synchronous part (unlock + prime) runs
-    // inside the gesture. Pass { prepared: true } when prepareGesture() was already
-    // called in the same tap (e.g. compare: TTS first, then this recording).
-    async playMine(opts) {
-      const prepared = Boolean(opts && opts.prepared);
-      if (!this.blobUrl) {
-        this.playFailed = true;
-        this.playingMine = false;
-        return false;
-      }
-      this.stopPlayback();
-      const seq = ++this.playSeq;
-      this.playingMine = true;
-      this.playFailed = false;
-      if (!prepared) {
-        this.unlockAudio();
-        this.primeFallback();
-      }
-      let result = 'fail';
-      const buf = await this.ensureDecoded();
-      if (seq !== this.playSeq) return true; // superseded by another play/stop
-      if (buf) result = await this._playBuffer(buf, seq);
-      if (result === 'fail' && seq === this.playSeq) result = await this._playElement(seq);
-      if (seq !== this.playSeq) return true;
-      this.playingMine = false;
-      if (result === 'fail') {
-        this.playFailed = true;
-        return false;
-      }
-      this.playFailed = false;
-      return true;
-    },
-    // Synchronous gesture-time preparation for deferred playback of the recording.
-    prepareGesture() {
-      this.playFailed = false;
-      this.unlockAudio();
-      this.primeFallback();
-      this.ensureDecoded();
     }
   };
   if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
@@ -10715,6 +10550,7 @@ body.theme-chat .listen-sub-row.is-speaking {
       shadowComparePhase: '',
       compareToken: 0,
       shadowPlayFailed: false,
+      shadowPlayerEmphasis: false,
       shadowSttText: '',
       shadowSttScore: null,
       shadowSttListening: false,
@@ -10789,6 +10625,7 @@ body.theme-chat .listen-sub-row.is-speaking {
       shadowComparePhase: '',
       compareToken: 0,
       shadowPlayFailed: false,
+      shadowPlayerEmphasis: false,
       shadowSttText: '',
       shadowSttScore: null,
       shadowSttListening: false,
@@ -10916,7 +10753,7 @@ body.theme-chat .listen-sub-row.is-speaking {
     const step = ui.loop.steps[ui.loop.stepIndex];
     stopAllMedia(step.id !== 'shadow');
     recorder.clearRecording();
-    ui.loop.shadowPlayFailed = false;
+    ui.loop.shadowPlayFailed = false; ui.loop.shadowPlayerEmphasis = false;
     const dayObj = DAYS.find(d => d.day === ui.loop.day);
     persistActiveSession();
 
@@ -13024,7 +12861,7 @@ body.theme-chat .listen-sub-row.is-speaking {
     const fast = isFastMode();
     const srsRec = state.srs[item.id];
     const isKnown = Boolean(srsRec && srsRec.skippedKnown);
-    const playFailed = Boolean(loop.shadowPlayFailed || recorder.playFailed);
+    const playFailed = Boolean(loop.shadowPlayFailed);
     const cardPct = Math.round(((loop.shadowIdx + 1) / chunks.length) * 100);
 
     return `
@@ -13105,16 +12942,16 @@ body.theme-chat .listen-sub-row.is-speaking {
           ${hasRec && !recorder.recording ? `
             <div class="col" style="gap:8px; width:100%;">
               ${loop.shadowComparePhase ? `<div class="pill badge-fast" style="margin:0 auto;">${esc(loop.shadowComparePhase)}</div>` : ''}
+              <div id="rec-player-slot" class="rec-player-slot"></div>
               <div class="row" style="gap:8px;">
-                <button class="btn btn-glass" data-action="play-mine">${recorder.playingMine ? '🔊 재생 중...' : '▶️ 내 녹음'}</button>
+                <button class="btn btn-glass" data-action="play-mine" data-rec-main="1">${recorder.playingMine ? '⏸ 내 녹음 정지' : '▶️ 내 녹음'}</button>
                 <button class="btn btn-accent-soft" data-action="compare-audio">🔄 원음→내 녹음 비교</button>
               </div>
               ${playFailed ? `
                 <div class="notice-box" style="text-align:left;">
-                  🔇 브라우저 정책으로 자동 재생이 제한되었거나 재생에 실패했어요.<br>
-                  아래 버튼을 직접 눌러 내 녹음을 들어보거나 다시 녹음해 주세요.
+                  🔇 브라우저가 내 녹음 재생을 막았어요.<br>
+                  위 플레이어의 ▶를 직접 눌러 들어보거나 다시 녹음해 주세요.
                   <div class="row" style="gap:8px; margin-top:8px;">
-                    <button class="btn btn-accent-soft btn-sm grow" data-action="play-mine">▶️ 내 녹음 직접 재생</button>
                     <button class="btn btn-ghost btn-sm" data-action="toggle-record">🎙️ 다시 녹음</button>
                   </div>
                 </div>
@@ -13770,6 +13607,8 @@ body.theme-chat .listen-sub-row.is-speaking {
     else if (ui.view === 'complete') html = renderComplete();
 
     app.innerHTML = renderTopBar() + html + renderBottomNav() + renderSettingsModal() + renderLevelUpModal() + renderEpisodeModal();
+    // Re-insert the persistent native <audio controls> player in the same task.
+    recorder.mountPlayer(Boolean(ui.loop && ui.loop.shadowPlayerEmphasis));
 
     const voiceSel = document.getElementById('voice-select');
     if (voiceSel) {
@@ -14448,7 +14287,7 @@ body.theme-chat .listen-sub-row.is-speaking {
           recorder.stop();
           render();
         } else {
-          ui.loop.shadowPlayFailed = false;
+          ui.loop.shadowPlayFailed = false; ui.loop.shadowPlayerEmphasis = false;
           const ok = await recorder.start(() => {
             if (ui.loop) {
               const dayObj = DAYS.find(d => d.day === ui.loop.day);
@@ -14467,17 +14306,28 @@ body.theme-chat .listen-sub-row.is-speaking {
       }
       case 'play-mine': {
         if (!ui.loop) return;
-        ui.loop.shadowPlayFailed = false;
-        const playPromise = recorder.playMine(); // sync part unlocks audio inside this tap
-        render();
-        const ok = await playPromise;
-        if (!ok) {
-          ui.loop.shadowPlayFailed = true;
-          showToast('재생에 실패했어요. 아래 "▶️ 내 녹음 직접 재생" 버튼을 눌러주세요.', 'warn');
-        } else {
-          ui.loop.shadowPlayFailed = false;
+        // Helper button for the on-screen <audio controls>: toggles that same element.
+        if (recorder.playingMine) {
+          recorder.stopPlayback();
+          recorder.syncPlayButtons();
+          break;
         }
-        render();
+        ui.loop.compareToken = (ui.loop.compareToken || 0) + 1; // cancel a pending compare
+        ui.loop.shadowComparePhase = '';
+        tts.stop();
+        const hadNotice = ui.loop.shadowPlayFailed || ui.loop.shadowPlayerEmphasis;
+        ui.loop.shadowPlayerEmphasis = false;
+        ui.loop.shadowPlayFailed = false;
+        // play() is called synchronously inside this tap (first await is inside playElement).
+        const result = await recorder.playElement();
+        if (!ui.loop) break;
+        if (result === 'rejected') {
+          // The only path that shows the failure notice: a real play() rejection.
+          ui.loop.shadowPlayFailed = true;
+          render();
+        } else if (hadNotice) {
+          render();
+        }
         break;
       }
       case 'compare-audio': {
@@ -14486,30 +14336,41 @@ body.theme-chat .listen-sub-row.is-speaking {
         const startIdx = ui.loop.shadowIdx;
         const item = resolveChunk(dayObj.chunks[startIdx]);
         const myToken = ++ui.loop.compareToken;
-        // Same gesture chain: unlock WebAudio (resume + silent buffer), prime the
-        // HTMLAudio fallback and start decoding NOW, before the first await.
-        // The recording is then played from the already-unlocked context after TTS.
+        const isCurrent = () => ui.view === 'loop' && ui.loop && ui.loop.compareToken === myToken && ui.loop.shadowIdx === startIdx;
+        // Inside the tap, before any await: stop the player and silently prime it
+        // so iOS may allow play() after the TTS finishes.
         recorder.stopPlayback();
-        recorder.prepareGesture();
+        recorder.primeInGesture();
         ui.loop.shadowPlayFailed = false;
+        ui.loop.shadowPlayerEmphasis = false;
         ui.loop.shadowComparePhase = '1/2 원음 재생 중...';
         render();
         await tts.speak(item.es);
         await new Promise(r => setTimeout(r, 350));
-        if (ui.view !== 'loop' || !ui.loop || ui.loop.compareToken !== myToken || ui.loop.shadowIdx !== startIdx || !recorder.blobUrl) {
-          return;
-        }
-        ui.loop.shadowComparePhase = '2/2 내 녹음 재생 중...';
-        render();
-        const played = await recorder.playMine({ prepared: true });
-        if (ui.view === 'loop' && ui.loop && ui.loop.compareToken === myToken && ui.loop.shadowIdx === startIdx) {
+        if (!isCurrent() || !recorder.blobUrl) return;
+        const player = recorder.playerEl;
+        const result = await recorder.playElement();
+        if (!isCurrent()) break;
+        if (result === 'ok' && player && recorder.playerEl === player) {
+          ui.loop.shadowComparePhase = '2/2 내 녹음 재생 중...';
+          render();
+          let cleared = false;
+          const clearPhase = () => {
+            if (cleared) return;
+            cleared = true;
+            player.removeEventListener('ended', clearPhase);
+            player.removeEventListener('pause', clearPhase);
+            if (isCurrent() && ui.loop.shadowComparePhase) {
+              ui.loop.shadowComparePhase = '';
+              render();
+            }
+          };
+          player.addEventListener('ended', clearPhase);
+          player.addEventListener('pause', clearPhase);
+        } else {
+          // No notice box here: quietly highlight the on-screen player instead.
           ui.loop.shadowComparePhase = '';
-          if (!played) {
-            ui.loop.shadowPlayFailed = true;
-            showToast('내 녹음을 재생하지 못했어요. "▶️ 내 녹음 직접 재생" 버튼을 눌러 들어보세요.', 'warn');
-          } else {
-            ui.loop.shadowPlayFailed = false;
-          }
+          ui.loop.shadowPlayerEmphasis = result === 'rejected';
           render();
         }
         break;
@@ -14528,7 +14389,7 @@ body.theme-chat .listen-sub-row.is-speaking {
         showToast('✓ 잘하셨어요! 다음 문장으로 넘어가 볼까요?', 'good');
         if (ui.loop.shadowIdx + 1 < dayObj.chunks.length) {
           recorder.clearRecording();
-          ui.loop.shadowPlayFailed = false;
+          ui.loop.shadowPlayFailed = false; ui.loop.shadowPlayerEmphasis = false;
           ui.loop.shadowIdx += 1;
           ui.loop.shadowSttText = '';
           ui.loop.shadowSttScore = null;
@@ -14550,7 +14411,7 @@ body.theme-chat .listen-sub-row.is-speaking {
         }
         stopAllMedia(false);
         recorder.clearRecording();
-        ui.loop.shadowPlayFailed = false;
+        ui.loop.shadowPlayFailed = false; ui.loop.shadowPlayerEmphasis = false;
         recordSrs(ch.id, 'known');
         if (!ui.loop.skippedIds.includes(ch.id)) {
           ui.loop.skippedIds.push(ch.id);
@@ -14571,7 +14432,7 @@ body.theme-chat .listen-sub-row.is-speaking {
         if (ui.loop && ui.loop.shadowIdx > 0) {
           stopAllMedia(false);
           recorder.clearRecording();
-          ui.loop.shadowPlayFailed = false;
+          ui.loop.shadowPlayFailed = false; ui.loop.shadowPlayerEmphasis = false;
           ui.loop.shadowIdx -= 1;
           ui.loop.shadowSttText = '';
           ui.loop.shadowSttScore = null;
@@ -14586,7 +14447,7 @@ body.theme-chat .listen-sub-row.is-speaking {
         if (ui.loop.shadowIdx + 1 < dayObj.chunks.length) {
           stopAllMedia(false);
           recorder.clearRecording();
-          ui.loop.shadowPlayFailed = false;
+          ui.loop.shadowPlayFailed = false; ui.loop.shadowPlayerEmphasis = false;
           ui.loop.shadowIdx += 1;
           ui.loop.shadowSttText = '';
           ui.loop.shadowSttScore = null;
