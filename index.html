@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Hola 스페인어">
-<title>Hola! 스페인어 7일 회화</title>
+<title>Hola! 스페인어 14일 회화</title>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ff5f6d'/%3E%3Cstop offset='55%25' stop-color='%23ff8c42'/%3E%3Cstop offset='100%25' stop-color='%23ffc371'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='116' fill='%230b0d14'/%3E%3Crect x='24' y='24' width='464' height='464' rx='98' fill='url(%23g)'/%3E%3Cpath d='M126 164c0-32 26-58 58-58h144c32 0 58 26 58 58v122c0 32-26 58-58 58H216l-66 52c-9 7-22 1-22-11v-41h-2V164z' fill='%230b0d14' fill-opacity='0.88'/%3E%3Ctext x='256' y='248' text-anchor='middle' font-family='-apple-system,BlinkMacSystemFont,sans-serif' font-size='94' font-weight='800' fill='%23ffffff'%3E%C2%A1Hola!%3C/text%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ff5f6d'/%3E%3Cstop offset='55%25' stop-color='%23ff8c42'/%3E%3Cstop offset='100%25' stop-color='%23ffc371'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='116' fill='%230b0d14'/%3E%3Crect x='24' y='24' width='464' height='464' rx='98' fill='url(%23g)'/%3E%3Cpath d='M126 164c0-32 26-58 58-58h144c32 0 58 26 58 58v122c0 32-26 58-58 58H216l-66 52c-9 7-22 1-22-11v-41h-2V164z' fill='%230b0d14' fill-opacity='0.88'/%3E%3Ctext x='256' y='248' text-anchor='middle' font-family='-apple-system,BlinkMacSystemFont,sans-serif' font-size='94' font-weight='800' fill='%23ffffff'%3E%C2%A1Hola!%3C/text%3E%3C/svg%3E">
@@ -2054,7 +2054,7 @@ body.theme-chat .listen-sub-row.is-speaking {
   };
 
   // =========================================================================
-  // 7-DAY ORIGINAL PENINSULAR SPANISH CURRICULUM (94 core chunks: 80 A1 + 14 A2-preview, + 7 street + 7 regional tips)
+  // 14-DAY ORIGINAL PENINSULAR SPANISH CURRICULUM (184 core chunks: 142 A1 + 28 A2-preview + 14 B1-chunk, + 14 street + 14 regional tips)
   // Every expression includes: level, situation, safety, verified:true
   // =========================================================================
   const DAYS = [
@@ -2987,10 +2987,997 @@ body.theme-chat .listen-sub-row.is-speaking {
         safety: 'safe',
         verified: true
       }
+    },
+
+    {
+      day: 8,
+      id: 'day8',
+      situation: 'hotel',
+      icon: '🏨',
+      title: '호텔 체크인',
+      subtitle: '예약 확인·객실 요청·조식 시간 묻기',
+      canDo: '스페인 호텔 프런트에서 예약을 확인하고 객실 조건과 조식·와이파이를 자연스럽게 물어볼 수 있어요',
+      storyRomance: '마드리드 근교 1박 여행! {nameKo}와 아늑한 부티크 호텔에 도착해 체크인을 진행하는 순간.',
+      storyChat: '2주차 시작! {nameKo}가 추천해 준 마드리드 호텔에서 직접 체크인을 해봐요.',
+      listening: {
+        chat: [
+          { es: '¡Por fin llegamos al hotel! La recepción es muy bonita y tranquila.', ko: '드디어 호텔에 도착했네! 프런트가 정말 예쁘고 조용하다.' },
+          { es: 'Ten a mano tu pasaporte para hacer el registro sin prisa.', ko: '서두르지 않고 체크인할 수 있게 여권을 손에 꺼내 둬.' },
+          { es: 'Pregunta en qué planta está tu habitación y a qué hora sirven el desayuno.', ko: '방이 몇 층인지랑 조식을 몇 시에 제공하는지 물어봐.' },
+          { es: 'Yo te espero aquí con las maletas, ¡te va a salir genial!', ko: '난 여기서 캐리어 지키고 있을게, 진짜 잘 해낼 거야!' }
+        ],
+        romance: [
+          { es: '¡Qué hotel tan acogedor hemos elegido! Me encanta la entrada.', ko: '우리 정말 아늑한 호텔 잘 골랐다! 입구부터 너무 마음에 들어.' },
+          { es: 'Prepara el pasaporte mientras yo miro el horario del desayuno en el cartel.', ko: '내가 안내판에서 조식 시간 보는 동안 여권 꺼내 둬.' },
+          { es: 'Si quieres, pide una habitación tranquila que dé al patio para dormir tranquilos.', ko: '원하면 편하게 푹 잘 수 있게 안뜰 쪽으로 난 조용한 방으로 부탁해 봐.' },
+          { es: 'Aquí estoy contigo, pregúntale también la clave del wifi.', ko: '내가 옆에 있을게, 와이파이 비밀번호도 같이 물어봐 줘.' }
+        ],
+        question: '방금 음성 메시지에서 호텔 체크인에 대해 상대가 말한 내용으로 맞는 것은?',
+        options: [
+          { text: '여권을 준비하고 객실(층수 또는 안뜰 쪽 방)과 조식·와이파이 등 체크인 정보를 확인한다', correct: true, feedback: '정확해요! 여권(pasaporte), 객실(habitación), 조식(desayuno) 등 체크인 필수 내용을 잘 들었어요.' },
+          { text: '호텔 근처 약국 위치와 버스 요금을 먼저 물어본다', correct: false, feedback: '다시 들어보세요! 호텔 체크인(pasaporte, habitación, desayuno) 이야기였어요.' },
+          { text: '체크아웃을 내일 새벽으로 당겨 달라고 요청한다', correct: false, feedback: '막 호텔에 도착해 체크인(registro)을 준비하는 상황이에요!' }
+        ],
+        byConcept: {
+          chat: {
+            question: '상대가 프런트에서 확인해 보라고 말한 두 가지는?',
+            options: [
+              { text: '방이 몇 층인지와 조식 시간', correct: true, feedback: '정확해요! "en qué planta está tu habitación"과 "a qué hora sirven el desayuno"를 정확히 캐치했어요.' },
+              { text: '수영장 위치와 주차 요금', correct: false, feedback: '층수(planta)와 조식(desayuno)을 물어보라고 했어요!' },
+              { text: '택시 예약 방법과 기차 시간표', correct: false, feedback: '호텔 체크인 필수 정보(방 층수·조식 시간)를 확인하는 대화였어요.' }
+            ]
+          },
+          romance: {
+            question: '상대가 추천한 객실 조건과 함께 물어보라고 한 것은?',
+            options: [
+              { text: '안뜰 쪽으로 난 조용한 방과 와이파이 비밀번호', correct: true, feedback: '정확해요! "que dé al patio"와 "la clave del wifi"를 완벽히 알아들었어요.' },
+              { text: '큰길 쪽 방과 수영장 수건', correct: false, feedback: '안뜰 쪽으로 난 조용한 방(que dé al patio)과 와이파이 비밀번호(clave del wifi)를 말했어요!' },
+              { text: '저녁 식사 예약과 짐 보관료', correct: false, feedback: '여권을 준비하고 방 전망과 와이파이를 물어보자고 했어요!' }
+            ]
+          }
+        }
+      },
+      chunks: [
+        { id: 'd8_01', es: 'Buenas tardes, tengo una reserva a mi nombre.', ko: '안녕하세요, 제 이름으로 예약했어요.', cue: '호텔 프런트에서 제 이름으로 예약이 되어 있다고 말해보세요', note: 'a nombre de + 이름(예: a nombre de Kim)으로도 바로 바꿔 쓸 수 있어요.', filler: null, ustedTip: '호텔 프런트에서는 기본으로 정중한 인사(Buenas tardes)를 써요.', level: 'A1', situation: 'hotel', safety: 'safe', verified: true },
+        { id: 'd8_02', es: 'Aquí tiene mi pasaporte.', ko: '여기 제 여권입니다.', cue: '직원이 신분증을 요청할 때 여권을 건네며 말해보세요', note: '존댓말 usted 형태 "Aquí tiene..."는 여권·카드·영수증을 건넬 때 만능이에요.', filler: null, ustedTip: '친한 사이에서는 "Aquí tienes..."라고 해요.', level: 'A1', situation: 'hotel', safety: 'safe', verified: true },
+        { id: 'd8_03', es: '¿En qué planta está mi habitación?', ko: '제 방은 몇 층에 있나요?', cue: '배정받은 객실이 몇 층인지 물어보세요', note: '스페인 본토에서는 건물 층수를 "la planta"라고 불러요(0층은 planta baja).', filler: null, level: 'A1', situation: 'hotel', safety: 'safe', verified: true },
+        { id: 'd8_04', es: '¿Dónde está el ascensor, por favor?', ko: '엘리베이터가 어디에 있나요?', cue: '짐을 들고 올라갈 엘리베이터 위치를 물어보세요', note: 'el ascensor = 엘리베이터. 스페인 본토 표준어예요.', filler: null, level: 'A1', situation: 'hotel', safety: 'safe', verified: true },
+        { id: 'd8_05', es: '¿A qué hora es el desayuno?', ko: '조식은 몇 시에 하나요?', cue: '호텔 아침 식사 시간을 물어보세요', note: '"¿A qué hora es...?"는 조식·체크아웃·투어 시간 모두에 통하는 핵심 패턴!', filler: null, level: 'A1', situation: 'hotel', safety: 'safe', verified: true },
+        { id: 'd8_06', es: '¿Cuál es la clave del wifi?', ko: '와이파이 비밀번호가 뭐예요?', cue: '프런트에 호텔 와이파이 비밀번호를 물어보세요', note: '스페인에서는 비밀번호로 "la clave"나 "la contraseña" 둘 다 흔히 써요. wifi는 "위피"로 발음해요!', filler: null, level: 'A1', situation: 'hotel', safety: 'safe', verified: true },
+        { id: 'd8_07', es: 'Perdone, ¿me puede dar otra toalla?', ko: '실례지만 수건 하나 더 주실 수 있나요?', cue: '수건을 한 장 더 받을 수 있는지 정중하게 요청하세요', note: 'Perdone + ¿me puede dar...? 조합은 호텔·식당 어디서나 공손하고 자연스러워요.', filler: null, ustedTip: '반말은 "Perdona, ¿me puedes dar otra toalla?"예요.', level: 'A1', situation: 'hotel', safety: 'safe', verified: true },
+        { id: 'd8_08', es: '¿Puedo dejar las maletas aquí hasta la tarde?', ko: '오후까지 여기에 짐을 맡겨둘 수 있나요?', cue: '체크인 전이나 체크아웃 후 오후까지 짐을 맡길 수 있는지 물어보세요', note: 'dejar las maletas = 캐리어를 맡기다/두다. 여행 필수 생존 문장!', filler: null, level: 'A1', situation: 'hotel', safety: 'safe', verified: true },
+        { id: 'd8_09', es: 'Vale, muchas gracias por todo.', ko: '알겠습니다, 모든 안내 정말 감사합니다.', cue: '안내를 잘 들었다고 정중하게 마무리 인사를 하세요', note: '추임새 "Vale" 뒤에 정중한 감사 인사를 붙이면 스페인 현지 리듬이 딱 맞아요.', filler: 'vale', level: 'A1', situation: 'hotel', safety: 'safe', verified: true },
+        { id: 'd8_a2_01', es: 'Reservé una habitación tranquila que da al patio.', ko: '안뜰 쪽으로 난 조용한 방으로 예약했어요.', cue: '[A2 미리보기] 안뜰 쪽으로 난 조용한 방을 예약했다고 과거형으로 말해보세요', note: '단순과거 1인칭 "Reservé(예약했다)" + "que da al patio(안뜰 쪽으로 난)"는 스페인 숙소에서 조용한 방을 말할 때 쓰는 실전 핵심!', filler: null, level: 'A2-preview', situation: 'hotel', safety: 'safe', verified: true },
+        { id: 'd8_a2_02', es: 'El aire acondicionado no funciona bien en mi habitación.', ko: '제 방 에어컨이 잘 안 돼요.', cue: '[A2 미리보기] 객실 에어컨이 제대로 작동하지 않는다고 알려주세요', note: '"no funciona bien(잘 작동하지 않는다)"은 에어컨·열쇠·와이파이 문제 신고 만능 패턴!', filler: null, level: 'A2-preview', situation: 'hotel', safety: 'safe', verified: true },
+        { id: 'd8_b1_01', es: '¿Sería posible cambiar de habitación si hubiera una libre?', ko: '빈방이 있다면 방을 바꿀 수 있을까요?', cue: '[고급 B1] 빈방이 있다면 객실 변경이 가능한지 아주 정중하게 물어보세요', note: 'B1 정중 요청 "Sería posible + 동사원형"과 가정 "si hubiera(~가 있다면)" 덩어리!', filler: null, level: 'B1-chunk', situation: 'hotel', safety: 'safe', verified: true }
+      ],
+      roleplay: {
+        turns: [
+          {
+            partnerChat: 'Buenas tardes, bienvenido al hotel. ¿Tiene reserva con nosotros?',
+            partnerRomance: 'Buenas tardes, bienvenidos. ¿Tienen una reserva para esta noche?',
+            hintKo: '호텔 직원이 예약 여부를 물어봤어요. 예약 확인과 여권을 건네보세요.',
+            options: [
+              { es: 'Buenas tardes, tengo una reserva a mi nombre. Aquí tiene mi pasaporte.', ko: '안녕하세요, 제 이름으로 예약했어요. 여기 제 여권입니다.', correct: true, branch: 'passport' },
+              { es: 'Sí, reservé una habitación tranquila que da al patio.', ko: '네, 안뜰 쪽으로 난 조용한 방으로 예약했어요.', correct: true, branch: 'patio' },
+              { es: '¿Me pones un café con leche, por favor?', ko: '카페 콘 레체 한 잔 주실래요?', correct: false, reason: '호텔 프런트 체크인 상황이에요! 예약 확인이나 여권 표현을 골라보세요.' }
+            ]
+          },
+          {
+            partnerByBranch: {
+              passport: 'Perfecto, todo está en orden. Su habitación es la 304. ¿Necesita alguna información más?',
+              patio: '¡Claro, aquí la tengo! Le he asignado una habitación muy tranquila que da al patio. ¿Alguna pregunta?'
+            },
+            hintKo: '방 배정이 끝났어요! 몇 층인지, 조식 시간이나 와이파이 비밀번호를 물어보세요.',
+            options: [
+              { es: '¿En qué planta está mi habitación y dónde está el ascensor?', ko: '제 방은 몇 층에 있고 엘리베이터는 어디에 있나요?', correct: true, branch: 'floor' },
+              { es: '¿A qué hora es el desayuno y cuál es la clave del wifi?', ko: '조식은 몇 시고 와이파이 비밀번호가 뭐예요?', correct: true, branch: 'breakfast' },
+              { es: 'Me duele mucho la garganta.', ko: '목이 많이 아파요.', correct: false, reason: '체크인 중 필요한 호텔 정보(층수·조식·와이파이)를 물어보세요!' }
+            ]
+          },
+          {
+            partnerByBranch: {
+              floor: 'Está en la tercera planta y el ascensor queda justo a la derecha. El desayuno es de siete a diez.',
+              breakfast: 'El desayuno es de siete a diez en la planta baja, y la clave del wifi está escrita en la tarjeta.'
+            },
+            hintKo: '친절한 안내에 감사 인사를 하거나 수건·짐 보관을 부탁하며 마무리해 보세요.',
+            options: [
+              { es: 'Vale, muchas gracias por todo. ¿Me puede dar otra toalla más tarde?', ko: '알겠습니다, 감사합니다. 나중에 수건 하나 더 주실 수 있나요?', correct: true, branch: 'end' },
+              { es: 'Vale, perfecto. ¿Puedo dejar las maletas aquí hasta la tarde mañana?', ko: '좋아요, 완벽해요. 내일 오후까지 여기에 짐을 맡겨둘 수 있나요?', correct: true, branch: 'end' },
+              { es: '¿Cuántas paradas faltan?', ko: '몇 정거장 남았나요?', correct: false, reason: '호텔 프런트 안내를 마무리하는 상황이에요! 감사나 추가 요청으로 답해 보세요.' }
+            ]
+          }
+        ],
+        surpriseTurn: {
+          titleKo: '돌발 상황! 객실 에어컨이 잘 안 나오면 어떻게 말할까요?',
+          partnerChat: 'Por cierto, si nota cualquier problema en la habitación, avísenos en recepción. ¿Cómo nos lo diría si el aire acondicionado no funcionara bien?',
+          partnerRomance: '¡Oye, justo al entrar veo que el aire acondicionado hace un ruido raro! Vamos a avisar en recepción, ¿qué les decimos?',
+          hintKo: '방 에어컨이 잘 안 된다거나, 빈방이 있으면 바꿀 수 있는지 정중하게 말해 보세요!',
+          options: [
+            { es: 'Perdone, el aire acondicionado no funciona bien en mi habitación.', ko: '실례지만 제 방 에어컨이 잘 안 돼요.', correct: true, branch: 'surprise_ok' },
+            { es: '¿Sería posible cambiar de habitación si hubiera una libre?', ko: '빈방이 있다면 방을 바꿀 수 있을까요?', correct: true, branch: 'surprise_ok' },
+            { es: 'Quiero recargar la tarjeta de transporte.', ko: '교통카드를 충전하고 싶어요.', correct: false, reason: '객실 에어컨 문제를 프런트에 정중하게 알리는 표현을 골라보세요!' }
+          ]
+        },
+        closingChat: '¡Registro superado como un experto! Qué habitación tan cómoda nos ha tocado.',
+        closingRomance: '¡Qué bien lo has hecho en recepción! Ahora a dejar las maletas y disfrutar de la tarde juntos.'
+      },
+      street: {
+        id: 'st_08',
+        es: '¡Qué pasada!',
+        ko: '대박이다! / 진짜 끝내준다!',
+        exampleEs: '— Mira las vistas desde la terraza del hotel. — ¡Qué pasada!',
+        exampleKo: '— 호텔 테라스에서 보이는 전망 좀 봐. — 와, 진짜 끝내준다!',
+        when: '호텔 전망, 음식, 건물 등이 기대 이상으로 엄청 멋질 때 스페인 사람들이 입에 달고 사는 감탄사예요.',
+        caution: '친한 사이나 캐주얼한 여행 대화에서 완벽하지만, 격식 있는 자리에서는 "¡Qué maravilla!"가 더 단정해요.',
+        level: 'A1',
+        situation: 'hotel',
+        safety: 'friends',
+        verified: true
+      },
+      regionalTip: {
+        id: 'rt_08',
+        title: '호텔·층수: habitación / ascensor / planta baja',
+        spain: 'la habitación · el ascensor · la planta baja (0층)',
+        latam: 'el cuarto · el elevador · el primer piso (1층)',
+        speakEs: 'Mi habitación está en la segunda planta, junto al ascensor.',
+        tip: '스페인 본토 호텔에서는 로비층을 "planta baja(0층)"라고 하고, 우리 기준 2층을 "primera planta(1층)"라고 불러요. 엘리베이터는 "ascensor", 객실은 "habitación"을 주로 씁니다.',
+        caution: '엘리베이터 버튼에서 PB 또는 0이 로비(1층)예요! 층수 셀 때 하나씩 차이가 나니 헷갈리지 마세요.',
+        level: 'A2-preview',
+        situation: 'hotel',
+        safety: 'safe',
+        verified: true
+      }
+    },
+
+    {
+      day: 9,
+      id: 'day9',
+      situation: 'transit',
+      icon: '🚇',
+      title: '교통·지하철',
+      subtitle: '교통카드 충전·노선·환승·하차역 묻기',
+      canDo: '마드리드 지하철과 버스에서 표를 사고 환승 노선과 내릴 역을 현지인에게 물어볼 수 있어요',
+      storyRomance: '{nameKo}와 마드리드 지하철을 타고 시내 데이트 장소로 이동하는 활기찬 오후.',
+      storyChat: '{nameKo}와 함께 마드리드 지하철(Metro)과 시내버스를 정복해 봐요.',
+      listening: {
+        chat: [
+          { es: 'Vamos a coger el metro aquí para llegar más rápido al centro.', ko: '시내에 더 빨리 가려면 여기서 지하철을 타자.' },
+          { es: 'Primero recargamos la tarjeta de transporte en aquella máquina roja.', ko: '먼저 저 빨간 기계에서 교통카드를 충전하자.' },
+          { es: 'Tenemos que coger la línea uno y hacer transbordo en la estación de Sol.', ko: '1호선을 타고 솔 역에서 환승해야 해.' },
+          { es: 'No te preocupes, solo faltan cuatro paradas y el andén está muy bien indicado.', ko: '걱정 마, 딱 네 정거장만 가면 되고 승강장 표시도 아주 잘 되어 있어.' }
+        ],
+        romance: [
+          { es: 'Hoy dejamos el paseo para luego y cogemos el metro juntos hasta el centro.', ko: '산책은 이따 하고 오늘은 같이 지하철 타고 시내까지 가자.' },
+          { es: 'A ver, primero recargamos tu tarjeta de transporte en la máquina.', ko: '어디 보자, 먼저 기계에서 네 교통카드부터 충전하자.' },
+          { es: 'Cogemos la línea uno y hacemos transbordo en Sol, es facilísimo.', ko: '1호선 타고 솔 역에서 갈아타면 돼, 완전 쉬워.' },
+          { es: 'En cuatro paradas llegamos y vamos directos a tomar un café.', ko: '네 정거장이면 도착이니까 바로 커피 마시러 가자.' }
+        ],
+        question: '방금 음성 메시지에서 두 사람이 환승하기로 한 역과 남은 정거장 수는?',
+        options: [
+          { text: '솔(Sol) 역에서 환승, 4정거장 남음', correct: true, feedback: '정확해요! "transbordo en Sol"과 "cuatro paradas"를 완벽히 들었어요.' },
+          { text: '아토차 역에서 환승, 10정거장 남음', correct: false, feedback: '다시 들어보세요! 솔(Sol) 역에서 환승하고 4정거장(cuatro paradas)이라고 했어요.' },
+          { text: '버스로 갈아타서 공항으로 이동', correct: false, feedback: '지하철 1호선(línea uno)을 타고 시내(el centro)로 가는 길이에요.' }
+        ],
+        byConcept: {
+          chat: {
+            question: '지하철을 타기 전에 먼저 하기로 한 일과 환승역은?',
+            options: [
+              { text: '빨간 기계에서 교통카드 충전 후 솔(Sol) 역에서 환승', correct: true, feedback: '빙고! "recargamos la tarjeta"와 "transbordo en la estación de Sol"을 잘 잡았어요.' },
+              { text: '창구에서 기차표 예매 후 2호선으로 이동', correct: false, feedback: '기계에서 교통카드를 충전하고 1호선을 탄 뒤 솔 역에서 환승해요!' },
+              { text: '택시를 타고 아토차 역으로 이동', correct: false, feedback: '시내로 빨리 가기 위해 지하철(metro)을 타자고 했어요.' }
+            ]
+          },
+          romance: {
+            question: '지하철을 타고 도착한 뒤 바로 무엇을 하기로 했나요?',
+            options: [
+              { text: '4정거장 이동해 시내에 도착한 뒤 바로 커피를 마시러 가기로 했다', correct: true, feedback: '정확해요! "cuatro paradas"와 "directos a tomar un café"를 잘 들었어요.' },
+              { text: '공항으로 가서 짐을 찾기로 했다', correct: false, feedback: '솔 역에서 환승해 시내에 도착해서 커피를 마시러 가자고 했어요!' },
+              { text: '호텔로 돌아가서 쉬기로 했다', correct: false, feedback: '시내(el centro)로 가서 커피를 마시는 데이트 코스예요.' }
+            ]
+          }
+        }
+      },
+      chunks: [
+        { id: 'd9_01', es: '¿Dónde puedo comprar un billete de metro?', ko: '지하철 표는 어디서 살 수 있나요?', cue: '역 안에서 지하철 표를 사는 곳을 물어보세요', note: '스페인 본토에서는 기차·지하철·버스 표를 모두 "el billete"라고 해요.', filler: null, level: 'A1', situation: 'transit', safety: 'safe', verified: true },
+        { id: 'd9_02', es: 'Quiero recargar la tarjeta de transporte.', ko: '교통카드를 충전하고 싶어요.', cue: '마드리드 교통카드를 충전하고 싶다고 말해보세요', note: 'recargar = 충전하다(교통카드·휴대폰 데이터 모두에 써요!).', filler: null, level: 'A1', situation: 'transit', safety: 'safe', verified: true },
+        { id: 'd9_03', es: '¿Qué línea va hacia el centro?', ko: '시내로 가는 노선이 몇 호선이에요?', cue: '시내 방향으로 가는 지하철 노선을 물어보세요', note: 'hacia ~ = ~ 방향으로. 마드리드 지하철은 색상과 번호(línea 1, 2...)로 구분해요.', filler: null, level: 'A1', situation: 'transit', safety: 'safe', verified: true },
+        { id: 'd9_04', es: '¿Tengo que hacer transbordo en Sol?', ko: '솔 역에서 환승해야 하나요?', cue: '솔 역에서 갈아타야 하는지 확인해 보세요', note: 'hacer transbordo = 환승하다. 지하철·버스 이동 시 필수 덩어리!', filler: null, level: 'A1', situation: 'transit', safety: 'safe', verified: true },
+        { id: 'd9_05', es: '¿Dónde está el andén de la línea dos?', ko: '2호선 승강장이 어디예요?', cue: '2호선 타는 승강장(플랫폼)이 어디인지 물어보세요', note: 'el andén = 지하철·기차 승강장(플랫폼). 안내 방송에서도 자주 들려요.', filler: null, level: 'A1', situation: 'transit', safety: 'safe', verified: true },
+        { id: 'd9_06', es: '¿Cuántas paradas faltan para llegar?', ko: '도착하려면 몇 정거장 남았나요?', cue: '목적지까지 몇 정거장 남았는지 물어보세요', note: 'la parada = 정거장/정류장. faltar = (시간·거리·정거장이) 남다.', filler: null, level: 'A1', situation: 'transit', safety: 'safe', verified: true },
+        { id: 'd9_07', es: 'Perdone, ¿se baja en la próxima?', ko: '실례합니다, 다음 역에서 내리세요?', cue: '붐비는 지하철에서 앞에 선 사람에게 다음 역에서 내리는지 정중하게 물어보세요', note: '스페인 지하철에서 모르는 승객에게 내리기 전 꼭 쓰는 실전 정중 표현! 재귀동사 bajarse(하차하다)를 써요.', filler: null, ustedTip: '또래나 편한 사이에서는 "Perdona, ¿te bajas en la próxima?"라고 해요.', level: 'A1', situation: 'transit', safety: 'safe', verified: true },
+        { id: 'd9_08', es: 'A ver, este autobús pasa por la estación de Atocha.', ko: '어디 보자, 이 버스는 아토차 역을 지나가네.', cue: '노선도를 보며 이 버스가 아토차 역을 지나는지 확인해 보세요', note: 'pasar por ~ = ~를 경유하다/지나가다. 버스 정류장에서 아주 유용해요.', filler: 'a ver', level: 'A1', situation: 'transit', safety: 'safe', verified: true },
+        { id: 'd9_09', es: '¡Venga, corre, que viene el tren!', ko: '어서, 뛰어, 열차가 오고 있어!', cue: '승강장에 열차가 들어오는 걸 보고 친구에게 빨리 뛰자고 외쳐 보세요', note: '스페인 본토에서 "que + 이유"는 "~하니까!"라는 뜻으로 말끝에 자연스럽게 붙여요.', filler: 'venga', level: 'A1', situation: 'transit', safety: 'friends', verified: true },
+        { id: 'd9_a2_01', es: 'Esta mañana he cogido el metro y ha llegado puntual.', ko: '오늘 아침에 지하철을 탔는데 제시간에 왔어요.', cue: '[A2 미리보기] 오늘 아침에 지하철을 탔고 정시에 도착했다고 현재완료로 말해보세요', note: '스페인 본토에서는 오늘 일어난 일을 "he cogido / ha llegado" 현재완료로 말해요!', filler: null, level: 'A2-preview', situation: 'transit', safety: 'safe', verified: true },
+        { id: 'd9_a2_02', es: 'Si perdemos este autobús, el siguiente pasa dentro de quince minutos.', ko: '이 버스를 놓치면 다음 버스는 15분 뒤에 와요.', cue: '[A2 미리보기] 이 버스를 놓치면 다음 버스가 15분 뒤에 온다고 말해보세요', note: 'perder el autobús(버스를 놓치다) + pasar dentro de ~(~ 뒤에 오다/지나가다) 필수 A2 조합!', filler: null, level: 'A2-preview', situation: 'transit', safety: 'safe', verified: true },
+        { id: 'd9_b1_01', es: 'Aunque haya algo de tráfico, prefiero ir en metro para no llegar tarde.', ko: '차가 좀 막혀도 늦지 않으려고 지하철 타는 게 나아요.', cue: '[고급 B1] 교통 상황과 상관없이 늦지 않게 지하철로 가겠다고 말해보세요', note: 'B1 양보 접속법 "Aunque haya..."(~가 있더라도)와 "para no llegar tarde"(늦지 않기 위해)!', filler: null, level: 'B1-chunk', situation: 'transit', safety: 'safe', verified: true }
+      ],
+      roleplay: {
+        turns: [
+          {
+            partnerChat: 'Ya estamos en la entrada del metro. ¿Tienes billete o recargamos primero?',
+            partnerRomance: '¡Qué bien que no llueve! ¿Necesitas comprar billete o recargamos la tarjeta?',
+            hintKo: '지하철역 입구예요. 표 사는 곳을 묻거나 교통카드를 충전하자고 답해 보세요.',
+            options: [
+              { es: 'Quiero recargar la tarjeta de transporte. ¿Dónde está la máquina?', ko: '교통카드를 충전하고 싶어. 기계가 어디 있어?', correct: true, branch: 'card' },
+              { es: '¿Dónde puedo comprar un billete de metro para el centro?', ko: '시내 가는 지하철 표는 어디서 살 수 있어?', correct: true, branch: 'ticket' },
+              { es: '¿A qué hora es el desayuno?', ko: '조식은 몇 시에 하나요?', correct: false, reason: '지금은 지하철역 입구예요! 표 구매나 교통카드 충전 표현을 골라보세요.' }
+            ]
+          },
+          {
+            partnerByBranch: {
+              card: 'Justo ahí al lado de los tornos. Listo, ya tienes diez viajes. ¿Sabes qué línea cogemos?',
+              ticket: 'En esa máquina roja de la esquina. ¡Genial, ya lo tienes! ¿Miramos qué línea va al centro?'
+            },
+            hintKo: '표를 샀어요! 시내로 가는 노선이나 솔 역 환승, 승강장을 물어보세요.',
+            options: [
+              { es: '¿Qué línea va hacia el centro? ¿Tengo que hacer transbordo en Sol?', ko: '시내로 가는 노선이 몇 호선이야? 솔 역에서 환승해야 해?', correct: true, branch: 'sol' },
+              { es: 'A ver, ¿dónde está el andén de la línea dos?', ko: '어디 보자, 2호선 승강장이 어디야?', correct: true, branch: 'anden' },
+              { es: 'Me encanta el queso y el jamón.', ko: '치즈랑 하몽을 정말 좋아해.', correct: false, reason: '노선이나 환승, 승강장을 묻는 표현을 골라보세요!' }
+            ]
+          },
+          {
+            partnerByBranch: {
+              sol: 'Sí, cogemos la línea uno y en Sol cambiamos. ¡Mira, ya se oye el metro!',
+              anden: 'Es el segundo andén a la izquierda, dirección Cuatro Caminos. ¡Mira, ya llega!'
+            },
+            hintKo: '열차가 들어오고 있어요! 몇 정거장 남았는지 묻거나 빨리 타자고 말해보세요.',
+            options: [
+              { es: '¡Venga, corre, que viene el tren! ¿Cuántas paradas faltan para llegar?', ko: '어서 뛰어, 열차 온다! 도착하려면 몇 정거장 남았어?', correct: true, branch: 'end' },
+              { es: 'Vale, subimos rápido. Así llegamos puntuales al centro.', ko: '좋아, 얼른 타자. 그래야 시내에 제시간에 도착하지.', correct: true, branch: 'end' },
+              { es: 'Aquí tiene mi pasaporte.', ko: '여기 제 여권입니다.', correct: false, reason: '열차가 들어오는 승강장 상황이에요! 승차나 정거장 표현으로 답해 보세요.' }
+            ]
+          }
+        ],
+        surpriseTurn: {
+          titleKo: '돌발 상황! 지하철이 붐벼서 내려야 하는데 앞사람이 막고 있어요!',
+          partnerChat: '¡Oye, la próxima es nuestra parada y el vagón está llenísimo! Pregúntale a la persona de delante si baja también.',
+          partnerRomance: '¡Uy, nuestra parada es la siguiente y hay mucha gente cerca de la puerta! Diles con educación para poder pasar.',
+          hintKo: '앞사람에게 다음 역에서 내리는지 정중하게 물어보세요!',
+          options: [
+            { es: 'Perdone, ¿se baja en la próxima?', ko: '실례합니다, 다음 역에서 내리세요?', correct: true, branch: 'surprise_ok' },
+            { es: 'Perdone, ¿se baja en la próxima parada? Voy a salir, gracias.', ko: '실례합니다, 다음 역에서 내리시나요? 저 내릴게요, 감사합니다.', correct: true, branch: 'surprise_ok' },
+            { es: '¿Cuál es la clave del wifi?', ko: '와이파이 비밀번호가 뭐예요?', correct: false, reason: '붐비는 지하철에서 하차할 때 앞사람에게 양해를 구하는 표현을 골라보세요!' }
+          ]
+        },
+        closingChat: '¡Ya dominas el metro de Madrid! Con esto te mueves por toda la ciudad sin perderte.',
+        closingRomance: '¡Qué ágil eres en el metro! Ya estamos en el centro, vamos a pasear tranquilos.'
+      },
+      street: {
+        id: 'st_09',
+        es: '¡Qué lío!',
+        ko: '완전 헷갈린다! / 뒤죽박죽이네!',
+        exampleEs: '— Hay tres salidas distintas en esta estación. — ¡Qué lío!',
+        exampleKo: '— 이 역에 출구가 세 개나 따로 있네. — 아, 완전 헷갈린다!',
+        when: '지하철 환승 통로나 버스 노선, 복잡한 일정이 헷갈릴 때 스페인 사람들이 즉각 내뱉는 자연스러운 감탄사예요.',
+        caution: '일상에서 남녀노소 널리 쓰지만, 공식적인 발표나 격식 있는 자리에서는 "Es un poco confuso"가 더 알맞아요.',
+        level: 'A1',
+        situation: 'transit',
+        safety: 'friends',
+        verified: true
+      },
+      regionalTip: {
+        id: 'rt_09',
+        title: '대중교통: billete / autobús / conducir',
+        spain: 'el billete(표) · el autobús(버스) · conducir(운전하다)',
+        latam: 'el boleto(표) · el camión/colectivo(버스) · manejar(운전하다)',
+        speakEs: 'Compro el billete de autobús en la estación antes de subir.',
+        tip: '스페인 본토에서는 지하철·기차·버스 표를 "billete", 버스를 "autobús(줄여서 bus)", 운전하다를 "conducir"라고 써요. 중남미에서는 "boleto", 지역별 버스 명칭(camión, colectivo, micro), "manejar"가 더 흔합니다.',
+        caution: '스페인에서 "boleto"는 주로 복권 티켓 느낌이라 교통편에는 꼭 "billete"를 쓰세요!',
+        level: 'A2-preview',
+        situation: 'transit',
+        safety: 'safe',
+        verified: true
+      }
+    },
+
+    {
+      day: 10,
+      id: 'day10',
+      situation: 'weather',
+      icon: '🌦️',
+      title: '날씨·계절',
+      subtitle: '기온·비·바람·계절별 옷차림 스몰톡',
+      canDo: '스페인 현지인과 오늘 날씨, 계절 변화, 옷차림에 대해 자연스럽게 스몰톡할 수 있어요',
+      storyRomance: '하늘이 유난히 맑은 오후, {nameKo}와 공원을 걸으며 마드리드의 사계절 이야기를 나눠요.',
+      storyChat: '스페인 사람들의 단골 스몰톡 주제! {nameKo}와 날씨·계절 표현을 익혀요.',
+      listening: {
+        chat: [
+          { es: '¡Qué buen tiempo hace hoy en Madrid! El cielo está totalmente despejado.', ko: '오늘 마드리드 날씨 정말 좋다! 하늘이 완전히 맑네.' },
+          { es: 'Aunque al mediodía hace calor, por la noche siempre refresca un poco.', ko: '낮에는 더워도 밤에는 항상 조금 선선해져.' },
+          { es: 'Yo siempre llevo una chaqueta ligera por si acaso cambia el viento.', ko: '난 혹시 바람이 바뀔지 몰라서 항상 가벼운 재킷을 챙겨 다녀.' },
+          { es: 'Por cierto, ¿cuál es tu estación favorita del año?', ko: '그나저나, 일 년 중에 어느 계절을 제일 좋아해?' }
+        ],
+        romance: [
+          { es: 'Me encanta pasear contigo cuando hace un sol tan agradable como hoy.', ko: '오늘처럼 기분 좋게 해가 뜰 때 너랑 산책하는 게 너무 좋아.' },
+          { es: 'Eso sí, por la noche refresca bastante, así que me alegro de que traigas chaqueta.', ko: '그래도 밤에는 꽤 선선해지니까 네가 재킷 챙겨 와서 다행이야.' },
+          { es: 'Mañana dicen que estará nublado y puede llover un poco por la tarde.', ko: '내일은 흐리고 오후에 비가 조금 올 수도 있대.' },
+          { es: '¿A ti qué estación te gusta más, la primavera o el otoño?', ko: '너는 봄이랑 가을 중에 어느 계절이 더 좋아?' }
+        ],
+        question: '방금 음성 메시지에서 오늘 밤 날씨와 관련해 상대가 한 말은?',
+        options: [
+          { text: '밤에는 선선해지므로 가벼운 재킷을 챙기는 게 좋다고 했다', correct: true, feedback: '정확해요! "por la noche refresca"와 "chaqueta"를 잘 들었어요.' },
+          { text: '오늘 밤에 폭설이 내려 지하철이 멈춘다고 했다', correct: false, feedback: '다시 들어보세요! 밤에 선선해져서(refresca) 재킷이 필요하다고 했어요.' },
+          { text: '하루 종일 비가 와서 실내에만 있자고 했다', correct: false, feedback: '오늘은 맑고(despejado / hace sol) 밤에 선선해진다는 이야기였어요!' }
+        ],
+        byConcept: {
+          chat: {
+            question: '상대가 항상 가벼운 재킷을 챙기는 이유는?',
+            options: [
+              { text: '밤에 선선해지고 바람이 바뀔 수 있어서', correct: true, feedback: '정확해요! "por la noche siempre refresca"와 "por si acaso cambia el viento"를 잘 잡았어요.' },
+              { text: '매일 아침 비가 쏟아져서', correct: false, feedback: '오늘은 하늘이 맑고(despejado), 밤에 선선해지고 바람이 바뀔 수 있어서 챙긴다고 했어요.' },
+              { text: '겨울 산행을 가려고 해서', correct: false, feedback: '마드리드 일교차 때문에 가벼운 재킷(chaqueta ligera)을 챙기는 습관이에요!' }
+            ]
+          },
+          romance: {
+            question: '내일 오후 날씨 예보는 어떻다고 했나요?',
+            options: [
+              { text: '흐리고 오후에 비가 조금 올 수도 있다', correct: true, feedback: '정확해요! "estará nublado y puede llover un poco por la tarde"를 잘 들었어요.' },
+              { text: '너무 더워서 40도까지 올라간다', correct: false, feedback: '내일은 흐리고(nublado) 오후에 비가 조금 올 수 있다고 했어요.' },
+              { text: '바람이 전혀 없고 화창하다', correct: false, feedback: '오늘은 화창하지만 내일은 흐리고 비 소식이 있다고 했어요!' }
+            ]
+          }
+        }
+      },
+      chunks: [
+        { id: 'd10_01', es: '¡Qué buen tiempo hace hoy!', ko: '오늘 날씨 정말 좋네요!', cue: '화창한 날 상대를 만나 오늘 날씨가 참 좋다고 인사하세요', note: '스페인 엘리베이터·카페·거리에서 가장 안전한 만능 스몰톡 1위 문장!', filler: null, level: 'A1', situation: 'weather', safety: 'safe', verified: true },
+        { id: 'd10_02', es: 'Hace bastante calor al mediodía.', ko: '정오에는 꽤 더워요.', cue: '한낮(정오)에는 꽤 덥다고 말해보세요', note: 'al mediodía = 정오에/한낮에. 스페인 여름·봄낮에 딱 맞는 표현이에요.', filler: null, level: 'A1', situation: 'weather', safety: 'safe', verified: true },
+        { id: 'd10_03', es: 'Por la noche refresca un poco.', ko: '밤에는 조금 선선해져요.', cue: '밤이 되면 기온이 내려가 좀 선선해진다고 말하세요', note: 'refrescar = (날씨가) 선선해지다. 마드리드처럼 일교차가 큰 도시의 필수 동사!', filler: null, level: 'A1', situation: 'weather', safety: 'safe', verified: true },
+        { id: 'd10_04', es: 'Está nublado y hace mucho viento.', ko: '흐리고 바람이 많이 불어요.', cue: '하늘이 흐리고 바람이 강하다고 날씨를 묘사하세요', note: '상태(흐림)는 "Está nublado", 현상(바람·추위·더위)은 "Hace viento/frío/calor"!', filler: null, level: 'A1', situation: 'weather', safety: 'safe', verified: true },
+        { id: 'd10_05', es: 'Parece que va a llover esta tarde.', ko: '오늘 오후에 비가 올 것 같아요.', cue: '하늘을 보며 오늘 오후에 비가 올 것 같다고 말해보세요', note: '"Parece que + 문장" = ~인 것 같다. 추측할 때 만능으로 써요.', filler: null, level: 'A1', situation: 'weather', safety: 'safe', verified: true },
+        { id: 'd10_06', es: 'Llevo paraguas y una chaqueta ligera.', ko: '우산이랑 가벼운 재킷을 챙겼어요.', cue: '외출할 때 우산과 가벼운 겉옷을 챙겼다고 말하세요', note: 'llevar = 입고 있다 / 휴대하고 다니다. paraguas는 단·복수 형태가 같아요(el/los paraguas).', filler: null, level: 'A1', situation: 'weather', safety: 'safe', verified: true },
+        { id: 'd10_07', es: 'Mi estación favorita es la primavera.', ko: '제가 가장 좋아하는 계절은 봄이에요.', cue: '사계절 중 봄을 가장 좋아한다고 말해보세요', note: 'la estación = 계절(지하철역과 같은 단어지만 문맥으로 구분해요!).', filler: null, level: 'A1', situation: 'weather', safety: 'safe', verified: true },
+        { id: 'd10_08', es: 'En verano hace un sol increíble en Madrid.', ko: '여름에 마드리드는 햇볕이 엄청 강해요.', cue: '마드리드 여름 햇살이 대단하다고 말해보세요', note: 'el verano(여름), el otoño(가을), el invierno(겨울), la primavera(봄).', filler: null, level: 'A1', situation: 'weather', safety: 'safe', verified: true },
+        { id: 'd10_09', es: 'Pues en invierno prefiero un abrigo cómodo.', ko: '음, 겨울에는 편한 코트를 선호해요.', cue: '겨울에는 편한 코트가 좋다고 취향을 말하세요', note: 'el abrigo = 코트/겨울 외투. 추임새 "Pues"로 자연스럽게 생각을 이어가요.', filler: 'pues', level: 'A1', situation: 'weather', safety: 'safe', verified: true },
+        { id: 'd10_a2_01', es: 'Ayer llovió toda la tarde, pero hoy el cielo está despejado.', ko: '어제는 오후 내내 비가 왔는데 오늘은 하늘이 맑아요.', cue: '[A2 미리보기] 어제는 오후 내내 비가 왔지만 오늘은 맑다고 대조해 말해보세요', note: '단순과거 "llovió(비가 왔다)" + "despejado(구름 없이 맑은)"는 일기예보 단골 표현!', filler: null, level: 'A2-preview', situation: 'weather', safety: 'safe', verified: true },
+        { id: 'd10_a2_02', es: 'Mañana bajarán las temperaturas unos cinco grados.', ko: '내일은 기온이 5도 정도 내려갈 거예요.', cue: '[A2 미리보기] 내일 기온이 5도쯤 떨어질 거라고 미래형으로 말해보세요', note: '단순미래 "bajarán(내려갈 것이다)" + "unos ~ grados(약 ~도)".', filler: null, level: 'A2-preview', situation: 'weather', safety: 'safe', verified: true },
+        { id: 'd10_b1_01', es: 'Ojalá no llueva durante el paseo para que disfrutemos del sol.', ko: '산책하는 동안 비가 안 와서 햇살을 즐길 수 있으면 좋겠다.', cue: '[고급 B1] 산책하는 동안 비가 오지 않길 바란다고 말해보세요', note: 'B1 기원 접속법 "Ojalá no llueva" + 목적 "para que disfrutemos"(우리가 즐기도록)!', filler: null, level: 'B1-chunk', situation: 'weather', safety: 'safe', verified: true }
+      ],
+      roleplay: {
+        turns: [
+          {
+            partnerChat: '¡Hola! ¿Has salido ya a la calle? ¿Qué tiempo hace hoy por tu zona?',
+            partnerRomance: '¡Buenos días! Antes de quedar, cuéntame, ¿qué tiempo hace hoy ahí?',
+            hintKo: '상대가 오늘 날씨가 어떤지 물어봤어요. 맑거나 흐린 날씨를 설명해 보세요.',
+            options: [
+              { es: '¡Qué buen tiempo hace hoy! Hace calor al mediodía y el cielo está despejado.', ko: '오늘 날씨 진짜 좋아! 낮에는 덥고 하늘이 맑아.', correct: true, branch: 'sunny' },
+              { es: 'Está nublado y hace mucho viento. Parece que va a llover esta tarde.', ko: '흐리고 바람이 많이 불어. 오늘 오후에 비가 올 것 같아.', correct: true, branch: 'cloudy' },
+              { es: 'Tengo una reserva a mi nombre.', ko: '제 이름으로 예약했어요.', correct: false, reason: '날씨를 묻는 대화예요! 맑음·흐림·바람 표현으로 답해 보세요.' }
+            ]
+          },
+          {
+            partnerByBranch: {
+              sunny: '¡Qué suerte! Eso sí, luego por la noche refresca un poco. ¿Qué ropa llevas hoy?',
+              cloudy: '¡Vaya, qué cambio de tiempo! Además luego refresca seguro. ¿Qué ropa llevas hoy? ¿Llevas paraguas?'
+            },
+            hintKo: '기온 변화나 비에 대비해 챙긴 옷차림이나 우산을 말해보세요.',
+            options: [
+              { es: 'Llevo paraguas y una chaqueta ligera por si refresca.', ko: '선선해질지 몰라서 우산이랑 가벼운 재킷을 챙겼어.', correct: true, branch: 'jacket' },
+              { es: 'Pues hoy llevo una chaqueta cómoda, y ojalá no llueva durante el paseo.', ko: '음, 오늘은 편한 재킷을 입었고 산책 중에 비가 안 오면 좋겠어.', correct: true, branch: 'hope' },
+              { es: '¿Dónde está el ascensor, por favor?', ko: '엘리베이터가 어디에 있나요?', correct: false, reason: '날씨에 맞춘 옷차림(chaqueta, paraguas)으로 답해 보세요!' }
+            ]
+          },
+          {
+            partnerByBranch: {
+              jacket: '¡Muy bien pensado! En Madrid el tiempo cambia rápido. ¿Cuál es tu estación favorita?',
+              hope: '¡Seguro que nos aguanta sin llover! Por cierto, ¿qué estación del año te gusta más?'
+            },
+            hintKo: '가장 좋아하는 계절과 이유를 자연스럽게 말해보세요.',
+            options: [
+              { es: 'Mi estación favorita es la primavera porque el tiempo es muy agradable.', ko: '내가 제일 좋아하는 계절은 봄이야, 날씨가 아주 쾌적하거든.', correct: true, branch: 'end' },
+              { es: 'Pues en invierno prefiero un abrigo cómodo, pero me encanta el otoño.', ko: '음, 겨울엔 편한 코트가 좋고 난 가을을 정말 좋아해.', correct: true, branch: 'end' },
+              { es: '¿Necesito receta médica?', ko: '의사 처방전이 필요한가요?', correct: false, reason: '좋아하는 계절(primavera, verano, otoño, invierno)을 이야기할 차례예요!' }
+            ]
+          }
+        ],
+        surpriseTurn: {
+          titleKo: '돌발 상황! 내일 기온이 갑자기 뚝 떨어진대요!',
+          partnerChat: '¡Oye, acabo de ver el pronóstico! Mañana bajarán mucho las temperaturas y hará un frío que pela. ¿Qué plan hacemos?',
+          partnerRomance: '¡Mira el móvil, mañana bajan cinco grados de golpe! Si hace tanto frío, ¿qué te apetece hacer?',
+          hintKo: '내일 추워진다는 소식에 옷차림이나 따뜻한 실내 플랜으로 자연스럽게 대처해 보세요!',
+          options: [
+            { es: 'Pues me pongo un abrigo cómodo y tomamos un chocolate caliente.', ko: '음, 편한 코트 입고 따뜻한 핫초코 한 잔 마시자!', correct: true, branch: 'surprise_ok' },
+            { es: 'Vale, si bajan las temperaturas, vamos a un museo y luego a un café acogedor.', ko: '좋아, 기온이 떨어지면 박물관 갔다가 아늑한 카페에 가자.', correct: true, branch: 'surprise_ok' },
+            { es: 'Quiero recargar la tarjeta de transporte.', ko: '교통카드를 충전하고 싶어요.', correct: false, reason: '내일 추위 예보에 맞춘 옷차림이나 실내 계획을 답해 보세요!' }
+          ]
+        },
+        closingChat: '¡Perfecto! Ya hablas del tiempo como un auténtico madrileño en el ascensor.',
+        closingRomance: 'Haga sol o llueva, cualquier plan contigo me parece perfecto. ¡Nos vemos luego!'
+      },
+      street: {
+        id: 'st_10',
+        es: 'Hace un frío que pela.',
+        ko: '살을 에는 듯이 춥다!',
+        exampleEs: '— ¿Salimos sin abrigo? — ¡Qué va, hace un frío que pela!',
+        exampleKo: '— 코트 없이 나갈까? — 무슨 소리야, 살을 에는 듯이 추운데!',
+        when: '겨울 마드리드 아침처럼 손끝이 시릴 정도로 매섭게 추울 때 쓰는 스페인 본토 대표 관용구예요(pelar = 껍질을 벗기다).',
+        caution: '친근하고 생생한 표현이에요! 격식 있는 자리에서는 "Hace muchísimo frío"가 더 무난해요.',
+        level: 'A1',
+        situation: 'weather',
+        safety: 'friends',
+        verified: true
+      },
+      regionalTip: {
+        id: 'rt_10',
+        title: '날씨 옷차림: chaqueta / jersey / gafas de sol',
+        spain: 'la chaqueta(재킷) · el jersey(스웨터) · las gafas de sol(선글라스)',
+        latam: 'la chamarra/campera · el suéter/buzo · los lentes de sol',
+        speakEs: 'Hoy hace sol pero fresco, llevo jersey y gafas de sol.',
+        tip: '스페인 본토에서는 스웨터를 "el jersey(헤르세이)", 안경·선글라스를 "las gafas(de sol)", 재킷을 "la chaqueta"라고 불러요. 중남미에서는 "suéter", "lentes/anteojos", "chamarra(멕시코)·campera(아르헨티나)"가 널리 쓰입니다.',
+        caution: '스페인에서 "jersey"는 영어 발음(저지)이 아니라 스페인어식으로 "헤르세이"라고 발음해요!',
+        level: 'A2-preview',
+        situation: 'weather',
+        safety: 'safe',
+        verified: true
+      }
+    },
+
+    {
+      day: 11,
+      id: 'day11',
+      situation: 'pharmacy',
+      icon: '💊',
+      title: '몸 상태·약국',
+      subtitle: '증상 말하기·약국 상담·복용법 묻기',
+      canDo: '스페인 약국에서 두통·감기 등 증상을 설명하고 적절한 약과 복용법을 물어볼 수 있어요',
+      storyRomance: '일교차 때문에 살짝 목이 칼칼한 날, {nameKo}가 걱정하며 동네 약국에 함께 가줘요.',
+      storyChat: '여행 중 꼭 알아둬야 할 생존 스페인어! {nameKo}와 스페인 약국(Farmacia) 실전 연습.',
+      listening: {
+        chat: [
+          { es: 'Oye, te veo un poco cansado hoy. ¿Te encuentras bien?', ko: '야, 오늘 좀 피곤해 보이네. 몸은 괜찮아?' },
+          { es: 'Con este cambio de tiempo es facilísimo coger un resfriado.', ko: '이렇게 날씨가 바뀌면 감기 걸리기 정말 쉬워.' },
+          { es: 'Hay una farmacia abierta justo en la esquina, con la cruz verde.', ko: '바로 모퉁이에 초록 십자가 간판 달린 약국이 열려 있어.' },
+          { es: 'Dile al farmacéutico qué síntomas tienes y si necesitas algo para la garganta.', ko: '약사님께 어떤 증상인지, 목 아픈 데 먹는 약이 필요한지 말해 봐.' }
+        ],
+        romance: [
+          { es: 'Oye, noto tu voz un poco rara hoy, ¿te duele la garganta?', ko: '있잖아, 오늘 목소리가 좀 평소랑 다른데 목 아파?' },
+          { es: 'No te preocupes, vamos ahora mismo a la farmacia de la esquina.', ko: '걱정 마, 지금 바로 모퉁이 약국에 같이 가자.' },
+          { es: 'Aquí los farmacéuticos son muy amables y te recomiendan algo suave sin receta.', ko: '여기 약사님들은 아주 친절해서 처방전 없이 먹을 수 있는 순한 약을 잘 추천해 줘.' },
+          { es: 'Luego vuelves a descansar, bebes mucha agua y mañana estás como nuevo.', ko: '그다음엔 돌아가서 푹 쉬고 물 많이 마시면 내일은 멀쩡해질 거야.' }
+        ],
+        question: '방금 음성 메시지에서 상대가 안내한 약국의 위치와 조언은?',
+        options: [
+          { text: '모퉁이에 있는 약국에서 약사에게 증상을 말하고 약을 추천받으라고 했다', correct: true, feedback: '정확해요! "la farmacia"와 "farmacéutico/farmacéuticos" 안내를 정확히 들었어요.' },
+          { text: '종합병원 응급실로 바로 택시를 타고 가라고 했다', correct: false, feedback: '다시 들어보세요! 모퉁이 약국(farmacia en la esquina)에 가서 상담하자고 했어요.' },
+          { text: '찬물을 많이 마시고 밖에서 운동하라고 했다', correct: false, feedback: '약을 챙기고 물 많이 마시며 쉬라고(descansar) 조언했어요!' }
+        ],
+        byConcept: {
+          chat: {
+            question: '스페인 약국을 알아볼 수 있는 표시로 언급된 것은?',
+            options: [
+              { text: '모퉁이에 있는 초록 십자가(la cruz verde) 간판', correct: true, feedback: '정확해요! 스페인 약국은 반짝이는 초록 십자가(la cruz verde)로 쉽게 찾을 수 있어요.' },
+              { text: '파란색 별 모양 간판', correct: false, feedback: '초록 십자가(la cruz verde)라고 했어요!' },
+              { text: '지하철역 안 빨간 매표소', correct: false, feedback: '모퉁이의 초록 십자가 약국(farmacia)이에요!' }
+            ]
+          },
+          romance: {
+            question: '약국에 다녀온 뒤 상대가 권해 준 회복 방법은?',
+            options: [
+              { text: '푹 쉬고 물을 많이 마시기', correct: true, feedback: '정확해요! "descansar"와 "bebes mucha agua"를 잘 들었어요.' },
+              { text: '매운 타파스를 먹고 늦게까지 산책하기', correct: false, feedback: '푹 쉬고 물을 많이 마시면 내일 나을 거라고 다정하게 말해줬어요!' },
+              { text: '커피를 세 잔 마시기', correct: false, feedback: '물(mucha agua)과 휴식(descansar)을 권했어요!' }
+            ]
+          }
+        }
+      },
+      chunks: [
+        { id: 'd11_01', es: 'No me encuentro muy bien hoy.', ko: '오늘 몸 상태가 별로 안 좋아요.', cue: '오늘 컨디션이 좋지 않다고 부드럽게 말해보세요', note: 'encontrarse bien/mal = 컨디션이 좋다/안 좋다. 아플 때 가장 자연스러운 첫마디!', filler: null, level: 'A1', situation: 'pharmacy', safety: 'safe', verified: true },
+        { id: 'd11_02', es: 'Me duele mucho la cabeza.', ko: '머리가 많이 아파요.', cue: '두통이 심하다고 증상을 말해보세요', note: 'doler 동사는 gustar처럼 써요: 단수는 "Me duele la cabeza", 복수는 "Me duelen los pies".', filler: null, level: 'A1', situation: 'pharmacy', safety: 'safe', verified: true },
+        { id: 'd11_03', es: 'Tengo dolor de garganta y un poco de tos.', ko: '목이 아프고 기침이 조금 나요.', cue: '인후통과 가벼운 기침 증상을 설명하세요', note: '"tener dolor de + 부위"도 아주 유용해요(dolor de estómago = 복통, dolor de espalda = 요통).', filler: null, level: 'A1', situation: 'pharmacy', safety: 'safe', verified: true },
+        { id: 'd11_04', es: 'Creo que estoy algo constipado.', ko: '아무래도 감기에 좀 걸린 것 같아요.', cue: '약간 감기 기운이 있는 것 같다고 말해보세요', note: '스페인 본토에서 "estar constipado/a"는 "감기에 걸리다/코가 막히다" 뜻이에요(변비 아님 주의!).', filler: null, level: 'A1', situation: 'pharmacy', safety: 'safe', verified: true },
+        { id: 'd11_05', es: '¿Tiene algo para la fiebre, por favor?', ko: '열 내리는 약 좀 있을까요?', cue: '약사에게 해열제가 있는지 정중하게 물어보세요', note: '"¿Tiene algo para + 증상?" 패턴 하나면 두통·기침·알레르기 약을 모두 구할 수 있어요!', filler: null, ustedTip: '약국 약사에게는 존댓말 "¿Tiene...?"가 가장 정중해요.', level: 'A1', situation: 'pharmacy', safety: 'safe', verified: true },
+        { id: 'd11_06', es: '¿Necesito receta médica para esto?', ko: '이 약은 의사 처방전이 필요한가요?', cue: '이 약을 살 때 처방전이 필요한지 확인하세요', note: 'la receta médica = 의사 처방전(요리 레시피도 la receta라고 해요).', filler: null, level: 'A1', situation: 'pharmacy', safety: 'safe', verified: true },
+        { id: 'd11_07', es: '¿Cuántas pastillas tengo que tomar al día?', ko: '하루에 알약을 몇 알 먹어야 하나요?', cue: '하루 복용량을 약사에게 물어보세요', note: 'la pastilla = 알약/정제. 스페인어에서 약을 먹다도 "tomar" 동사를 써요.', filler: null, level: 'A1', situation: 'pharmacy', safety: 'safe', verified: true },
+        { id: 'd11_08', es: '¿Se toma antes o después de comer?', ko: '식전에 먹나요, 식후에 먹나요?', cue: '식전 복용인지 식후 복용인지 물어보세요', note: 'antes de comer(식전) / después de comer(식후). 약 복용 시 필수 확인!', filler: null, level: 'A1', situation: 'pharmacy', safety: 'safe', verified: true },
+        { id: 'd11_09', es: 'Bueno, hoy voy a descansar y beber mucha agua.', ko: '음, 오늘은 쉬면서 물을 많이 마실 거예요.', cue: '오늘 푹 쉬고 수분을 충분히 섭취하겠다고 말하세요', note: '추임새 "Bueno"로 마음을 다잡으며 오늘 회복 계획을 말해요.', filler: 'bueno', level: 'A1', situation: 'pharmacy', safety: 'safe', verified: true },
+        { id: 'd11_a2_01', es: 'Desde anoche tengo fiebre y me siento muy cansado.', ko: '어젯밤부터 열이 나고 몸이 너무 피곤해요.', cue: '[A2 미리보기] 어젯밤부터 열이 있고 많이 피곤하다고 증상 시점을 말해 보세요', note: '"Desde + 시점(anoche 어젯밤)" + 현재형은 "~부터 지금까지 계속"을 나타내요.', filler: null, level: 'A2-preview', situation: 'pharmacy', safety: 'safe', verified: true },
+        { id: 'd11_a2_02', es: 'El farmacéutico me ha recomendado este jarabe suave.', ko: '약사님이 이 순한 시럽을 추천해 주셨어요.', cue: '[A2 미리보기] 약사가 이 순한 시럽을 추천해 줬다고 현재완료로 말해보세요', note: 'el jarabe = 물약/시럽. "me ha recomendado"는 스페인 본토에서 방금 있었던 일을 전할 때 딱!', filler: null, level: 'A2-preview', situation: 'pharmacy', safety: 'safe', verified: true },
+        { id: 'd11_b1_01', es: 'Te recomiendo que descanses bien hoy para que te recuperes pronto.', ko: '빨리 회복하도록 오늘은 푹 쉬는 걸 추천해.', cue: '[고급 B1] 빨리 회복할 수 있게 오늘 푹 쉬라고 따뜻한 조언을 건네보세요', note: 'B1 조언 접속법 "Te recomiendo que descanses" + 목적 "para que te recuperes"!', filler: null, level: 'B1-chunk', situation: 'pharmacy', safety: 'safe', verified: true }
+      ],
+      roleplay: {
+        turns: [
+          {
+            partnerChat: 'Buenos días, bienvenido a la farmacia. ¿Qué le ocurre hoy? ¿En qué puedo ayudarle?',
+            partnerRomance: 'Ya estamos en la farmacia. Cuéntale al farmacéutico cómo te encuentras hoy.',
+            hintKo: '약사에게 오늘 몸 상태와 증상(두통·목 통증·기침·감기)을 설명해 보세요.',
+            options: [
+              { es: 'No me encuentro muy bien. Me duele mucho la cabeza y creo que estoy constipado.', ko: '오늘 몸이 별로 안 좋아요. 머리가 많이 아프고 감기에 걸린 것 같아요.', correct: true, branch: 'headache' },
+              { es: 'Tengo dolor de garganta y un poco de tos desde anoche.', ko: '어젯밤부터 목이 아프고 기침이 조금 나요.', correct: true, branch: 'throat' },
+              { es: '¿Tienes leche de avena?', ko: '귀리 우유 있나요?', correct: false, reason: '약국에서 증상을 설명하는 상황이에요! 몸 상태나 아픈 부위를 말해보세요.' }
+            ]
+          },
+          {
+            partnerByBranch: {
+              headache: 'Entiendo, con el cambio de tiempo hay mucha gente igual. ¿Tiene también fiebre o alguna alergia?',
+              throat: 'Claro, para la garganta y la tos tengo unas pastillas muy buenas y un jarabe suave. ¿Tiene fiebre o alguna alergia?'
+            },
+            hintKo: '열 내리는 약이 있는지, 또는 처방전이 필요한지 물어보세요.',
+            options: [
+              { es: 'No tengo alergias. ¿Tiene algo para la fiebre, por favor?', ko: '알레르기는 없어요. 열 내리는 약 좀 있을까요?', correct: true, branch: 'fever' },
+              { es: '¿Necesito receta médica para esto?', ko: '이 약은 의사 처방전이 필요한가요?', correct: true, branch: 'recipe' },
+              { es: 'Mi estación favorita es la primavera.', ko: '제가 제일 좋아하는 계절은 봄이에요.', correct: false, reason: '약사와 약 종류나 처방전 여부를 확인하는 단계예요!' }
+            ]
+          },
+          {
+            partnerByBranch: {
+              fever: 'Sí, estas pastillas sin receta le irán muy bien para el dolor y la fiebre.',
+              recipe: 'No hace falta receta médica, es un medicamento suave de venta libre.'
+            },
+            hintKo: '하루 복용량과 식전/식후 복용법을 꼼꼼히 확인해 보세요.',
+            options: [
+              { es: '¿Cuántas pastillas tengo que tomar al día? ¿Se toma después de comer?', ko: '하루에 몇 알 먹어야 하나요? 식후에 먹나요?', correct: true, branch: 'end' },
+              { es: 'Perfecto, ¿se toma antes o después de comer? Muchas gracias.', ko: '좋아요, 식전에 먹나요 식후에 먹나요? 정말 감사합니다.', correct: true, branch: 'end' },
+              { es: '¿Dónde está el andén de la línea dos?', ko: '2호선 승강장이 어디예요?', correct: false, reason: '약 복용량과 식전/식후 여부를 물어보세요!' }
+            ]
+          }
+        ],
+        surpriseTurn: {
+          titleKo: '돌발 상황! 친구가 오늘 저녁에 만나자고 연락이 왔어요!',
+          partnerChat: '¡Oye, justo saliendo de la farmacia te llega un mensaje preguntando si vamos a cenar fuera esta noche! ¿Qué respondes?',
+          partnerRomance: 'Oye, si te sientes cansado podemos cancelar el plan de esta noche sin problema. ¿Qué prefieres hacer?',
+          hintKo: '몸 상태가 안 좋으니 오늘은 쉬고 물을 많이 마시겠다고 자연스럽게 말해보세요!',
+          options: [
+            { es: 'Bueno, hoy estoy hecho polvo, voy a descansar y beber mucha agua.', ko: '음, 오늘은 완전 녹초라 쉬면서 물 많이 마시려고 해.', correct: true, branch: 'surprise_ok' },
+            { es: 'Gracias por entenderlo, hoy prefiero descansar bien para recuperarme pronto.', ko: '이해해 줘서 고마워, 빨리 낫게 오늘은 푹 쉬는 게 좋겠어.', correct: true, branch: 'surprise_ok' },
+            { es: '¡Venga, corre, que viene el tren!', ko: '어서 뛰어, 열차가 오고 있어!', correct: false, reason: '몸이 안 좋은 날 휴식을 선택하는 자연스러운 대답을 골라보세요!' }
+          ]
+        },
+        closingChat: '¡Muy bien explicado en la farmacia! Ahora a cuidarse mucho y mañana estarás genial.',
+        closingRomance: '¡Qué bien te has explicado! Ahora te preparo una infusión calentita y a descansar.'
+      },
+      street: {
+        id: 'st_11',
+        es: 'Estoy hecho polvo.',
+        ko: '완전 녹초야! / 기진맥진이야!',
+        exampleEs: '— ¿Vienes a cenar? — Hoy no puedo, estoy hecho polvo.',
+        exampleKo: '— 저녁 먹으러 올래? — 오늘은 못 가, 완전 녹초야.',
+        when: '감기 기운이 있거나 하루 종일 걸어서 체력이 바닥났을 때 쓰는 스페인 본토 초빈출 구어예요. (화자가 여성이면 "Estoy hecha polvo.")',
+        caution: '친구나 동료 사이에서 자연스럽게 써요. 병원 의사나 어른 앞에서는 "Estoy muy cansado/agotado"가 더 정중해요.',
+        level: 'A1',
+        situation: 'pharmacy',
+        safety: 'friends',
+        verified: true
+      },
+      regionalTip: {
+        id: 'rt_11',
+        title: '감기·반창고 주의: constipado / tirita',
+        spain: 'constipado(감기 걸린!) · la tirita(반창고)',
+        latam: 'resfriado/agripado(감기 걸린) · la curita(반창고)',
+        speakEs: 'Estoy un poco constipado y también necesito una caja de tiritas.',
+        tip: '스페인 본토에서는 "constipado"가 "감기 걸린(코막힘)" 뜻으로 일상적으로 쓰여요! 반면 중남미나 영어권에서는 변비(constipated)로 오해받을 수 있어 중남미에서는 "resfriado"를 쓰는 것이 안전해요. 반창고도 스페인은 "tirita", 중남미는 "curita"라고 합니다.',
+        caution: '스페인 약국에서 "constipado"라고 들으면 당황하지 마세요—100% 감기 뜻이에요! (스페인에서 변비는 estreñido)',
+        level: 'A2-preview',
+        situation: 'pharmacy',
+        safety: 'safe',
+        verified: true
+      }
+    },
+
+    {
+      day: 12,
+      id: 'day12',
+      situation: 'hobby',
+      icon: '🏃',
+      title: '취미·운동',
+      subtitle: '여가 활동·운동 빈도·같이 하자고 제안',
+      canDo: '자신의 취미와 운동 습관을 말하고 상대의 여가 활동에 대해 자연스럽게 대화를 이어갈 수 있어요',
+      storyRomance: '상쾌한 아침, {nameKo}와 공원에서 가볍게 산책하며 서로의 취미와 운동 루틴을 알아가요.',
+      storyChat: '대화 소재가 확 넓어지는 날! {nameKo}와 취미·운동 이야기를 스페인어로 나눠요.',
+      listening: {
+        chat: [
+          { es: '¡Qué energía tienes hoy! ¿Sueles hacer deporte por la mañana?', ko: '오늘 에너지가 넘치네! 보통 아침에 운동하는 편이야?' },
+          { es: 'Yo voy al gimnasio tres veces por semana y los sábados salgo a correr por el parque.', ko: '난 일주일에 세 번 헬스장에 가고 토요일에는 공원에 달리기하러 나가.' },
+          { es: 'En mi tiempo libre también me encanta hacer fotos y escuchar música.', ko: '여가 시간에는 사진 찍고 음악 듣는 것도 정말 좋아해.' },
+          { es: '¿Y tú qué aficiones tienes cuando no estás trabajando o estudiando?', ko: '너는 일하거나 공부 안 할 때 어떤 취미가 있어?' }
+        ],
+        romance: [
+          { es: 'Me encanta empezar la mañana paseando contigo por el parque.', ko: '너랑 공원을 산책하며 아침을 시작하는 게 너무 좋아.' },
+          { es: 'Yo intento ir al gimnasio tres veces por semana, aunque los domingos prefiero montar en bici.', ko: '난 일주일에 세 번 헬스장 가려고 노력하고, 일요일에는 자전거 타는 걸 더 좋아해.' },
+          { es: 'También llevo unos meses aprendiendo a sacar mejores fotos en mis viajes.', ko: '여행에서 사진 더 잘 찍는 법도 몇 달째 배우고 있어.' },
+          { es: 'Cuéntame, ¿qué te gusta hacer en tu tiempo libre?', ko: '말해 줘, 너는 여가 시간에 뭐 하는 걸 좋아해?' }
+        ],
+        question: '방금 음성 메시지에서 상대가 일주일에 세 번 가는 곳은?',
+        options: [
+          { text: '헬스장(gimnasio)', correct: true, feedback: '정확해요! "al gimnasio tres veces por semana"를 완벽히 알아들었어요.' },
+          { text: '도서관(biblioteca)', correct: false, feedback: '다시 들어보세요! 일주일에 세 번 헬스장(gimnasio)에 간다고 했어요.' },
+          { text: '수영장(piscina)', correct: false, feedback: '헬스장(gimnasio)과 공원 달리기/자전거 이야기를 했어요!' }
+        ],
+        byConcept: {
+          chat: {
+            question: '상대가 토요일에 하는 운동과 여가 취미는?',
+            options: [
+              { text: '토요일 공원 달리기, 여가에는 사진 찍기와 음악 듣기', correct: true, feedback: '빙고! "salgo a correr", "hacer fotos", "escuchar música"를 정확히 캐치했어요.' },
+              { text: '토요일 테니스, 여가에는 요리하기', correct: false, feedback: '공원 달리기(correr)와 사진·음악 이야기를 했어요!' },
+              { text: '토요일 등산, 여가에는 게임하기', correct: false, feedback: '달리기, 사진 찍기, 음악 듣기라고 했어요!' }
+            ]
+          },
+          romance: {
+            question: '상대가 일요일에 더 선호하는 활동은 무엇인가요?',
+            options: [
+              { text: '자전거 타기(montar en bici)', correct: true, feedback: '정확해요! "los domingos prefiero montar en bici"를 잘 들었어요.' },
+              { text: '집에서 하루 종일 잠자기', correct: false, feedback: '일요일에는 자전거 타는 걸 좋아한다(montar en bici)고 했어요!' },
+              { text: '축구 경기 보러 가기', correct: false, feedback: '헬스장, 자전거 타기, 여행 사진 찍기 이야기를 했어요!' }
+            ]
+          }
+        }
+      },
+      chunks: [
+        { id: 'd12_01', es: '¿Qué te gusta hacer en tu tiempo libre?', ko: '여가 시간에 뭐 하는 걸 좋아해?', cue: '상대에게 쉴 때 무엇을 하며 보내는지 물어보세요', note: 'en tu tiempo libre = 여가 시간에. 친해질 때 가장 많이 쓰는 질문이에요.', filler: null, ustedTip: '존댓말은 "¿Qué le gusta hacer en su tiempo libre?"예요.', level: 'A1', situation: 'hobby', safety: 'safe', verified: true },
+        { id: 'd12_02', es: 'Me encanta correr por el parque por la mañana.', ko: '아침에 공원에서 달리는 걸 정말 좋아해요.', cue: '아침에 공원 러닝을 정말 좋아한다고 말해보세요', note: 'por el parque(공원을 따라) + por la mañana(아침에)! 전치사 por의 두 가지 쓰임을 한 번에!', filler: null, level: 'A1', situation: 'hobby', safety: 'safe', verified: true },
+        { id: 'd12_03', es: 'Voy al gimnasio tres veces por semana.', ko: '일주일에 세 번 헬스장에 가요.', cue: '일주일에 세 번 헬스장에 다닌다고 빈도를 말하세요', note: 'una vez(한 번), dos veces(두 번), tres veces por semana(주 3회).', filler: null, level: 'A1', situation: 'hobby', safety: 'safe', verified: true },
+        { id: 'd12_04', es: 'También me gusta nadar y montar en bici.', ko: '수영하고 자전거 타는 것도 좋아해요.', cue: '수영과 자전거 타기도 좋아한다고 덧붙여 보세요', note: 'montar en bici = 자전거 타다. 스페인 일상에서는 bicicleta보다 "bici"를 훨씬 자주 써요.', filler: null, level: 'A1', situation: 'hobby', safety: 'safe', verified: true },
+        { id: 'd12_05', es: 'Los fines de semana suelo escuchar música y leer.', ko: '주말에는 보통 음악을 듣고 책을 읽어요.', cue: '주말마다 보통 음악을 듣고 독서한다고 습관을 말하세요', note: '"soler(suelo) + 동사원형" = 평소 ~하곤 하다. 스페인 본토에서 빈도 표현 1등 동사!', filler: null, level: 'A1', situation: 'hobby', safety: 'safe', verified: true },
+        { id: 'd12_06', es: '¿Practicas algún deporte ahora?', ko: '요즘 하는 운동이 있어?', cue: '상대에게 요즘 하고 있는 스포츠가 있는지 물어보세요', note: 'practicar deporte = 운동을 하다. algún(어떤)은 남성 단수 명사 앞에서 alguno가 줄어든 형태예요.', filler: null, ustedTip: '존댓말은 "¿Practica algún deporte?"예요.', level: 'A1', situation: 'hobby', safety: 'safe', verified: true },
+        { id: 'd12_07', es: 'Pues a veces juego al fútbol con mis amigos.', ko: '음, 가끔 친구들이랑 축구를 해.', cue: '가끔 친구들과 축구를 한다고 말해보세요', note: '스페인에서는 스포츠 앞에 "jugar al + 스포츠"(al fútbol, al tenis)처럼 정관사를 붙여요.', filler: 'pues', level: 'A1', situation: 'hobby', safety: 'safe', verified: true },
+        { id: 'd12_08', es: 'Me relaja muchísimo hacer fotos mientras paseo.', ko: '산책하면서 사진 찍으면 마음이 정말 편해져요.', cue: '산책하며 사진 찍는 게 큰 힐링이 된다고 말해보세요', note: 'relajar = 마음을 편하게 하다. 스페인에서는 사진을 찍다를 "hacer fotos"라고 해요(중남미는 tomar fotos).', filler: null, level: 'A1', situation: 'hobby', safety: 'safe', verified: true },
+        { id: 'd12_09', es: '¡Venga, un día vamos juntos a entrenar!', ko: '좋아, 언젠가 같이 운동하러 가자!', cue: '언젠가 함께 운동하자고 신나게 제안해 보세요', note: 'entrenar = 운동/트레이닝하다. 추임새 "Venga"로 활기차게 제안해요.', filler: 'venga', level: 'A1', situation: 'hobby', safety: 'friends', verified: true },
+        { id: 'd12_a2_01', es: 'Antes nadaba mucho, pero este año he empezado con el yoga.', ko: '예전에는 수영을 많이 했는데 올해는 요가를 시작했어요.', cue: '[A2 미리보기] 예전 습관(수영)과 올해 시작한 운동(요가)을 비교해 말해보세요', note: '과거 습관 불완료과거 "nadaba" + 올해 시작 현재완료 "he empezado"의 완벽한 대비!', filler: null, level: 'A2-preview', situation: 'hobby', safety: 'safe', verified: true },
+        { id: 'd12_a2_02', es: 'Llevo dos meses aprendiendo a tocar la guitarra.', ko: '기타 치는 걸 배운 지 두 달 됐어요.', cue: '[A2 미리보기] 기타를 배운 지 두 달째라고 기간을 말해보세요', note: '"Llevo + 기간 + 현재분사" = ~한 지 (기간) 되었다. 스페인 사람들이 정말 많이 쓰는 A2 핵심 구문!', filler: null, level: 'A2-preview', situation: 'hobby', safety: 'safe', verified: true },
+        { id: 'd12_b1_01', es: 'Me alegra mucho que compartamos tantas aficiones parecidas.', ko: '우리가 이렇게 비슷한 취미를 많이 공유해서 정말 기뻐.', cue: '[고급 B1] 비슷한 취미가 많아서 정말 기쁘다고 감정을 표현해 보세요', note: 'B1 감정 접속법 "Me alegra que compartamos"(우리가 공유해서 기쁘다)!', filler: null, level: 'B1-chunk', situation: 'hobby', safety: 'safe', verified: true }
+      ],
+      roleplay: {
+        turns: [
+          {
+            partnerChat: 'Oye, nunca te lo he preguntado: ¿qué te gusta hacer en tu tiempo libre?',
+            partnerRomance: 'Quiero conocerte todavía mejor. ¿Qué te gusta hacer en tu tiempo libre?',
+            hintKo: '상대가 여가 시간에 뭐 하는지 물어봤어요. 운동이나 취미를 말해 보세요.',
+            options: [
+              { es: 'Me encanta correr por el parque y voy al gimnasio tres veces por semana.', ko: '공원에서 달리는 걸 좋아하고 주 3회 헬스장에 가.', correct: true, branch: 'sport' },
+              { es: 'Los fines de semana suelo escuchar música, leer y hacer fotos.', ko: '주말에는 보통 음악 듣고 책 읽고 사진 찍어.', correct: true, branch: 'chill' },
+              { es: 'Tengo dolor de garganta y tos.', ko: '목이 아프고 기침이 나요.', correct: false, reason: '취미와 여가 활동을 이야기하는 중이에요! 좋아하는 활동을 골라보세요.' }
+            ]
+          },
+          {
+            partnerByBranch: {
+              sport: '¡Qué disciplina! Yo también voy al gimnasio. ¿Practicas algún otro deporte o tienes una afición nueva?',
+              chill: '¡Qué plan tan relajado! A mí también me encanta hacer fotos. ¿Y practicas algún deporte ahora?'
+            },
+            hintKo: '하고 있는 운동이나 새로 시작한 취미(요가·기타·축구·자전거)를 이어서 말해 보세요.',
+            options: [
+              { es: 'Antes nadaba mucho, pero este año he empezado con el yoga.', ko: '예전엔 수영을 많이 했는데 올해는 요가를 시작했어.', correct: true, branch: 'yoga' },
+              { es: 'Pues a veces juego al fútbol y llevo dos meses aprendiendo a tocar la guitarra.', ko: '음, 가끔 축구도 하고 기타 배운 지 두 달 됐어.', correct: true, branch: 'guitar' },
+              { es: '¿Puedo dejar las maletas aquí?', ko: '여기에 짐을 맡겨둘 수 있나요?', correct: false, reason: '운동이나 새로 배운 취미로 대화를 이어가 보세요!' }
+            ]
+          },
+          {
+            partnerByBranch: {
+              yoga: '¡Qué guay lo del yoga! Dicen que relaja muchísimo después de trabajar.',
+              guitar: '¡Qué pasada que toques la guitarra! Algún día tienes que tocar una canción.'
+            },
+            hintKo: '비슷한 취미가 많아서 기쁘다며 언젠가 같이 운동하거나 즐기자고 제안해 보세요.',
+            options: [
+              { es: '¡Venga, un día vamos juntos a entrenar o a montar en bici!', ko: '좋아, 언젠가 같이 운동하거나 자전거 타러 가자!', correct: true, branch: 'end' },
+              { es: 'Me alegra mucho que compartamos tantas aficiones parecidas.', ko: '우리가 비슷한 취미를 많이 공유해서 정말 기뻐.', correct: true, branch: 'end' },
+              { es: 'El aire acondicionado no funciona bien.', ko: '에어컨이 잘 안 돼요.', correct: false, reason: '취미 대화를 훈훈하게 마무리하며 같이 하자고 제안해 보세요!' }
+            ]
+          }
+        ],
+        surpriseTurn: {
+          titleKo: '돌발 상황! 내일 아침 같이 러닝 갈래요?',
+          partnerChat: '¡Oye, se me acaba de ocurrir! Mañana por la mañana salgo a correr suave por el Retiro. ¿Te apuntas?',
+          partnerRomance: '¡Tengo una idea genial! Mañana por la mañana podríamos alquilar unas bicis y dar una vuelta por el parque. ¿Qué dices?',
+          hintKo: '갑작스러운 운동 제안에 신나게 호응하며 답해 보세요!',
+          options: [
+            { es: '¡Claro que sí, me apunto! ¡A tope! Me encanta empezar el día así.', ko: '당연하지, 나도 낄게! 풀파워로 가자! 이렇게 하루 시작하는 거 너무 좋아.', correct: true, branch: 'surprise_ok' },
+            { es: '¡Qué planazo! Me pongo las zapatillas y nos vemos por la mañana.', ko: '최고의 계획이야! 운동화 신고 아침에 만나자.', correct: true, branch: 'surprise_ok' },
+            { es: '¿Necesito receta médica para esto?', ko: '이 약은 처방전이 필요한가요?', correct: false, reason: '내일 아침 운동/자전거 제안에 활기차게 답해 보세요!' }
+          ]
+        },
+        closingChat: '¡A tope! Mañana entrenamos juntos y luego nos hemos ganado un buen desayuno.',
+        closingRomance: '¡Qué ilusión compartir también nuestras aficiones! Mañana nos lo vamos a pasar genial.'
+      },
+      street: {
+        id: 'st_12',
+        es: '¡A tope!',
+        ko: '풀파워로! / 완전 열정적으로!',
+        exampleEs: '— ¿Listo para correr cinco kilómetros? — ¡Sí, a tope!',
+        exampleKo: '— 5킬로미터 달릴 준비됐어? — 응, 풀파워로 가자!',
+        when: '운동, 공부, 여행 등 어떤 일에 에너지를 100% 쏟아부으며 화이팅할 때 스페인 사람들이 즐겨 쓰는 응원 표현이에요.',
+        caution: '친한 사이에서 에너지 넘치게 쓰기 좋아요. 격식 있는 자리에서는 "Con mucha energía / Al cien por cien"이 더 단정해요.',
+        level: 'A1',
+        situation: 'hobby',
+        safety: 'friends',
+        verified: true
+      },
+      regionalTip: {
+        id: 'rt_12',
+        title: '운동·여가: zapatillas / piscina / hacer fotos',
+        spain: 'las zapatillas(운동화) · la piscina(수영장) · hacer fotos(사진 찍다)',
+        latam: 'los tenis/championes · la alberca/pileta · tomar fotos',
+        speakEs: 'Llevo mis zapatillas deportivas para correr y luego voy a la piscina.',
+        tip: '스페인 본토에서는 운동화를 "zapatillas(de deporte)", 수영장을 "piscina", 사진 찍다를 "hacer fotos"라고 해요. 중남미에서는 "tenis"(멕시코)·"championes"(우루과이), "alberca"(멕시코)·"pileta"(아르헨티나), "tomar fotos"를 자주 씁니다.',
+        caution: '스페인에서 "tenis"라고 하면 보통 스포츠 테니스 경기 자체를 뜻하니 운동화는 "zapatillas"가 정확해요!',
+        level: 'A2-preview',
+        situation: 'hobby',
+        safety: 'safe',
+        verified: true
+      }
+    },
+
+    {
+      day: 13,
+      id: 'day13',
+      situation: 'family_home',
+      icon: '🏠',
+      title: '가족·집',
+      subtitle: '가족 소개·집 구조·동네 생활 이야기',
+      canDo: '가족 구성원과 자신이 사는 집·방 구조를 현지 친구에게 자연스럽게 소개할 수 있어요',
+      storyRomance: '한결 가까워진 {nameKo}가 자신의 가족과 마드리드 집에 초대해 따뜻한 이야기를 나눠요.',
+      storyChat: '현지 친구와 가까워지면 꼭 나오는 주제! {nameKo}와 가족·집 소개를 연습해요.',
+      listening: {
+        chat: [
+          { es: 'Pasa, pasa, bienvenido a mi piso. Es pequeño pero entra muchísima luz.', ko: '들어와, 들어와, 우리 집에 온 걸 환영해. 작지만 햇빛이 엄청 잘 들어.' },
+          { es: 'Aquí está el salón y al fondo tienes la cocina y un balcón con plantas.', ko: '여기가 거실이고 안쪽에 부엌이랑 식물 있는 발코니가 있어.' },
+          { es: 'Mis padres viven en otro barrio y tengo un hermano menor que estudia aquí cerca.', ko: '부모님은 다른 동네에 사시고 여기 근처에서 공부하는 남동생이 한 명 있어.' },
+          { es: 'Oye, ¿y cómo es tu casa en Corea? ¿Tienes hermanos?', ko: '야, 한국에 있는 네 집은 어때? 형제나 자매 있어?' }
+        ],
+        romance: [
+          { es: 'Qué alegría que vengas a conocer mi piso. Siéntate en el salón, como en casa.', ko: '우리 집에 놀러 와 줘서 정말 기뻐. 거실에 편하게 앉아, 네 집처럼.' },
+          { es: 'Me mudé aquí el año pasado porque el barrio es tranquilo y está muy bien comunicado.', ko: '동네가 조용하고 교통이 아주 편리해서 작년에 여기로 이사했어.' },
+          { es: 'Los domingos solemos comer todos en familia con mis padres y mi hermana.', ko: '일요일에는 보통 부모님이랑 여자 형제랑 온 가족이 다 같이 밥을 먹어.' },
+          { es: 'Háblame de tu familia y de tu casa en Corea, me hace mucha ilusión saberlo.', ko: '네 가족이랑 한국 집 이야기도 들려줘, 정말 듣고 싶어.' }
+        ],
+        question: '방금 음성 메시지에서 상대가 소개한 자신의 집에 대한 설명으로 맞는 것은?',
+        options: [
+          { text: '햇빛이 잘 들거나 조용하고 교통이 편리한 아파트(piso)에 산다', correct: true, feedback: '정확해요! 스페인에서 아파트는 "piso", 거실은 "salón"이라는 걸 잘 들었어요.' },
+          { text: '바닷가 앞 3층 단독주택에 혼자 산다', correct: false, feedback: '다시 들어보세요! 마드리드 아파트(piso)와 거실(salón)을 소개했어요.' },
+          { text: '호텔에서 한 달째 지내고 있다', correct: false, feedback: '자신의 집(mi piso)에 초대해 공간을 소개하는 장면이에요!' }
+        ],
+        byConcept: {
+          chat: {
+            question: '상대의 집 구조와 가족 구성으로 맞는 것은?',
+            options: [
+              { text: '거실·부엌·식물 있는 발코니가 있고, 남동생이 한 명 있다', correct: true, feedback: '정확해요! "salón", "cocina", "balcón con plantas", "hermano menor"를 다 들었어요.' },
+              { text: '방이 다섯 개이고 언니가 두 명 있다', correct: false, feedback: '아담하지만 햇빛이 잘 드는 집이고 남동생(hermano menor)이 있다고 했어요!' },
+              { text: '발코니는 없고 부모님과 같은 집에 산다', correct: false, feedback: '부모님은 다른 동네에 사시고 발코니에 식물이 있다고 했어요!' }
+            ]
+          },
+          romance: {
+            question: '상대가 작년에 이 집으로 이사한 이유는?',
+            options: [
+              { text: '동네가 조용하고 교통이 아주 편리해서', correct: true, feedback: '정확해요! "el barrio es tranquilo y está muy bien comunicado"를 완벽히 캐치했어요.' },
+              { text: '회사 바로 옆이라 걸어서 1분 거리라서', correct: false, feedback: '조용한 동네(tranquilo)와 편리한 교통(bien comunicado) 때문이라고 했어요!' },
+              { text: '집세가 무료라서', correct: false, feedback: '동네 분위기와 교통 때문에 작년에 이사(me mudé)했다고 했어요!' }
+            ]
+          }
+        }
+      },
+      chunks: [
+        { id: 'd13_01', es: '¿Tienes hermanos o hermanas?', ko: '형제나 자매가 있어?', cue: '상대에게 형제자매가 있는지 물어보세요', note: '스페인어 복수 "hermanos"는 보통 남녀 형제자매를 통틀어 가리키지만, 이렇게 둘 다 물으면 더 친절해요.', filler: null, ustedTip: '존댓말은 "¿Tiene hermanos o hermanas?"예요.', level: 'A1', situation: 'family_home', safety: 'safe', verified: true },
+        { id: 'd13_02', es: 'Tengo una hermana mayor y un hermano menor.', ko: '누나(언니) 한 명이랑 남동생 한 명이 있어요.', cue: '손위 누나/언니와 남동생이 있다고 가족을 소개하세요', note: 'mayor = 나이가 더 많은(형/오빠/누나/언니), menor = 나이가 더 어린(동생).', filler: null, level: 'A1', situation: 'family_home', safety: 'safe', verified: true },
+        { id: 'd13_03', es: 'Mis padres viven cerca de Seúl.', ko: '부모님은 서울 근처에 사세요.', cue: '부모님이 서울 근처에 사신다고 말해보세요', note: 'mis padres = 나의 부모님(el padre 아버지, la madre 어머니).', filler: null, level: 'A1', situation: 'family_home', safety: 'safe', verified: true },
+        { id: 'd13_04', es: 'Vivo en un piso pequeño pero muy luminoso.', ko: '작지만 채광이 아주 좋은 아파트에 살아요.', cue: '작지만 햇빛이 잘 드는 아파트에 산다고 말해보세요', note: '스페인 본토에서는 아파트를 "el piso"라고 해요. luminoso = 채광이 좋은/밝은.', filler: null, level: 'A1', situation: 'family_home', safety: 'safe', verified: true },
+        { id: 'd13_05', es: 'Mi casa tiene dos habitaciones y un salón grande.', ko: '우리 집은 방 두 개랑 큰 거실이 있어요.', cue: '집에 방이 두 개 있고 거실이 넓다고 소개하세요', note: '스페인에서는 거실을 "el salón", 침실/방을 "la habitación"이라고 해요.', filler: null, level: 'A1', situation: 'family_home', safety: 'safe', verified: true },
+        { id: 'd13_06', es: 'La cocina es moderna y me gusta cocinar ahí.', ko: '부엌이 현대적이고 거기서 요리하는 걸 좋아해요.', cue: '부엌이 현대적이고 요리하기 좋다고 말해보세요', note: 'la cocina(부엌)와 cocinar(요리하다)를 한 세트로 외우면 금방 입에 붙어요.', filler: null, level: 'A1', situation: 'family_home', safety: 'safe', verified: true },
+        { id: 'd13_07', es: 'También hay un balcón con muchas plantas.', ko: '식물이 많은 발코니도 있어요.', cue: '식물을 키우는 발코니도 있다고 소개하세요', note: 'el balcón = 발코니. 마드리드 시내 아파트의 로망 같은 공간이에요.', filler: null, level: 'A1', situation: 'family_home', safety: 'safe', verified: true },
+        { id: 'd13_08', es: 'Mi barrio es tranquilo y está bien comunicado.', ko: '우리 동네는 조용하고 교통이 아주 편리해요.', cue: '동네가 조용하고 대중교통 연결이 좋다고 말해보세요', note: '"estar bien comunicado"는 지하철·버스 등 교통이 편리하다는 스페인 본토 부동산·일상 최빈출 표현!', filler: null, level: 'A1', situation: 'family_home', safety: 'safe', verified: true },
+        { id: 'd13_09', es: 'Pues los domingos solemos comer todos en familia.', ko: '음, 일요일에는 보통 온 가족이 다 같이 밥을 먹어요.', cue: '일요일에는 보통 온 가족이 함께 식사한다고 말하세요', note: 'en familia = 가족끼리 오붓하게. 스페인에서도 일요일 가족 점심은 아주 소중한 문화예요.', filler: 'pues', level: 'A1', situation: 'family_home', safety: 'safe', verified: true },
+        { id: 'd13_a2_01', es: 'El año pasado me mudé a mi piso actual cerca del metro.', ko: '작년에 지하철 근처 지금 사는 아파트로 이사했어요.', cue: '[A2 미리보기] 작년에 지하철 근처 지금 사는 아파트로 이사했다고 단순과거로 말해보세요', note: 'mudarse = 이사하다. 단순과거 1인칭 "me mudé(이사했다)" + "mi piso actual(지금 사는 아파트)".', filler: null, level: 'A2-preview', situation: 'family_home', safety: 'safe', verified: true },
+        { id: 'd13_a2_02', es: 'Me llevo muy bien con mi familia y hablamos casi cada día.', ko: '가족이랑 사이가 아주 좋아서 거의 매일 연락해요.', cue: '[A2 미리보기] 가족과 사이가 좋아 거의 매일 통화한다고 말해보세요', note: '"llevarse bien con ~" = ~와 사이가 좋다. 친구·동료·가족 관계 표현의 핵심!', filler: null, level: 'A2-preview', situation: 'family_home', safety: 'safe', verified: true },
+        { id: 'd13_b1_01', es: 'Me encantaría que algún día conocieras a mi familia en Corea.', ko: '언젠가 네가 한국에서 우리 가족을 만나보면 정말 좋겠어.', cue: '[고급 B1] 언젠가 한국에서 우리 가족을 꼭 만나면 좋겠다고 말해보세요', note: 'B1 소망 조건법 "Me encantaría que + 접속법 과거(conocieras)"! 진심 어린 감동 표현!', filler: null, level: 'B1-chunk', situation: 'family_home', safety: 'safe', verified: true }
+      ],
+      roleplay: {
+        turns: [
+          {
+            partnerChat: 'Oye, cuéntame un poco de tu familia. ¿Tienes hermanos o hermanas?',
+            partnerRomance: 'Me encanta saber más de tu vida en Corea. ¿Tienes hermanos o hermanas?',
+            hintKo: '가족 구성원(형제자매, 부모님)을 자연스럽게 소개해 보세요.',
+            options: [
+              { es: 'Tengo una hermana mayor y un hermano menor. Mis padres viven cerca de Seúl.', ko: '누나(언니) 하나랑 남동생 하나가 있어. 부모님은 서울 근처에 사셔.', correct: true, branch: 'siblings' },
+              { es: 'Me llevo muy bien con mi familia y los domingos solemos comer juntos.', ko: '가족이랑 사이가 아주 좋고 일요일엔 보통 다 같이 밥 먹어.', correct: true, branch: 'close' },
+              { es: 'Hace bastante calor al mediodía.', ko: '정오에는 꽤 더워요.', correct: false, reason: '가족에 대해 물어봤어요! 형제자매나 부모님 이야기로 답해 보세요.' }
+            ]
+          },
+          {
+            partnerByBranch: {
+              siblings: '¡Qué familia tan bonita! Aquí también nos encanta reunirnos en familia. ¿Y cómo es tu piso en Seúl?',
+              close: '¡Qué bien que estéis tan unidos! Oye, ¿y cómo es tu casa y tu barrio allí?'
+            },
+            hintKo: '내가 사는 집(방, 거실, 부엌, 발코니)이나 동네 특징을 소개해 보세요.',
+            options: [
+              { es: 'Vivo en un piso pequeño pero muy luminoso, con un balcón con plantas.', ko: '작지만 채광이 좋은 아파트에 살고 식물이 있는 발코니도 있어.', correct: true, branch: 'bright' },
+              { es: 'Mi casa tiene dos habitaciones y un salón grande. Mi barrio es tranquilo y está bien comunicado.', ko: '방 두 개랑 큰 거실이 있어. 우리 동네는 조용하고 교통이 편리해.', correct: true, branch: 'quiet' },
+              { es: '¿Cuántas pastillas tengo que tomar al día?', ko: '하루에 알약을 몇 알 먹어야 하나요?', correct: false, reason: '사는 집과 동네 모습을 소개해 보세요!' }
+            ]
+          },
+          {
+            partnerByBranch: {
+              bright: '¡Suena súper acogedor! Seguro que con tantas plantas se está de maravilla.',
+              quiet: '¡Qué lujo vivir en un barrio tranquilo y bien comunicado! Así da gusto volver a casa.'
+            },
+            hintKo: '따뜻한 분위기로 가족이나 집 초대를 이야기하며 마무리해 보세요.',
+            options: [
+              { es: '¡Qué a gusto se está aquí! Me encantaría que algún día conocieras a mi familia en Corea.', ko: '여기 진짜 편하고 좋다! 언젠가 한국에서 우리 가족도 만나면 좋겠어.', correct: true, branch: 'end' },
+              { es: 'La cocina es moderna y me gusta cocinar ahí. Cuando vengas a Seúl te invito a cenar.', ko: '부엌이 현대적이고 요리하는 걸 좋아해. 서울 오면 저녁 대접할게.', correct: true, branch: 'end' },
+              { es: '¿Dónde puedo comprar un billete de metro?', ko: '지하철 표는 어디서 살 수 있나요?', correct: false, reason: '가족·집 이야기를 따뜻하게 마무리해 보세요!' }
+            ]
+          }
+        ],
+        surpriseTurn: {
+          titleKo: '돌발 상황! 상대가 이사한 지 얼마나 됐는지 물어봤어요!',
+          partnerChat: '¡Ah, una curiosidad! ¿Llevas mucho tiempo viviendo en ese piso o te mudaste hace poco?',
+          partnerRomance: '¡Oye, qué bonito suena tu barrio! ¿Vives en ese piso desde hace mucho tiempo?',
+          hintKo: '작년에 지하철 근처 이 집으로 이사했다고 자연스럽게 대답해 보세요!',
+          options: [
+            { es: 'El año pasado me mudé a mi piso actual cerca del metro y estoy encantado.', ko: '작년에 지하철 근처 지금 사는 아파트로 이사했는데 아주 만족해.', correct: true, branch: 'surprise_ok' },
+            { es: 'Pues me mudé hace poco porque la zona está muy bien comunicada.', ko: '음, 교통이 아주 편리해서 얼마 전에 이사했어.', correct: true, branch: 'surprise_ok' },
+            { es: 'Parece que va a llover esta tarde.', ko: '오늘 오후에 비가 올 것 같아요.', correct: false, reason: '이사 시기와 이유를 묻는 질문이에요! 이사(me mudé) 표현으로 답해 보세요.' }
+          ]
+        },
+        closingChat: '¡Qué conversación tan cercana! Ya sabemos muchísimo de nuestras familias y casas.',
+        closingRomance: 'Ojalá algún día pueda conocer tu casa en Seúl y saludar a tu familia. ¡Qué bonito plan!'
+      },
+      street: {
+        id: 'st_13',
+        es: '¡Qué a gusto se está aquí!',
+        ko: '여기 있으니까 진짜 편하고 좋다!',
+        exampleEs: '— Siéntate en el salón, ponte cómodo. — ¡Gracias, qué a gusto se está aquí!',
+        exampleKo: '— 거실에 편하게 앉아. — 고마워, 여기 있으니까 진짜 아늑하고 좋다!',
+        when: '친구 집 거실이나 따뜻한 테라스에 앉았을 때 몸과 마음이 편안하고 행복하다는 걸 전하는 스페인 본토 최고급 힐링 표현이에요.',
+        caution: '누구에게나 칭찬이 되는 아주 안전하고 따뜻한 표현이에요! 초대해 준 호스트가 정말 기뻐합니다.',
+        level: 'A1',
+        situation: 'family_home',
+        safety: 'safe',
+        verified: true
+      },
+      regionalTip: {
+        id: 'rt_13',
+        title: '집·생활 단어: piso / salón / nevera / móvil',
+        spain: 'el piso(아파트) · el salón(거실) · la nevera(냉장고) · el móvil(휴대폰)',
+        latam: 'el departamento · la sala · el refrigerador/heladera · el celular',
+        speakEs: 'Dejo el móvil en el salón y saco agua fría de la nevera.',
+        tip: '집 안 사물과 주거 표현은 스페인 본토와 중남미 차이가 가장 뚜렷해요. 스페인에서는 "piso(아파트), salón(거실), nevera(냉장고), móvil(휴대폰)"이 기본이며, 중남미에서는 "departamento, sala, refrigerador/heladera, celular"를 주로 씁니다.',
+        caution: '스페인에서 "piso"는 아파트 뜻이 강해요. 1층·2층 같은 층수는 "planta"라고 구분해서 쓰면 현지인 느낌 100%!',
+        level: 'A2-preview',
+        situation: 'family_home',
+        safety: 'safe',
+        verified: true
+      }
+    },
+
+    {
+      day: 14,
+      id: 'day14',
+      situation: 'capstone',
+      icon: '🏁',
+      title: '복습·종합 미션',
+      subtitle: '마드리드 하루 완주·A1 총정리 실전 대화',
+      canDo: '숙소·교통·날씨·컨디션·약속·취향까지 14일간 익힌 A1 표현을 엮어 마드리드 하루를 완주할 수 있어요',
+      storyRomance: '드디어 14일째 마지막 미션! {nameKo}와 마드리드에서의 완벽한 하루를 스페인어로 직접 이끌어 봐요.',
+      storyChat: 'A1 14일 코스 최종 관문! {nameKo}와 마드리드 하루 일정을 처음부터 끝까지 스페인어로 완주해요.',
+      listening: {
+        chat: [
+          { es: '¡Enhorabuena! Hoy es el día catorce y ya hablas con muchísima soltura.', ko: '축하해! 오늘이 벌써 14일째인데 이제 스페인어를 엄청 자연스럽게 말하네.' },
+          { es: 'Nuestro reto final es organizar un día entero por Madrid: hotel, metro, café, tapas y compras.', ko: '우리 최종 미션은 마드리드 하루 일정 전체를 짜는 거야: 호텔, 지하철, 커피, 타파스, 쇼핑까지!' },
+          { es: 'Hace un tiempo estupendo, así que primero dejamos las maletas y cogemos la línea uno al centro.', ko: '날씨가 끝내주니까 먼저 캐리어 맡기고 1호선 타고 시내로 가자.' },
+          { es: 'Luego paramos en una terraza y compramos un recuerdo bonito para tu familia. ¿Listo?', ko: '그다음엔 테라스에 잠깐 쉬고 네 가족 줄 예쁜 기념품도 사자. 준비됐어?' }
+        ],
+        romance: [
+          { es: 'No me puedo creer que ya llevemos dos semanas enteras hablando cada día en español.', ko: '벌써 꼬박 2주 동안 매일 스페인어로 이야기했다니 믿기지가 않아.' },
+          { es: 'Hoy hace un tiempo estupendo para nuestra ruta especial de despedida por Madrid.', ko: '오늘 우리 마드리드 스페셜 코스를 돌기 딱 좋은 멋진 날씨야.' },
+          { es: 'Primero dejamos la maleta en recepción, cogemos el metro al centro y desayunamos café con leche.', ko: '먼저 프런트에 캐리어 맡기고 지하철 타고 시내 가서 카페 콘 레체로 아침 먹자.' },
+          { es: 'Después comemos tapas en la plaza y elegimos un recuerdo para tu familia. ¡Qué ganas!', ko: '그다음엔 광장에서 타파스 먹고 네 가족 선물도 고르자. 너무 기대돼!' }
+        ],
+        question: '방금 음성 메시지에서 오늘 마드리드 종합 미션 일정의 첫 순서는?',
+        options: [
+          { text: '짐을 맡기고 지하철을 타고 시내로 이동하기', correct: true, feedback: '정확해요! "dejamos las maletas / la maleta"와 "cogemos la línea uno / el metro al centro"를 완벽히 들었어요.' },
+          { text: '약국에 들러 감기약을 사고 호텔에서 쉬기', correct: false, feedback: '다시 들어보세요! 오늘은 날씨가 아주 좋고 짐을 맡긴 뒤 지하철로 시내에 가는 일정이에요.' },
+          { text: '헬스장에서 두 시간 운동한 뒤 공항 가기', correct: false, feedback: '호텔 짐 보관 → 지하철 → 커피·타파스 → 가족 기념품 쇼핑 순서예요!' }
+        ],
+        byConcept: {
+          chat: {
+            question: '최종 미션에서 마지막에 사기로 한 것은 무엇인가요?',
+            options: [
+              { text: '가족에게 줄 예쁜 기념품(un recuerdo bonito para tu familia)', correct: true, feedback: '빙고! Day 5 쇼핑과 Day 13 가족 표현이 자연스럽게 이어졌어요!' },
+              { text: '겨울용 두꺼운 코트', correct: false, feedback: '가족을 위한 기념품(un recuerdo para tu familia)을 사자고 했어요!' },
+              { text: '새 교통카드 세 장', correct: false, feedback: '테라스에서 쉬고 가족 줄 기념품을 사자고 했어요!' }
+            ]
+          },
+          romance: {
+            question: '지하철로 시내에 도착해 먹기로 한 아침과 점심 메뉴는?',
+            options: [
+              { text: '아침은 카페 콘 레체, 이후 광장에서 타파스', correct: true, feedback: '정확해요! Day 2 카페와 Day 6 타파스 표현을 완벽히 알아들었어요.' },
+              { text: '아침은 오렌지 주스, 저녁은 피자', correct: false, feedback: '카페 콘 레체(café con leche)와 타파스(tapas)라고 했어요!' },
+              { text: '호텔 조식 뷔페만 먹기', correct: false, feedback: '시내로 나가서 카페 콘 레체와 광장 타파스를 즐기기로 했어요!' }
+            ]
+          }
+        }
+      },
+      chunks: [
+        { id: 'd14_01', es: '¡Buenos días! Hoy hace un tiempo estupendo para pasear.', ko: '좋은 아침! 오늘 산책하기 정말 멋진 날씨네요.', cue: '화창한 아침, 산책하기 정말 좋은 날씨라고 인사하세요', note: 'Day 1 인사 + Day 10 날씨 복습! estupendo = 굉장한/멋진(스페인 본토 인기 형용사).', filler: null, level: 'A1', situation: 'capstone', safety: 'safe', verified: true },
+        { id: 'd14_02', es: 'Primero paso por la recepción y dejo la maleta.', ko: '먼저 프런트에 들러서 캐리어를 맡길게요.', cue: '먼저 호텔 프런트에 들러 짐을 맡기겠다고 말하세요', note: 'Day 8 호텔 복습! pasar por ~ = ~에 잠시 들르다.', filler: null, level: 'A1', situation: 'capstone', safety: 'safe', verified: true },
+        { id: 'd14_03', es: 'Luego cogemos la línea uno hasta el centro.', ko: '그다음에 1호선을 타고 시내까지 가요.', cue: '그다음에 지하철 1호선을 타고 시내까지 가자고 말하세요', note: 'Day 3 길 찾기 + Day 9 교통 복습! Primero(먼저) → Luego(그다음에)로 일정을 연결해요.', filler: null, level: 'A1', situation: 'capstone', safety: 'safe', verified: true },
+        { id: 'd14_04', es: 'Por el camino podemos tomar un café con leche.', ko: '가는 길에 카페 콘 레체 한 잔 마실 수 있어요.', cue: '가는 길에 카페 콘 레체를 마시자고 제안하세요', note: 'Day 2 카페 복습! por el camino = 가는 길에.', filler: null, level: 'A1', situation: 'capstone', safety: 'safe', verified: true },
+        { id: 'd14_05', es: 'Si te cansas un poco, descansamos en una terraza.', ko: '좀 피곤하면 테라스에서 잠깐 쉬자.', cue: '조금 피곤해지면 야외 테라스에서 쉬자고 배려해 보세요', note: 'Day 7 주말 + Day 11 컨디션 복습! cansarse = 피곤해지다.', filler: null, level: 'A1', situation: 'capstone', safety: 'safe', verified: true },
+        { id: 'd14_06', es: 'A ver, ¿te apetece comer tapas cerca de la plaza?', ko: '어디 보자, 광장 근처에서 타파스 먹을래?', cue: '광장 근처에서 타파스를 먹고 싶은지 물어보세요', note: 'Day 6 타파스 복습! "A ver" + "¿te apetece...?"는 스페인 현지 회화의 정석!', filler: 'a ver', level: 'A1', situation: 'capstone', safety: 'safe', verified: true },
+        { id: 'd14_07', es: 'Me encuentro genial y tengo mucha energía hoy.', ko: '오늘 컨디션이 최고고 에너지가 넘쳐요.', cue: '오늘 몸 상태가 아주 좋고 활력이 넘친다고 말해보세요', note: 'Day 11 몸 상태 + Day 12 에너지 복습!', filler: null, level: 'A1', situation: 'capstone', safety: 'safe', verified: true },
+        { id: 'd14_08', es: 'Vale, después compramos un recuerdo para mi familia.', ko: '좋아, 그다음에 가족 줄 기념품을 하나 사자.', cue: '식사 후에 가족에게 줄 기념품을 사자고 일정을 정하세요', note: 'Day 5 쇼핑 + Day 13 가족 복습! un recuerdo = 기념품/추억.', filler: 'vale', level: 'A1', situation: 'capstone', safety: 'safe', verified: true },
+        { id: 'd14_09', es: 'Muchas gracias por enseñarme Madrid estas dos semanas.', ko: '이 2주 동안 마드리드를 구경시켜 줘서 정말 고마워.', cue: '2주간 마드리드를 안내해 준 상대에게 진심으로 고맙다고 말하세요', note: 'enseñar = 가르치다 / 보여주다(도시나 집을 구경시켜 줄 때도 써요!).', filler: null, level: 'A1', situation: 'capstone', safety: 'safe', verified: true },
+        { id: 'd14_a2_01', es: 'En estas dos semanas he aprendido a defenderme en español.', ko: '이 2주 동안 스페인어로 스스로 소통하는 법을 배웠어요.', cue: '[A2 미리보기] 2주 동안 스페인어로 혼자 해내는 법을 배웠다고 현재완료로 말해보세요', note: '"defenderse en + 언어"는 외국어로 실전 의사소통을 해낸다는 원어민 핵심 표현이에요!', filler: null, level: 'A2-preview', situation: 'capstone', safety: 'safe', verified: true },
+        { id: 'd14_a2_02', es: 'Seguiré practicando cada día para hablar con más soltura.', ko: '더 유창하게 말할 수 있도록 매일 계속 연습할 거예요.', cue: '[A2 미리보기] 더 유창해지려고 매일 계속 연습하겠다고 다짐을 말해보세요', note: '"seguir + 현재분사" = 계속 ~하다. 단순미래 "Seguiré practicando"로 졸업 후 다짐 완성!', filler: null, level: 'A2-preview', situation: 'capstone', safety: 'safe', verified: true },
+        { id: 'd14_b1_01', es: 'Espero que volvamos a vernos pronto y que hablemos todavía mejor.', ko: '곧 다시 만나서 스페인어를 훨씬 더 잘 말할 수 있길 바라.', cue: '[고급 B1] 곧 다시 만나 더 유창하게 대화하길 바란다고 멋지게 마무리하세요', note: 'B1 희망 접속법 "Espero que volvamos... y que hablemos"! 14일 코스 대미를 장식하는 문장!', filler: null, level: 'B1-chunk', situation: 'capstone', safety: 'safe', verified: true }
+      ],
+      roleplay: {
+        turns: [
+          {
+            partnerChat: '¡Buenos días, campeón! Hoy es nuestro gran día de misión en Madrid. ¿Cómo te encuentras y por dónde empezamos?',
+            partnerRomance: '¡Buenos días! Qué ganas tenía de pasar este día especial contigo. ¿Cómo te encuentras y cómo empezamos?',
+            hintKo: '오늘 컨디션이 좋다고 답하며 호텔 짐 보관과 시내 이동 순서를 제안해 보세요.',
+            options: [
+              { es: 'Me encuentro genial. Primero paso por la recepción, dejo la maleta y cogemos la línea uno.', ko: '컨디션 최고야. 먼저 프런트 들러서 캐리어 맡기고 1호선 타자.', correct: true, branch: 'hotel_metro' },
+              { es: '¡Hoy hace un tiempo estupendo! Por el camino podemos tomar un café con leche.', ko: '오늘 날씨 진짜 끝내줘! 가는 길에 카페 콘 레체 한 잔 마시자.', correct: true, branch: 'coffee_walk' },
+              { es: 'Estoy hecho polvo y tengo fiebre.', ko: '완전 녹초고 열이 나요.', correct: false, reason: '14일 완주 종합 미션의 활기찬 시작이에요! 컨디션·일정 표현으로 답해 보세요.' }
+            ]
+          },
+          {
+            partnerByBranch: {
+              hotel_metro: '¡Qué organización tan perfecta! Ya estamos en el centro y entra un poco de hambre. ¿Qué te apetece hacer ahora?',
+              coffee_walk: '¡Qué desayuno tan rico! Ya estamos cerca de la plaza mayor. ¿Cómo seguimos la tarde?'
+            },
+            hintKo: '타파스 식사, 테라스 휴식, 가족 기념품 쇼핑으로 일정을 자연스럽게 이어가 보세요.',
+            options: [
+              { es: 'A ver, ¿te apetece comer tapas cerca de la plaza y luego descansar en una terraza?', ko: '어디 보자, 광장 근처에서 타파스 먹고 테라스에서 좀 쉴래?', correct: true, branch: 'tapas' },
+              { es: 'Vale, después compramos un recuerdo bonito para mi familia.', ko: '좋아, 그다음에 우리 가족 줄 예쁜 기념품 하나 사자.', correct: true, branch: 'gift' },
+              { es: '¿En qué planta está el ascensor?', ko: '엘리베이터가 몇 층에 있나요?', correct: false, reason: '시내 일정(타파스·테라스·기념품 쇼핑)을 제안해 보세요!' }
+            ]
+          },
+          {
+            partnerByBranch: {
+              tapas: '¡Qué día tan redondo! Me impresiona todo lo que has mejorado en solo catorce días.',
+              gift: '¡Seguro que a tu familia le encanta el detalle! Has llevado toda la conversación de maravilla.'
+            },
+            hintKo: '2주간 고마웠다는 인사와 앞으로 계속 연습하겠다는 멋진 다짐으로 마무리하세요!',
+            options: [
+              { es: 'Muchas gracias por enseñarme Madrid estas dos semanas. He aprendido a defenderme en español.', ko: '2주 동안 마드리드 구경시켜 줘서 고마워. 스페인어로 소통하는 법을 배웠어.', correct: true, branch: 'end' },
+              { es: 'Seguiré practicando cada día. ¡Espero que volvamos a vernos pronto!', ko: '매일 계속 연습할게. 곧 다시 만나길 바라!', correct: true, branch: 'end' },
+              { es: '¿Tienes una talla más grande?', ko: '한 치수 더 큰 거 있나요?', correct: false, reason: '14일 코스를 마무리하는 감사와 다짐 인사를 골라보세요!' }
+            ]
+          }
+        ],
+        surpriseTurn: {
+          titleKo: '최종 돌발 질문! A1 14일을 마친 지금, 스페인어 어때요?',
+          partnerChat: '¡Última pregunta sorpresa antes de celebrar la graduación! Después de estos catorce días, ¿qué tal te ves hablando español en Madrid?',
+          partnerRomance: '¡Una última pregunta antes de brindar por tu graduación! Después de estas dos semanas juntos, ¿cómo te sientes hablando español?',
+          hintKo: '14일 완주 소감과 앞으로의 자신감을 스페인어로 멋지게 표현해 보세요!',
+          options: [
+            { es: '¡Ya está chupado! Seguiré practicando cada día para hablar con más soltura.', ko: '이제 식은 죽 먹기야! 더 유창하게 말하도록 매일 계속 연습할게.', correct: true, branch: 'surprise_ok' },
+            { es: 'Me siento mucho más seguro y espero que volvamos a vernos pronto para hablar todavía mejor.', ko: '훨씬 자신감이 생겼어, 곧 다시 만나서 더 잘 말할 수 있으면 좋겠어.', correct: true, branch: 'surprise_ok' },
+            { es: 'Perdone, ¿me puede dar otra toalla?', ko: '실례지만 수건 하나 더 주실 수 있나요?', correct: false, reason: '14일 완주 소감과 자신감을 멋지게 말해 보세요!' }
+          ]
+        },
+        closingChat: '¡Enhorabuena! Has completado los 14 días del curso A1 hablando español de verdad. ¡A por el A2!',
+        closingRomance: '¡Qué dos semanas tan inolvidables contigo! Has hablado un español precioso, ¡seguimos aprendiendo juntos!'
+      },
+      street: {
+        id: 'st_14',
+        es: '¡Está chupado!',
+        ko: '식은 죽 먹기야! / 완전 쉬워!',
+        exampleEs: '— ¿Ya sabes pedir en un bar y coger el metro? — ¡Sí, ya está chupado!',
+        exampleKo: '— 이제 바에서 주문하고 지하철 타는 거 다 할 줄 알아? — 응, 이제 식은 죽 먹기야!',
+        when: '처음엔 어려워 보였지만 이제는 아주 쉽고 만만해졌을 때 쓰는 스페인 본토 대표 구어 표현이에요.',
+        caution: '친구나 동료와 가볍게 웃으며 쓰기 좋아요. 격식 있는 자리에서는 "Es muy fácil / Es sencillo"를 써요.',
+        level: 'A1',
+        situation: 'capstone',
+        safety: 'friends',
+        verified: true
+      },
+      regionalTip: {
+        id: 'rt_14',
+        title: '일상 마무리: ordenador / pasarlo genial / vale',
+        spain: 'el ordenador(컴퓨터) · pasarlo genial(즐겁게 보내다) · vale',
+        latam: 'la computadora(컴퓨터) · pasarla súper(즐겁게 보내다) · dale/está bien',
+        speakEs: 'Me lo he pasado genial en Madrid y seguiré practicando en el ordenador.',
+        tip: '스페인 본토에서는 컴퓨터를 "el ordenador", 즐거운 시간을 보내다를 남성 대명사 "lo"를 써서 "pasarlo genial/bien"이라고 말해요. 중남미에서는 "la computadora", 여성 대명사 "la"를 써서 "pasarla súper/bien"을 더 많이 씁니다.',
+        caution: '14일 동안 스페인 본토 표현을 탄탄히 다졌으니, 앞으로 중남미 표현을 만나도 문맥으로 금방 이해할 수 있어요!',
+        level: 'A2-preview',
+        situation: 'capstone',
+        safety: 'safe',
+        verified: true
+      }
     }
   ];
 
-  // Flatten helper map for all core chunks (A1 + A2-preview + B1-chunk) + 7 street expressions
+  // Flatten helper map for all core chunks (A1 + A2-preview + B1-chunk) + 14 street expressions
   const ALL_CHUNKS = [];
   const CHUNK_BY_ID = {};
   DAYS.forEach(d => {
@@ -3072,15 +4059,22 @@ body.theme-chat .listen-sub-row.is-speaking {
     { id: 'advanced', label: '고급(B1)', short: '🔥 고급', emoji: '🔥', desc: '심화 B1 표현 중심' }
   ];
 
-  const A1_EXPANSION_PREVIEW = [
-    { day: 8, icon: '🏥', title: '병원·약국 응급 표현', sample: 'Me duele la cabeza / ¿Tiene algo para...?' },
-    { day: 9, icon: '🏨', title: '숙소·호텔 체크인 & 요청', sample: 'Tengo una reserva / ¿A qué hora es el desayuno?' },
-    { day: 10, icon: '🚆', title: '기차·대중교통 표 예매', sample: 'Un billete de ida y vuelta a Sevilla' },
-    { day: 11, icon: '🎨', title: '취미·하루 일과 이야기', sample: 'Suelo correr por la mañana / Hoy he ido al gimnasio' },
-    { day: 12, icon: '💭', title: '감정·의견 자연스럽게 말하기', sample: 'Creo que sí / ¡Qué pena! / Me parece buena idea' },
-    { day: 13, icon: '📱', title: '메신저·전화로 약속 조율', sample: '¿Podemos cambiarlo para el jueves?' },
-    { day: 14, icon: '🧳', title: '마드리드 친구와 1박2일 여행', sample: '¿Reservamos el tren con antelación?' }
+  const A2_NEXT_COURSE_PREVIEW = [
+    { day: 15, icon: '📖', title: '과거 경험·추억 이야기하기', sample: 'El verano pasado viajé por el sur y me encantó' },
+    { day: 16, icon: '🧾', title: '식당·숙소 문제 해결 & 요청', sample: 'Disculpe, creo que hay un error en la cuenta' },
+    { day: 17, icon: '📱', title: '전화·메신저로 약속 조율', sample: '¿Te importa si lo pasamos al jueves por la tarde?' },
+    { day: 18, icon: '🚆', title: '장거리 기차·공항 지연 대처', sample: 'Mi tren viene con retraso, ¿hay otro enlace?' },
+    { day: 19, icon: '💭', title: '의견·감정 비교해서 말하기', sample: 'A mí me parece mejor idea, aunque entiendo tu punto' },
+    { day: 20, icon: '🎉', title: '스페인 현지 문화·축제 수다', sample: 'Me encantaría ver las fiestas del barrio contigo' },
+    { day: 21, icon: '🌟', title: 'A2 실전 마무리 프리토킹', sample: 'Cada vez me siento más cómodo hablando en español' }
   ];
+
+  function getNextUncompletedDay(fallbackDay) {
+    const completed = (state && state.progress && Array.isArray(state.progress.completedDays)) ? state.progress.completedDays : [];
+    const next = DAYS.map(d => d.day).find(n => !completed.includes(n));
+    if (next) return next;
+    return typeof fallbackDay === 'number' ? fallbackDay : (DAYS[0] ? DAYS[0].day : 1);
+  }
 
   function getLevelPref() {
     const raw = state && state.profile && state.profile.levelPref;
@@ -3094,7 +4088,12 @@ body.theme-chat .listen-sub-row.is-speaking {
   }
 
   function isGraduatedMode() {
-    return Boolean(state && state.progress && Array.isArray(state.progress.completedDays) && state.progress.completedDays.length >= 7);
+    return Boolean(
+      state &&
+      state.progress &&
+      Array.isArray(state.progress.completedDays) &&
+      DAYS.every(d => state.progress.completedDays.includes(d.day))
+    );
   }
 
   function renderLevelPrefSelector() {
@@ -3184,7 +4183,8 @@ body.theme-chat .listen-sub-row.is-speaking {
     { id: 'fast_responder', emoji: '⚡', title: '번개 대답', desc: '제한 시간 절반 안 빠른 대답 3회' },
     { id: 'streak_5', emoji: '🎯', title: '5연속 명중', desc: '루프 중 5연속 정답 달성' },
     { id: 'surprise_master', emoji: '🎲', title: '돌발 해결사', desc: '롤플레이 돌발 질문 정답' },
-    { id: 'all_7_days', emoji: '🏆', title: '7일 코스 정복', desc: '7일 코스 전체 완주' }
+    { id: 'all_7_days', emoji: '🏆', title: '1주차 7일 정복', desc: 'Day 1~7 기초 생존 코스 완주' },
+    { id: 'all_14_days', emoji: '👑', title: '14일 코스 정복', desc: 'A1 14일 코스 전체 완주' }
   ];
 
   const INTIMACY_EVENTS = [
@@ -3732,6 +4732,7 @@ body.theme-chat .listen-sub-row.is-speaking {
     if ((st.maxCombo || 0) >= 5) unlock('streak_5');
     if ((st.surpriseSolved || 0) >= 1) unlock('surprise_master');
     if (p.completedDays.length >= 7) unlock('all_7_days');
+    if (isGraduatedMode()) unlock('all_14_days');
     return unlocked;
   }
 
@@ -4024,17 +5025,31 @@ body.theme-chat .listen-sub-row.is-speaking {
   // =========================================================================
   const VOCAB_DICT = {
     "a": ["~에 / ~로", "전치사", "방향·목적지·시간(~시에)을 나타내며, a + el은 al로 축약돼요."],
+    "abierta": ["열려 있는 (여성)", "형용사", "abierto(열린)의 여성 단수형. 'farmacia abierta(문 연 약국)'처럼 써요."],
+    "abrigo": ["코트 / 겨울 외투", "명사", "남성 명사(el abrigo). 겨울철 두꺼운 겉옷을 말해요."],
+    "acaba": ["끝나다 / 방금 ~하다", "동사", "원형 acabar의 현재 3인칭 단수. 'se me acaba de ocurrir(방금 떠올랐다)'로 자주 써요."],
     "acabado": ["끝낸 / 마친", "동사(과거분사)", "원형 acabar(끝내다)의 과거분사. haber와 결합해 현재완료(he acabado 등)를 만들어요."],
     "acabo": ["방금 ~하다 / 끝내다", "동사", "원형 acabar의 현재 1인칭 단수(yo). 'acabo de + 동사원형'은 '방금 막 ~했다'는 필수 표현이에요."],
     "acabó": ["끝났다", "동사", "원형 acabar(끝나다)의 단순과거 3인칭 단수(él/ella). 'se acabó'는 '다 떨어졌다/끝났다'는 뜻이에요."],
     "acaso": ["혹시 / 만일", "부사", "'por si acaso(혹시 모르니까)' 숙어로 자주 쓰여요."],
     "aceitunas": ["올리브", "명사", "여성 명사 la aceituna의 복수형. 스페인 바에서 기본 타파스로 자주 나와요."],
+    "acogedor": ["아늑한 / 포근한", "형용사", "남성 단수형(여성 acogedora). 호텔·카페·집 분위기가 따뜻할 때 써요."],
     "acogedora": ["아늑한 / 포근한", "형용사", "acogedor(아늑한)의 여성 단수형. 카페·방·식당 분위기를 묘사할 때 써요."],
     "acompaño": ["데려다주다 / 동행하다", "동사", "원형 acompañar(동행하다)의 현재 1인칭 단수(yo). 'Te acompaño(내가 같이 가줄게)'로 써요."],
+    "acondicionado": ["냉방의 / 조절된", "형용사", "'aire acondicionado(에어컨)' 고정 조합으로 필수예요."],
+    "actual": ["현재의 / 지금의", "형용사", "남성·여성 형태가 같아요. 영어 'actual(실제의)'과 뜻이 달라 주의! 'mi piso actual(지금 사는 아파트)'."],
+    "además": ["게다가 / 또한", "부사", "앞선 말에 내용을 자연스럽게 덧붙일 때 자주 쓰는 연결어예요."],
+    "aficiones": ["취미들", "명사", "la afición의 복수형. 'compartir aficiones(취미를 공유하다)'."],
+    "afición": ["취미 / 애호", "명사", "여성 명사(la afición). 여가 취미나 좋아하는 분야를 말해요."],
+    "agradable": ["기분 좋은 / 쾌적한", "형용사", "남성·여성 형태가 같아요. 날씨·분위기·사람 모두에 써요."],
     "agua": ["물", "명사", "여성 명사지만 강세 a로 시작해 단수에서는 el agua라고 써요(복수 las aguas)."],
+    "aguanta": ["버티다 / 유지되다", "동사", "원형 aguantar의 현재 3인칭 단수. 날씨가 맑게 버텨줄 때도 써요."],
+    "ah": ["아!", "감탄사", "갑자기 무언가 생각났거나 깨달았을 때 내뱉는 추임새예요."],
     "ahora": ["지금", "부사", "'ahora mismo(바로 지금)', 'hasta ahora(이따 봐)'처럼 자주 쓰여요."],
     "ahí": ["거기", "부사", "청자 근처나 눈앞에 보이는 장소를 가리킬 때 써요(aquí-ahí-allí)."],
+    "aire": ["공기 / 바람", "명사", "남성 명사(el aire). 'aire acondicionado(에어컨)', 'aire libre(야외)'."],
     "al": ["~에 / ~로 (a + el)", "전치사+관사", "전치사 a와 남성 정관사 el의 필수 축약형이에요."],
+    "alegra": ["기쁘게 하다", "동사", "원형 alegrar의 현재 3인칭 단수. 'Me alegra que + 접속법(~해서 기쁘다)'."],
     "alegro": ["기쁘다", "동사", "재귀동사 alegrarse의 현재 1인칭 단수(yo). 'Me alegro mucho(정말 기뻐)'가 관용 표현이에요."],
     "alegría": ["기쁨 / 반가움", "명사", "여성 명사(la alegría). '¡Qué alegría!(정말 반갑다/기쁘다!)'로 감탄해요."],
     "alergia": ["알레르기", "명사", "여성 명사(la alergia). 'tener alergia a ~(에 알레르기가 있다)'로 써요."],
@@ -4042,46 +5057,74 @@ body.theme-chat .listen-sub-row.is-speaking {
     "algo": ["무언가 / 조금", "대명사/부사", "'tomar algo(뭐 좀 마시다)', 'algo picante(좀 매운 것)'처럼 활용 폭이 넓어요."],
     "algodón": ["면 / 코튼", "명사", "남성 명사(el algodón). 'de algodón(면 소재의)'처럼 옷 소재를 말할 때 써요."],
     "alguna": ["어떤 / 몇몇의", "형용사", "alguno의 여성 단수형. 질문에서 '¿Tienes alguna...?(~가 있니?)'로 써요."],
+    "algún": ["어떤 / 어느", "형용사", "alguno가 남성 단수 명사 앞에서 줄어든 형태(algún deporte, algún día)."],
     "allí": ["저기 / 거기", "부사", "화자·청자 모두에게서 떨어진 장소를 가리켜요."],
+    "alquilar": ["빌리다 / 대여하다", "동사", "동사 원형(-ar 규칙). 자전거·차·집을 빌릴 때 써요."],
+    "amables": ["친절한 (복수)", "형용사", "amable(친절한)의 복수형. 남녀 모두 형태가 같아요."],
     "ambiente": ["분위기", "명사", "남성 명사(el ambiente). 'buen ambiente(좋은 분위기)'로 바·동네 분위기를 말해요."],
     "amigo": ["친구 (남성)", "명사", "남성 명사(el amigo). 여성형은 amiga예요."],
     "amigos": ["친구들", "명사", "amigo의 복수형. 남녀가 섞여 있어도 남성 복수형 amigos를 써요."],
     "andalucía": ["안달루시아", "고유명사", "스페인 남부 지방(세비야·그라나다·말라가 등)."],
     "andando": ["걸어서", "동사(현재분사)", "원형 andar(걷다)의 현재분사. 'ir andando(걸어가다)'로 이동 수단을 말해요."],
     "andas": ["지내다 / 다니다", "동사", "원형 andar의 현재 2인칭 단수(tú). '¿Cómo andas?(어떻게 지내?)'처럼 안부를 물어요."],
+    "andén": ["승강장 / 플랫폼", "명사", "남성 명사(el andén). 지하철·기차 타는 곳을 가리켜요."],
     "animado": ["활기찬 / 신난", "형용사", "동사 animar의 과거분사형 형용사. 시장·거리·파티가 북적이고 활기찰 때 써요."],
+    "anoche": ["어젯밤에", "부사", "'desde anoche(어젯밤부터)'처럼 시점을 말할 때 자주 써요."],
     "anotado": ["메모한 / 접수된", "형용사", "원형 anotar(적다)의 과거분사. '¡Anotado!(접수 완료/알겠어!)'로 써요."],
     "antes": ["전에 / 먼저", "부사", "'antes de ~(하기 전에)' 형태로 시간 순서를 말해요."],
     "apetece": ["~하고 싶다 / 당기다", "동사", "원형 apetecer의 현재 3인칭 단수. gustar처럼 'Me apetece + 명사/동사원형'으로 스페인 본토에서 아주 자주 써요."],
     "apetezca": ["~하고 싶은 (접속법)", "동사", "원형 apetecer의 접속법 현재 3인칭 단수. 'lo que te apetezca(네가 원하는 건 뭐든)'에 써요."],
+    "aprendido": ["배운", "동사(과거분사)", "원형 aprender(배우다)의 과거분사. 'he aprendido(배웠다)' 현재완료로 써요."],
     "aprendiendo": ["배우는 중", "동사(현재분사)", "원형 aprender(배우다)의 현재분사. 'estar aprendiendo(배우고 있다)' 진행형으로 써요."],
     "apunta": ["적어두다 / 겨누다", "동사", "원형 apuntar의 현재 3인칭 단수 또는 명령형(tú). 메모·추천 장소를 적으라고 할 때 써요."],
+    "apuntas": ["참여하다 / 적다", "동사", "재귀동사 apuntarse의 현재 2인칭 단수(tú). '¿Te apuntas?(같이 할래?)'."],
     "apunto": ["참여하다 / 메모하다", "동사", "원형 apuntar(se)의 현재 1인칭 단수(yo). '¡Me apunto!(나도 낄게/콜!)'는 스페인 필수 표현이에요."],
+    "aquella": ["저 / 저쪽의 (여성)", "지시형용사", "화자·청자 모두에게서 먼 여성 단수 명사 앞에 써요(aquella máquina)."],
     "aquí": ["여기", "부사", "화자 바로 근처를 가리켜요. 'por aquí(이쪽으로)'도 자주 써요."],
     "artesanal": ["수공예의 / 수제의", "형용사", "남성·여성 형태가 같아요. 시장에서 수공예품이나 수제 음식을 말할 때 써요."],
+    "ascensor": ["엘리베이터", "명사", "남성 명사(el ascensor). 스페인 본토 표준 표현이에요(중남미는 elevador)."],
+    "asiento": ["좌석 / 자리", "명사", "남성 명사(el asiento). 'toma asiento(앉으세요)' 관용 표현에 써요."],
+    "asignado": ["배정한 / 할당한", "동사(과거분사)", "원형 asignar(배정하다)의 과거분사. 호텔 방을 배정할 때 써요."],
     "así": ["이렇게 / 그렇게 / 그래서", "부사", "'así que(그래서)', 'así está bien(이대로 괜찮아)'처럼 다양하게 쓰여요."],
     "atardecer": ["노을 / 해 질 녘", "명사", "남성 명사(el atardecer). 동사로 '해가 지다'라는 뜻도 있어요."],
     "atasco": ["교통체증", "명사", "남성 명사(el atasco). 'hay atasco(길이 막힌다)'로 써요."],
+    "atocha": ["아토차 (역)", "고유명사", "마드리드 최대 중앙 기차·지하철역(Estación de Atocha) 이름이에요."],
     "aunque": ["~이지만 / 비록 ~라도", "접속사", "사실이면 직설법, 가정·양보면 접속법과 함께 써요."],
+    "autobús": ["버스", "명사", "남성 명사(el autobús). 스페인 본토에서 줄여서 'bus'라고도 해요."],
     "auténtico": ["진짜의 / 정통의", "형용사", "남성 단수형(여성 auténtica). 'un auténtico madrileño(진짜 마드리드 사람)'처럼 강조해요."],
     "avena": ["귀리 / 오트", "명사", "여성 명사(la avena). 카페에서 'leche de avena(오트 밀크)'로 주문해요."],
+    "avisar": ["알리다 / 연락하다", "동사", "동사 원형(-ar 규칙). 프런트나 친구에게 상황을 알릴 때 써요."],
     "aviso": ["알리다 / 연락하다", "동사", "원형 avisar의 현재 1인칭 단수(yo). 'Te aviso(내가 알려줄게)'로 약속 때 자주 써요."],
     "avísame": ["나에게 알려줘", "동사(명령)", "원형 avisar(알리다)의 긍정 명령형(tú: avisa) + 대명사 me."],
+    "avísenos": ["저희에게 알려주세요", "동사(명령)", "avisar의 존댓말 명령형(usted: avise) + nos(우리에게)."],
     "ay": ["아이고 / 어머", "감탄사", "놀람·아쉬움·가벼운 탄식을 표현해요."],
     "ayer": ["어제", "부사", "보통 단순과거(llegué, compré 등)와 함께 써요."],
     "ayuda": ["도움", "명사", "여성 명사(la ayuda). 동사 ayudar(돕다)의 3인칭 단수형이기도 해요."],
     "ayudado": ["도운", "동사(과거분사)", "원형 ayudar(돕다)의 과거분사. 'ha ayudado(도와주었다)'처럼 현재완료로 써요."],
     "ayudar": ["돕다", "동사", "동사 원형(-ar 규칙 동사). '¿Te puedo ayudar?(도와드릴까요?)'로 자주 써요."],
+    "ayudarle": ["당신을 돕다 (존댓말)", "동사", "ayudar(돕다) + usted 간접목적대명사 le. '¿En qué puedo ayudarle?(무엇을 도와드릴까요?)'."],
     "ayudo": ["돕다", "동사", "원형 ayudar의 현재 1인칭 단수(yo). 'Yo te ayudo(내가 도와줄게)'."],
     "azul": ["파란색 / 파란", "형용사/명사", "남성·여성 단수 형태가 같아요(복수 azules)."],
+    "año": ["해 / 년 / 나이", "명사", "남성 명사(el año). 'el año pasado(작년)', 'este año(올해)'."],
     "b": ["B (플랜 B)", "명사", "'plan B(대안)'처럼 알파벳 B로 쓰여요."],
-    "baja": ["내리다 / 낮은", "동사/형용사", "원형 bajar(내리다)의 명령형(tú) 또는 현재 3인칭 단수. 지하철·버스에서 내릴 때 써요."],
+    "baja": ["내리다 / 낮은", "동사/형용사", "원형 bajar(se)(내리다)의 현재 3인칭 단수(usted: se baja) 또는 명령형(tú). 'Perdone, ¿se baja en la próxima?(다음 역에서 내리세요?)'."],
+    "bajan": ["내려가다 / 내리다", "동사", "원형 bajar의 현재 3인칭 복수. 기온이 내려가거나 사람들이 하차할 때 써요."],
+    "bajarán": ["내려갈 것이다", "동사(미래)", "원형 bajar의 단순미래 3인칭 복수. 일기예보에서 기온 하강에 자주 써요."],
+    "bajas": ["내리다 / 내려가다", "동사", "원형 bajar(se)의 현재 2인칭 단수(tú). '¿Te bajas en la próxima?(다음 역에서 내려요?)'."],
+    "balcón": ["발코니 / 베란다", "명사", "남성 명사(el balcón). 스페인 아파트의 대표적인 야외 공간이에요."],
     "bar": ["바 / 선술집", "명사", "남성 명사(el bar). 스페인에서는 낮에 커피·타파스도 파는 동네 사랑방이에요."],
     "barrio": ["동네 / 구역", "명사", "남성 명사(el barrio). 마드리드의 각 구역·생활권을 말해요."],
+    "bastante": ["꽤 / 상당히", "부사/형용사", "'hace bastante calor(꽤 덥다)'처럼 정도를 부드럽게 강조해요."],
     "baño": ["화장실 / 욕실", "명사", "남성 명사(el baño). '¿Dónde está el baño?(화장실 어디예요?)' 필수 표현이에요."],
     "beber": ["마시다", "동사", "동사 원형(-er 규칙 동사). '¿Qué quieres beber?(뭐 마실래?)'."],
+    "bebes": ["마시다", "동사", "원형 beber의 현재 2인칭 단수(tú). 'bebes mucha agua(물 많이 마셔)'."],
     "bebidas": ["음료들", "명사", "여성 명사 la bebida의 복수형."],
+    "bici": ["자전거", "명사", "여성 명사(la bici). bicicleta의 일상 줄임말로 스페인에서 훨씬 자주 써요."],
+    "bicis": ["자전거들", "명사", "la bici의 복수형. 'alquilar unas bicis(자전거 몇 대 빌리다)'."],
     "bien": ["잘 / 좋게", "부사", "'muy bien(아주 잘)', 'está bien(괜찮아)', '¡Qué bien!(좋겠다/잘됐다!)'에 써요."],
+    "bienvenido": ["환영합니다 (남성)", "형용사/인사", "상대가 여성이면 bienvenida, 여러 명이면 bienvenidos로 바꿔 써요."],
+    "bienvenidos": ["환영합니다 (복수)", "형용사/인사", "여러 명을 맞이할 때 쓰는 환영 인사예요."],
+    "billete": ["표 / 티켓 / 지폐", "명사", "남성 명사(el billete). 스페인 본토에서 교통편 표는 모두 billete를 써요."],
     "bolsa": ["봉투 / 가방", "명사", "여성 명사(la bolsa). 가게에서 쇼핑 봉투를 요청할 때 써요."],
     "bonita": ["예쁜 / 멋진", "형용사", "bonito의 여성 단수형. 여성 명사(ciudad, tarde 등)와 일치해요."],
     "bonitas": ["예쁜 (여성 복수)", "형용사", "bonito의 여성 복수형."],
@@ -4098,23 +5141,40 @@ body.theme-chat .listen-sub-row.is-speaking {
     "buenísimo": ["엄청 맛있는 / 최고인", "형용사(최상급)", "bueno의 절대최상급(-ísimo)."],
     "buscando": ["찾는 중", "동사(현재분사)", "원형 buscar(찾다)의 현재분사. 'estoy buscando ~(을 찾고 있어요)'."],
     "buscas": ["찾다", "동사", "원형 buscar의 현재 2인칭 단수(tú). '¿Qué buscas?(뭘 찾고 있어?)'."],
+    "cabeza": ["머리", "명사", "여성 명사(la cabeza). 'Me duele la cabeza(머리가 아파요)' 필수 표현!"],
     "cada": ["매~ / 각각의", "형용사", "성·수 변화 없이 단수 명사 앞에 와요(cada día, cada vez)."],
     "café": ["커피", "명사", "남성 명사(el café). 'café con leche(카페라떼)', 'café solo(에스프레소)'."],
+    "caja": ["상자 / 계산대", "명사", "여성 명사(la caja). 'una caja de tiritas(반창고 한 통)'처럼 포장 단위로 써요."],
     "cajero": ["ATM / 현금인출기", "명사", "남성 명사(el cajero automático). 계산원이라는 뜻도 있어요."],
+    "calentita": ["따끈따끈한 (여성)", "형용사", "caliente의 애칭형(축소사 -ita). 차나 음식의 포근한 따뜻함을 표현해요."],
     "caliente": ["뜨거운 / 따뜻한", "형용사", "남성·여성 형태가 같아요(chocolate caliente)."],
     "calle": ["거리 / 길", "명사", "여성 명사(la calle). 'esta calle(이 길)', 'en la calle(거리에서)'."],
     "calma": ["여유 / 차분함", "명사", "여성 명사(la calma). 'con calma(천천히/여유 있게)'로 써요."],
     "calor": ["더위 / 열기", "명사", "남성 명사(el calor). 날씨는 'hace calor(덥다)', 사람은 'tengo calor(나 더워)'."],
     "camarero": ["웨이터 / 직원", "명사", "남성 명사(el camarero, 여성 camarera). 카페·식당 직원을 불러요."],
+    "cambia": ["바뀌다 / 바꾸다", "동사", "원형 cambiar의 현재 3인칭 단수. 'el tiempo cambia rápido(날씨가 빨리 바뀐다)'."],
     "cambiamos": ["바꾸다", "동사", "원형 cambiar(바꾸다)의 현재 1인칭 복수(nosotros). 'cambiamos de plan(계획을 바꾸자)'."],
+    "cambiar": ["바꾸다 / 변경하다", "동사", "동사 원형(-ar 규칙). 'cambiar de habitación(방을 바꾸다)'."],
+    "cambio": ["변화 / 거스름돈 / 환전", "명사", "남성 명사(el cambio). 'cambio de tiempo(날씨 변화)'로 자주 써요."],
     "camino": ["길 / 가는 길", "명사", "남성 명사(el camino). 'de camino(가는 길에)', 'en camino(가는 중)'."],
+    "caminos": ["길들 / 카미노스", "명사", "camino의 복수형. 'Cuatro Caminos'는 마드리드 지하철 주요 역 이름이에요."],
     "camiseta": ["티셔츠", "명사", "여성 명사(la camiseta)."],
+    "campeón": ["챔피언 / 최고야", "명사", "남성 명사(el campeón, 여성 campeona). 친구를 친근하게 응원·칭찬할 때 써요."],
+    "cancelar": ["취소하다", "동사", "동사 원형(-ar 규칙). 예약이나 약속을 취소할 때 써요."],
+    "canción": ["노래", "명사", "여성 명사(la canción). 'tocar una canción(노래 한 곡 연주하다)'."],
+    "cansado": ["피곤한", "형용사", "남성 단수형(여성 cansada). 'estar/sentirse cansado(피곤하다)'."],
+    "cansas": ["피곤해지다", "동사", "재귀동사 cansarse의 현재 2인칭 단수(tú). 'Si te cansas(네가 피곤하면)'."],
     "caro": ["비싼", "형용사", "남성 단수형(여성 cara). 'un poco caro(좀 비싼)'처럼 가격 흥정 때 써요."],
+    "cartel": ["안내판 / 표지판 / 포스터", "명사", "남성 명사(el cartel). 호텔이나 역의 게시 안내판을 말해요."],
     "casa": ["집", "명사", "여성 명사(la casa). 'en casa(집에)', 'a casa(집으로)'는 관사 없이 써요."],
+    "casas": ["집들", "명사", "la casa의 복수형."],
     "caseras": ["수제의 / 집에서 만든", "형용사", "casero의 여성 복수형. 'croquetas caseras(수제 크로켓)'처럼 식당 추천 메뉴에 붙어요."],
+    "casi": ["거의", "부사", "'casi cada día(거의 매일)', 'Casi(아깝다/거의 맞았어)'처럼 활용해요."],
+    "catorce": ["14 / 열넷", "수사", "숫자 14. 'día catorce(14일째)', 'catorce días(14일)'."],
     "cañas": ["생맥주 잔들", "명사", "여성 명사 la caña의 복수형. 스페인에서 작은 생맥주 한 잔을 una caña라고 해요."],
     "celebrar": ["축하하다 / 기념하다", "동사", "동사 원형(-ar 규칙). 'para celebrar(기념하기 위해)'."],
     "cenado": ["저녁을 먹은", "동사(과거분사)", "원형 cenar(저녁 먹다)의 과거분사. 'hemos cenado(저녁 먹었어)' 현재완료로 써요."],
+    "cenar": ["저녁을 먹다", "동사", "동사 원형(-ar 규칙). 스페인 저녁 식사는 보통 밤 9시 전후로 늦은 편이에요."],
     "centro": ["시내 중심가", "명사", "남성 명사(el centro). 'en el centro(시내 중심에서)'."],
     "cerca": ["가까이", "부사", "'cerca de ~(에서 가까운)' 형태로 위치를 설명해요. 반대는 lejos(멀리)."],
     "cercana": ["가까운 (여성)", "형용사", "cercano의 여성 단수형. 'la estación más cercana(가장 가까운 역)'."],
@@ -4123,22 +5183,31 @@ body.theme-chat .listen-sub-row.is-speaking {
     "chocolate": ["초콜릿 / 핫초코", "명사", "남성 명사(el chocolate). 스페인에서는 'churros con chocolate'가 대표 간식이에요."],
     "chollo": ["완전 득템 / 횡재", "명사(구어)", "남성 명사(el chollo). 스페인 본토에서 가성비 최고인 물건을 발견했을 때 쓰는 스트리트 표현이에요."],
     "chula": ["멋진 / 예쁜 (구어)", "형용사", "chulo의 여성 단수형. 스페인에서 옷·장소가 세련되고 예쁠 때 '¡Qué chula!'라고 해요."],
+    "chupado": ["식은 죽 먹기인 / 아주 쉬운", "형용사", "스페인 본토 구어 '¡Está chupado!(완전 쉬워!)' 관용 표현에 써요."],
     "churros": ["츄러스", "명사", "남성 명사 el churro의 복수형."],
+    "cielo": ["하늘", "명사", "남성 명사(el cielo). 'el cielo está despejado(하늘이 맑다)'."],
+    "cierto": ["확실한 / 참", "형용사", "'Por cierto(그나저나)' 화제 전환 연결어로 매우 자주 써요."],
     "cinco": ["다섯 (5)", "수사", "'a cinco minutos(5분 거리에)', 'a las cinco(5시에)'."],
     "cincuenta": ["오십 (50)", "수사", "가격이나 거리를 말할 때 쓰이는 숫자 50."],
     "cine": ["영화관 / 영화", "명사", "남성 명사(el cine). 'ir al cine(영화 보러 가다)'."],
     "ciudad": ["도시", "명사", "여성 명사(la ciudad). -dad로 끝나는 명사는 대부분 여성이에요."],
     "claro": ["물론이지 / 당연하지", "부사/감탄사", "'¡Claro!(물론!)', '¡Claro que sí!(당연하지!)' 동의할 때 가장 자주 써요."],
     "clase": ["수업 / 종류", "명사", "여성 명사(la clase). 'terminar la clase(수업을 마치다)'."],
+    "clave": ["비밀번호 / 열쇠 / 핵심", "명사", "여성 명사(la clave). 스페인에서 'la clave del wifi(와이파이 비밀번호)'로 흔히 써요."],
     "coche": ["자동차", "명사", "남성 명사(el coche). 스페인 본토 표현이에요(중남미는 carro/auto)."],
+    "cocina": ["부엌 / 주방 / 요리", "명사", "여성 명사(la cocina). 공간(부엌)과 음식 문화(요리) 둘 다 뜻해요."],
+    "cocinar": ["요리하다", "동사", "동사 원형(-ar 규칙). 'me gusta cocinar(요리하는 걸 좋아해요)'."],
     "coge": ["타다 / 잡다", "동사", "원형 coger의 명령형(tú) 또는 현재 3인칭 단수. 스페인 본토에서는 지하철·버스를 '타다'로 자연스럽게 써요."],
     "cogemos": ["타다 / 잡다", "동사", "원형 coger의 현재 1인칭 복수(nosotros). 'cogemos el metro(지하철 타자)'."],
+    "coger": ["타다 / 잡다 / 걸리다", "동사", "스페인 본토 일상 필수 동사! 'coger el metro(지하철 타다)', 'coger un resfriado(감기 걸리다)'."],
+    "cogido": ["탄 / 잡은", "동사(과거분사)", "원형 coger의 과거분사. 'he cogido el metro(지하철을 탔다)'."],
     "coincidencia": ["우연 / 일치", "명사", "여성 명사(la coincidencia). '¡Qué coincidencia!(우와, 우연이다!)'."],
     "color": ["색상 / 색깔", "명사", "남성 명사(el color). 'otro color(다른 색)'처럼 쇼핑할 때 써요."],
     "comemos": ["먹다", "동사", "원형 comer(먹다)의 현재 1인칭 복수(nosotros). 스페인에서 comer는 특히 '점심 먹다'를 뜻해요."],
     "comer": ["먹다 / 점심 먹다", "동사", "동사 원형(-er 규칙)."],
     "comida": ["음식 / 식사", "명사", "여성 명사(la comida)."],
     "como": ["~처럼 / ~같이", "접속사/전치사", "강세 부호 없는 como는 '~처럼'(비교) 또는 comer의 1인칭 단수(yo como)예요."],
+    "compartamos": ["공유하다 (접속법)", "동사", "원형 compartir의 접속법 현재 1인칭 복수(nosotros). 'Me alegra que compartamos...'."],
     "compartida": ["함께 나눈", "형용사", "동사 compartir의 과거분사 여성형(palabra compartida)."],
     "compartiendo": ["나누는 중", "동사(현재분사)", "원형 compartir(공유하다)의 현재분사. 'seguir compartiendo(계속 함께 나누다)'."],
     "compartir": ["나누어 먹다 / 공유하다", "동사", "동사 원형(-ir 규칙). 타파스 바에서 'para compartir(나눠 먹을 걸로)'는 필수 표현!"],
@@ -4146,19 +5215,31 @@ body.theme-chat .listen-sub-row.is-speaking {
     "compi": ["단짝 / 동료 (구어)", "명사", "compañero/a의 친근한 스페인 줄임말이에요."],
     "completado": ["완료한", "동사(과거분사)", "원형 completar(완료하다)의 과거분사."],
     "compra": ["쇼핑 / 구매", "명사", "여성 명사(la compra). 동사 comprar의 3인칭 단수형이기도 해요."],
+    "compramos": ["사다 / 구매하다", "동사", "원형 comprar의 현재(또는 단순과거) 1인칭 복수(nosotros)."],
     "comprar": ["사다 / 구매하다", "동사", "동사 원형(-ar 규칙)."],
+    "compras": ["쇼핑 / 구매품", "명사", "여성 명사 la compra의 복수형. 'ir de compras(쇼핑하러 가다)'."],
+    "compro": ["사다", "동사", "원형 comprar의 현재 1인칭 단수(yo)."],
     "compromiso": ["부담 / 약속", "명사", "남성 명사(el compromiso). 'sin compromiso(부담 없이)'는 가게에서 구경할 때 써요."],
     "compré": ["샀다", "동사", "원형 comprar(사다)의 단순과거 1인칭 단수(yo). 어제·지난주 구매를 말할 때 써요."],
+    "comunicada": ["교통이 연결된 (여성)", "형용사", "comunicado의 여성 단수형. 'la zona está bien comunicada(이 구역은 교통이 편하다)'."],
+    "comunicado": ["교통이 연결된 (남성)", "형용사", "'estar bien comunicado(교통이 편리하다)'는 스페인 본토 부동산·동네 표현 필수!"],
     "con": ["~와 함께 / ~이 들어간", "전치사", "'café con leche(우유 넣은 커피)', 'con amigos(친구들과)'."],
     "confirmar": ["확인하다 / 확정하다", "동사", "동사 원형(-ar 규칙). 'para confirmar(확인하려고)'."],
     "conmigo": ["나와 함께", "대명사", "con + mí의 특수 결합형이에요(con mí라고 하지 않아요)."],
+    "conocer": ["알다 / 만나다 / 구경하다", "동사", "동사 원형(-er). 사람이나 장소를 처음 접하고 알아갈 때 써요."],
     "conocerte": ["너를 알게 되다", "동사+대명사", "동사원형 conocer(알다/만나다) + te(너를). 'Encantado de conocerte(만나서 반가워)'."],
     "conociendo": ["알아가는 중", "동사(현재분사)", "원형 conocer의 현재분사. 'estoy conociendo la ciudad(도시를 둘러보며 알아가는 중)'."],
+    "conocieras": ["만나보다 (접속법 과거)", "동사", "원형 conocer의 접속법 불완료과거 2인칭 단수(tú). 'Me encantaría que conocieras...'."],
     "conseguiste": ["해냈다 / 달성했다", "동사", "원형 conseguir(얻다/해내다)의 단순과거 2인칭 단수(tú). '¡Lo conseguiste!(해냈어!)'."],
+    "constipado": ["감기 걸린 / 코 막힌", "형용사", "스페인 본토에서 감기 뜻이에요(여성 constipada). 영어 constipated(변비)와 헷갈리지 마세요!"],
     "contenta": ["기쁜 / 만족한 (여성)", "형용사", "contento의 여성 단수형. 화자가 여성일 때 'estoy contenta'라고 해요."],
     "contento": ["기쁜 / 만족한 (남성)", "형용사", "남성 단수형. estar와 함께 현재 기분을 나타내요."],
     "contigo": ["너와 함께", "대명사", "con + ti의 특수 결합형이에요(con ti라고 하지 않아요)."],
+    "conversación": ["대화", "명사", "여성 명사(la conversación). 'llevar la conversación(대화를 이끌다)'."],
+    "conviene": ["~하는 편이 좋다 / 알맞다", "동사", "원형 convenir의 현재 3인칭 단수. 'conviene + 동사원형(~하는 게 좋다)'."],
     "corea": ["한국", "고유명사", "'Corea del Sur(대한민국/남한)'."],
+    "corre": ["뛰어! / 달리다", "동사", "원형 correr(달리다)의 명령형(tú) 또는 현재 3인칭 단수."],
+    "correr": ["달리다 / 러닝하다", "동사", "동사 원형(-er 규칙). 'salir a correr(달리기하러 나가다)'."],
     "cortesía": ["예의 / 정중함", "명사", "여성 명사(la cortesía)."],
     "corto": ["짧은", "형용사", "남성 단수형(여성 corta). 'un viaje corto(짧은 여행)'."],
     "cosas": ["것들 / 일들", "명사", "여성 명사 la cosa의 복수형. 'varias cosas(여러 가지)'."],
@@ -4166,55 +5247,99 @@ body.theme-chat .listen-sub-row.is-speaking {
     "creer": ["믿다 / 생각하다", "동사", "동사 원형(-er). 'no me lo puedo creer(믿을 수가 없어)'."],
     "creo": ["~라고 생각하다", "동사", "원형 creer(믿다/생각하다)의 현재 1인칭 단수(yo). 'Creo que sí(그런 것 같아)'."],
     "croquetas": ["크로켓", "명사", "여성 명사 la croqueta의 복수형. 하몽·베샤멜이 들어간 스페인 국민 타파스예요."],
+    "cruz": ["십자가", "명사", "여성 명사(la cruz). 스페인 약국 상징인 'la cruz verde(초록 십자가)'에 써요."],
+    "cualquier": ["어떤 ~이든", "형용사", "cualquiera가 명사 앞에서 줄어든 형태(cualquier problema, cualquier plan)."],
     "cuando": ["~할 때", "접속사", "강세 부호 없으면 '~할 때'. 미래 일에는 접속법(cuando llegue)을 써요."],
     "cuanto": ["~하자마자 / ~만큼", "접속사/형용사", "'en cuanto + 동사(하자마자)' 숙어로 자주 써요."],
     "cuatro": ["넷 (4)", "수사", "숫자 4."],
     "cuenta": ["계산서", "명사", "여성 명사(la cuenta). 식당에서 'La cuenta, por favor(계산서 주세요)'."],
     "cuento": ["이야기하다 / 의지하다", "동사", "원형 contar(o→ue)의 현재 1인칭 단수(yo). 'Te cuento(내가 얘기해줄게)'."],
     "cuesta": ["(가격이) ~이다", "동사", "원형 costar(o→ue)의 현재 3인칭 단수. '¿Cuánto cuesta esto?(이거 얼마예요?)'."],
+    "cuidarse": ["몸조리하다 / 스스로 돌보다", "동사", "재귀동사 원형. 'a cuidarse mucho(몸조리 잘해야지)'."],
+    "curiosidad": ["호기심 / 궁금증", "명사", "여성 명사(la curiosidad). 'una curiosidad(하나 궁금한 건데)'."],
+    "curso": ["코스 / 강좌 / 학년", "명사", "남성 명사(el curso). 'curso A1(A1 코스)'."],
+    "cuál": ["어느 것 / 무엇", "의문대명사", "특정 항목(비밀번호·승강장·계절 등)을 물을 때 '¿Cuál es...?'로 써요."],
     "cuándo": ["언제", "의문사", "강세 부호 있는 cuándo는 의문사예요. '¿Cuándo llegaste?(언제 왔어?)'."],
+    "cuántas": ["몇 개 / 얼마나 많은 (여성 복수)", "의문형용사", "여성 복수 명사 앞에서 개수를 물어요(¿Cuántas paradas / pastillas?)."],
     "cuánto": ["얼마나 / 얼마", "의문사", "'¿Cuánto cuesta?(얼마예요?)', '¿Cuánto es?(총 얼마예요?)' 쇼핑 필수어!"],
+    "cuéntale": ["그에게 말해 줘", "동사(명령)", "contar(말하다)의 명령형(tú: cuenta) + 간접목적대명사 le."],
     "cuéntame": ["나에게 말해줘", "동사(명령)", "원형 contar(이야기하다, o→ue)의 긍정 명령형(tú: cuenta) + me."],
     "cómo": ["어떻게", "의문사", "강세 부호 있는 cómo는 의문·감탄사예요. '¿Cómo te llamas?(이름이 뭐야?)'."],
-    "da": ["주다 / 상관있다", "동사", "원형 dar의 현재 3인칭 단수. 'Me da igual(난 아무거나 상관없어)'은 스페인 필수 숙어!"],
+    "cómoda": ["편안한 (여성)", "형용사", "cómodo의 여성 단수형(habitación cómoda, chaqueta cómoda)."],
+    "cómodo": ["편안한 (남성)", "형용사", "남성 단수형. 'ponte cómodo(편하게 있어)', 'abrigo cómodo(편한 코트)'."],
+    "da": ["주다 / (방향이) ~로 나다 / 상관있다", "동사", "원형 dar의 현재 3인칭 단수. 'que da al patio(안뜰 쪽으로 난)', 'Me da igual(난 상관없어)'."],
     "dar": ["주다", "동사", "불규칙 동사 원형. 'dar una vuelta(산책하다/한 바퀴 돌다)'처럼 숙어로 많이 써요."],
     "das": ["주다", "동사", "원형 dar의 현재 2인칭 단수(tú). '¿Me das el ticket?(영수증 줄래?)'."],
     "datáfono": ["카드 단말기", "명사", "남성 명사(el datáfono). 스페인 본토에서 카드 결제기를 부르는 말이에요."],
     "de": ["~의 / ~에서 / ~로 만든", "전치사", "소유·출신(de Corea)·재료(de algodón)를 나타내며 de + el = del로 축약돼요."],
     "decidirme": ["결정하다 (내가)", "동사+대명사", "재귀동사 decidirse(결정하다)의 원형 + 1인칭 me."],
+    "decimos": ["말하다", "동사", "원형 decir(말하다)의 현재 1인칭 복수(nosotros). '¿Qué les decimos?(뭐라고 말할까?)'."],
+    "defenderme": ["스스로 해내다 / 소통하다", "동사", "재귀동사 defenderse의 1인칭 대명사 결합형. 'defenderse en español(스페인어로 의사소통해 내다)'."],
+    "dejamos": ["두다 / 맡기다", "동사", "원형 dejar의 현재 1인칭 복수(nosotros). 'dejamos las maletas(짐을 맡기자)'."],
+    "dejar": ["두다 / 맡기다 / 남기다", "동사", "동사 원형(-ar 규칙). 짐을 맡길 때 'dejar las maletas'로 써요."],
     "dejo": ["두다 / ~하게 두다", "동사", "원형 dejar의 현재 1인칭 단수(yo). 'Te lo dejo en...(가격을 ~에 해줄게)'."],
     "del": ["~의 (de + el)", "전치사+관사", "전치사 de와 남성 정관사 el의 필수 축약형이에요."],
+    "delante": ["앞에", "부사", "'la persona de delante(앞사람)'처럼 공간 위치를 말해요."],
     "demasiado": ["너무 / 지나치게", "부사/형용사", "'demasiado picante(너무 매운)', 'demasiado caro(너무 비싼)'."],
+    "dentro": ["안에 / ~ 뒤에 (시간)", "부사", "'dentro de quince minutos(15분 뒤에)'처럼 미래 시점을 나타낼 때 필수예요."],
+    "deporte": ["운동 / 스포츠", "명사", "남성 명사(el deporte). 'hacer/practicar deporte(운동하다)'."],
+    "deportivas": ["스포츠용의 (여성 복수)", "형용사", "deportivo의 여성 복수형. 'zapatillas deportivas(운동화)'."],
     "derecha": ["오른쪽", "명사/형용사", "여성 명사(la derecha). 'a la derecha(오른쪽으로)' 길 찾기 필수어!"],
+    "desayunamos": ["아침을 먹다", "동사", "원형 desayunar의 현재 1인칭 복수(nosotros)."],
     "desayunar": ["아침을 먹다", "동사", "동사 원형(-ar 규칙). 스페인에서는 카페에서 tostada와 커피로 아침을 먹어요."],
+    "desayuno": ["아침 식사 / 조식", "명사", "남성 명사(el desayuno). 호텔 조식이나 동네 아침 식사를 말해요."],
+    "descansamos": ["쉬다 / 휴식하다", "동사", "원형 descansar의 현재 1인칭 복수(nosotros)."],
     "descansar": ["쉬다 / 휴식하다", "동사", "동사 원형(-ar 규칙). 주말 계획에 자주 나와요."],
+    "descanses": ["쉬다 (접속법)", "동사", "원형 descansar의 접속법 현재 2인칭 단수(tú). 'Te recomiendo que descanses'."],
     "descansé": ["쉬었다", "동사", "원형 descansar(쉬다)의 단순과거 1인칭 단수(yo)."],
     "descubrir": ["발견하다 / 탐험하다", "동사", "동사 원형(-ir 규칙). 새로운 맛집이나 동네를 발견할 때 써요."],
     "descuento": ["할인", "명사", "남성 명사(el descuento). 'hacer un descuento(할인해 주다)'."],
     "desde": ["~부터 / ~에서부터", "전치사", "장소·시간의 출발점을 나타내요(desde aquí: 여기서부터)."],
     "despacio": ["천천히", "부사", "'Más despacio, por favor(좀 더 천천히 말씀해 주세요)' 초보자 생존 필수어!"],
+    "despedida": ["작별 / 송별", "명사", "여성 명사(la despedida). 'ruta de despedida(마무리/작별 코스)'."],
+    "despejado": ["구름 없이 맑은", "형용사", "하늘이 맑게 갠 상태를 묘사할 때 'el cielo está despejado'로 써요."],
     "después": ["그 후에 / 나중에", "부사", "'después de ~(후에)'로 이어서 말해요."],
     "detalle": ["배려 / 작은 선물 / 디테일", "명사", "남성 명사(el detalle). '¡Qué detalle!(정말 세심하네!)'."],
     "di": ["말해줘 / 주었다", "동사", "decir의 긍정 명령형(tú: di) 또는 dar의 단순과거 1인칭(di). 문맥으로 구분해요."],
     "dice": ["말하다", "동사", "원형 decir(말하다)의 현재 3인칭 단수(él/ella/usted)."],
+    "dicen": ["말하다 / ~라고들 하다", "동사", "원형 decir의 현재 3인칭 복수. 'Dicen que...(사람들이/예보에서 ~라고 하더라)'."],
     "dices": ["말하다", "동사", "원형 decir의 현재 2인칭 단수(tú). '¿Qué dices?(뭐라고?/어떻게 생각해?)'."],
     "dieciocho": ["열여덟 (18)", "수사", "숫자 18."],
     "diego": ["디에고", "고유명사", "스페인 남성 이름(대화 파트너)."],
     "diez": ["열 (10)", "수사", "숫자 10(diez euros, diez minutos)."],
+    "dile": ["그에게 말해 봐", "동사(명령)", "decir의 불규칙 명령형(tú: di) + 간접목적대명사 le."],
+    "diles": ["그들에게 말해 봐", "동사(명령)", "decir의 불규칙 명령형(tú: di) + 간접목적대명사 복수 les."],
     "dime": ["나에게 말해줘", "동사(명령)", "원형 decir의 불규칙 명령형(tú: di) + me. 전화 받을 때 '여보세요(¡Dime!)'로도 써요."],
+    "dirección": ["방향 / 방면 / 주소", "명사", "여성 명사(la dirección). 지하철 행선지(dirección Cuatro Caminos)를 말할 때 필수!"],
+    "directos": ["곧장 / 직행으로 (남성 복수)", "형용사", "directo의 남성 복수형. 'vamos directos a...(바로 ~로 가자)'."],
+    "diría": ["말할 것이다 (조건법)", "동사", "원형 decir의 불규칙 조건법 1/3인칭 단수(yo/usted)."],
+    "disciplina": ["규율 / 성실함", "명사", "여성 명사(la disciplina). 꾸준히 운동하는 상대를 칭찬할 때 '¡Qué disciplina!'로 써요."],
+    "disfrutar": ["즐기다", "동사", "동사 원형(-ar 규칙). 'disfrutar de ~(~를 즐기다)'."],
     "disfrutemos": ["즐기자", "동사(권유)", "원형 disfrutar(즐기다)의 접속법 현재 1인칭 복수(nosotros). '함께 즐기자!' 청유 표현."],
+    "distintas": ["서로 다른 (여성 복수)", "형용사", "distinto의 여성 복수형. 'tres salidas distintas(서로 다른 출구 세 곳)'."],
     "divertido": ["재미있는 / 즐거운", "형용사", "남성 단수형(여성 divertida)."],
+    "dolor": ["통증 / 아픔", "명사", "남성 명사(el dolor). 'dolor de garganta/cabeza(목/머리 통증)'."],
     "dominas": ["능숙하게 다루다", "동사", "원형 dominar(정복하다/능숙하다)의 현재 2인칭 단수(tú)."],
     "domingo": ["일요일", "명사", "남성 명사(el domingo). 스페인어 요일은 소문자로 쓰고 'el domingo(일요일에)'라고 해요."],
+    "domingos": ["일요일들", "명사", "el domingo의 복수형. 'los domingos(매주 일요일마다)'."],
+    "dormir": ["자다", "동사", "동사 원형(-ir, o→ue 변형). 'dormir tranquilos(편하게 자다)'."],
     "dos": ["둘 (2)", "수사", "숫자 2."],
     "doy": ["주다", "동사", "원형 dar의 불규칙 현재 1인칭 단수(yo). 'Te doy ~(너에게 ~를 줄게)'."],
+    "duele": ["아프다", "동사", "원형 doler의 현재 3인칭 단수(o→ue). gustar처럼 'Me duele + 단수 부위'로 써요."],
+    "durante": ["~ 동안", "전치사", "'durante el paseo(산책하는 동안)'처럼 기간을 나타내요."],
     "día": ["하루 / 낮 / 날", "명사", "남성 명사(el día, -a로 끝나지만 남성 예외!). 'todo el día(하루 종일)'."],
     "días": ["날들 / 아침 인사", "명사", "el día의 복수형. 'Buenos días(안녕하세요)'."],
     "dónde": ["어디", "의문사", "'¿Dónde está...?(~가 어디예요?)', '¿De dónde eres?(어디 출신이야?)'."],
+    "dé": ["주다 / (방향이) ~로 나다 (접속법)", "동사", "원형 dar의 접속법 현재 1·3인칭 단수(전치사 de와 구별해 강세 부호). 'una habitación que dé al patio(안뜰 쪽으로 난 방)'."],
+    "educación": ["예의 / 교육", "명사", "여성 명사(la educación). 'con educación(정중하게/예의 바르게)'."],
     "efectivo": ["현금", "명사", "남성 명사(el efectivo). 'pagar en efectivo(현금으로 결제하다)'."],
     "el": ["그 (남성 정관사)", "관사", "남성 단수 명사 앞에 붙는 정관사예요(강세 부호 있는 él은 '그 사람')."],
     "elección": ["선택", "명사", "여성 명사(la elección). '¡Buena elección!(좋은 선택이야!)'."],
+    "elegido": ["고른 / 선택한", "동사(과거분사)", "원형 elegir(고르다)의 과거분사. 'hemos elegido(우리가 골랐다)'."],
+    "elegimos": ["고르다 / 선택하다", "동사", "원형 elegir의 현재 1인칭 복수(nosotros)."],
     "eliges": ["고르다 / 선택하다", "동사", "원형 elegir(고르다, e→i)의 현재 2인칭 단수(tú). 'Tú eliges(네가 골라)'."],
+    "empezado": ["시작한", "동사(과거분사)", "원형 empezar(시작하다)의 과거분사. 'he empezado(시작했다)'."],
+    "empezamos": ["시작하다", "동사", "원형 empezar의 현재 1인칭 복수(nosotros). '¿Por dónde empezamos?(어디서부터 시작할까?)'."],
     "empezar": ["시작하다", "동사", "동사 원형(e→ie). 'para empezar(우선 시작 메뉴로)'."],
     "empieza": ["시작하다", "동사", "원형 empezar(e→ie)의 현재 3인칭 단수."],
     "en": ["~안에 / ~에", "전치사", "위치(en Madrid)·수단(en tren)·시간(en cinco minutos)을 나타내요."],
@@ -4224,23 +5349,38 @@ body.theme-chat .listen-sub-row.is-speaking {
     "encantan": ["정말 좋아하다 (복수)", "동사", "원형 encantar의 현재 3인칭 복수. 좋아하는 대상이 복수일 때 'Me encantan las tapas'."],
     "encantar": ["매혹하다 / 아주 마음에 들다", "동사", "동사 원형. 'Te va a encantar(너 완전 좋아할 거야)'로 추천할 때 써요."],
     "encantaría": ["정말 ~하고 싶을 텐데", "동사(조건법)", "원형 encantar의 조건법 3인칭 단수. '¡Me encantaría!(정말 좋지/꼭 하고 싶어!)' 정중한 수락 표현!"],
+    "encima": ["몸에 지닌 / 위에", "부사", "'llevar encima(몸에 챙겨 지니고 있다)' 관용 표현에 자주 써요."],
     "encontramos": ["만나다 / 찾다", "동사", "원형 encontrar(o→ue)의 현재 1인칭 복수(nosotros). 'Nos encontramos(우리 만나자)'."],
     "encontrar": ["찾다 / 발견하다", "동사", "동사 원형(o→ue)."],
     "encontrarnos": ["서로 만나다", "동사+대명사", "재귀동사 encontrarse(만나다)의 원형 + nos(우리가)."],
     "encuentras": ["찾다 / 발견하다", "동사", "원형 encontrar(o→ue)의 현재 2인칭 단수(tú)."],
+    "encuentro": ["느끼다 / 찾다", "동사", "재귀동사 encontrarse의 현재 1인칭 단수(yo). 'No me encuentro bien(몸이 안 좋아요)'."],
+    "energía": ["에너지 / 활력", "명사", "여성 명사(la energía). 'tener mucha energía(에너지가 넘치다)'."],
     "enfrente": ["맞은편에 / 정면에", "부사", "'justo enfrente(바로 맞은편에)' 길 안내에서 자주 써요."],
     "enhorabuena": ["축하해!", "감탄사", "스페인 본토에서 성공·합격·완주를 축하할 때 가장 많이 쓰는 말이에요."],
     "enorme": ["거대한 / 엄청난", "형용사", "남성·여성 형태가 같아요."],
     "enseguida": ["곧바로 / 금방", "부사", "'Llego enseguida(금방 도착해)', 'Enseguida se lo traigo(바로 가져다드릴게요)'."],
+    "enseñarme": ["나에게 보여주다 / 가르쳐 주다", "동사", "enseñar(가르치다/구경시켜 주다) + 대명사 me."],
+    "entenderlo": ["그것을 이해하다", "동사", "entender(이해하다) + 중성 대명사 lo. 'Gracias por entenderlo(이해해 줘서 고마워)'."],
     "entera": ["온전한 / 전체의 (여성)", "형용사", "entero의 여성 단수형. 'la semana entera(일주일 내내)'."],
+    "enteras": ["꼬박 / 온전한 (여성 복수)", "형용사", "entero의 여성 복수형. 'dos semanas enteras(꼬박 2주)'."],
+    "entero": ["하루 종일 / 온전한 (남성)", "형용사", "'un día entero(하루 종일)'."],
+    "entiendo": ["이해하다", "동사", "원형 entender의 현재 1인칭 단수(yo, e→ie). 상대 말을 듣고 'Entiendo(이해합니다)'로 답해요."],
     "entonces": ["그러면 / 그때", "부사/접속사", "상대 말을 이어받아 '그럼 ~하자' 할 때 연결어로 자주 써요."],
+    "entra": ["들어오다 / 생기다", "동사", "원형 entrar의 현재 3인칭 단수. 'entra luz(빛이 들어온다)', 'entra hambre(배가 고파진다)'."],
+    "entrada": ["입구 / 입장권", "명사", "여성 명사(la entrada). 호텔 로비 입구나 지하철역 입구를 말해요."],
+    "entrar": ["들어가다", "동사", "동사 원형(-ar 규칙). 'al entrar(들어가자마자)'."],
     "entre": ["~사이에", "전치사", "'entre tú y yo(너와 나 사이에)', 'entre semana(평일에)'."],
+    "entrenamos": ["운동하다 / 훈련하다", "동사", "원형 entrenar의 현재 1인칭 복수(nosotros)."],
+    "entrenar": ["운동하다 / 트레이닝하다", "동사", "동사 원형(-ar 규칙). 헬스나 러닝 등 체계적인 운동을 말할 때 자주 써요."],
     "envolver": ["포장하다", "동사", "동사 원형(o→ue). 'envolver para regalo(선물 포장하다)'."],
     "envuelvan": ["포장해 주다 (접속법)", "동사", "원형 envolver(o→ue)의 접속법 현재 3인칭 복수(ellos). 'pide que lo envuelvan(포장해 달라고 해)'."],
     "eres": ["~이다 (너는)", "동사", "원형 ser(본질·출신·성격)의 불규칙 현재 2인칭 단수(tú)."],
     "es": ["~이다 (그/그녀/그것은)", "동사", "원형 ser의 불규칙 현재 3인칭 단수. 시간·가격·본질 표현에 필수예요."],
     "esa": ["저/그 (여성)", "지시형용사", "ese의 여성 단수형(esa camiseta, esa calle)."],
     "escribo": ["쓰다 / 문자 보내다", "동사", "원형 escribir(쓰다)의 현재 1인칭 단수(yo). 'Te escribo luego(나중에 연락할게)'."],
+    "escrita": ["적혀 있는 (여성)", "형용사(과거분사)", "escribir(쓰다)의 불규칙 과거분사 escrito의 여성형(está escrita)."],
+    "escuchar": ["듣다", "동사", "동사 원형(-ar 규칙). 'escuchar música(음악을 듣다)'."],
     "ese": ["저/그 (남성)", "지시형용사", "남성 단수 명사 앞 지시형용사(ese estanque)."],
     "eso": ["그것", "지시대명사", "중성 지시대명사로 앞 문장 전체나 추상적 사실을 가리켜요. 'Por eso(그래서)'."],
     "españa": ["스페인", "고유명사", "스페인 본토 나라 이름."],
@@ -4255,73 +5395,127 @@ body.theme-chat .listen-sub-row.is-speaking {
     "estaba": ["~하고 있었다 / 있었다", "동사", "원형 estar의 불완료과거 1·3인칭 단수. 'Estaba pensando(생각하고 있었어)'."],
     "estaban": ["~한 상태였다 (복수)", "동사", "원형 estar의 불완료과거 3인칭 복수. 음식 맛 회상할 때 'Estaban increíbles(엄청 맛있었어)'."],
     "estación": ["역 / 계절", "명사", "여성 명사(la estación). 'estación de metro(지하철역)'."],
+    "estamos": ["있다 / 상태이다", "동사", "estar의 현재 1인칭 복수(nosotros). 위치나 상태를 말해요."],
     "estanque": ["연못 / 호수", "명사", "남성 명사(el estanque). 마드리드 레티로 공원의 명소 보트 호수예요."],
+    "estará": ["~일 것이다", "동사(미래)", "estar의 단순미래 3인칭 단수. 내일 날씨 예보(estará nublado)에 자주 써요."],
+    "estarás": ["(네가) ~일 것이다", "동사(미래)", "estar의 단순미래 2인칭 단수(tú). 'mañana estarás genial(내일은 괜찮아질 거야)'."],
+    "estas": ["이 (여성 복수)", "지시형용사", "여성 복수 명사 앞(estas pastillas, estas dos semanas)."],
     "este": ["이 (남성)", "지시형용사", "남성 단수 명사 앞(este café, este finde)."],
+    "esto": ["이것", "지시대명사", "성별을 특정하지 않는 사물·상황을 가리키는 중성 대명사예요."],
     "estos": ["이 (남성 복수)", "지시형용사", "este의 남성 복수형."],
     "estoy": ["있다 / ~한 상태다 (나)", "동사", "원형 estar의 불규칙 현재 1인칭 단수(yo). 위치·기분·진행형에 필수!"],
+    "estudia": ["공부하다", "동사", "원형 estudiar의 현재 3인칭 단수(él/ella)."],
+    "estudiando": ["공부하는 중", "동사(현재분사)", "원형 estudiar의 현재분사. 'estar estudiando(공부하고 있다)'."],
     "estupendo": ["훌륭한 / 멋진", "형용사", "'¡Estupendo!(아주 좋아/멋져!)' 긍정 반응 표현이에요."],
     "está": ["있다 / ~한 상태다", "동사", "원형 estar(위치·상태)의 현재 3인칭 단수. '¿Dónde está?(어디에 있어요?)'."],
     "estáis": ["지내다 / 있다 (너희들)", "동사", "원형 estar의 현재 2인칭 복수(vosotros). 스페인 본토에서만 쓰는 특징적 활용!"],
     "estás": ["있다 / 지내다 (너)", "동사", "원형 estar의 현재 2인칭 단수(tú). '¿Cómo estás?(잘 지내?)'."],
+    "estéis": ["있다 (접속법 복수)", "동사", "estar의 접속법 현재 2인칭 복수(vosotros). 스페인 본토에서 자주 듣는 형태예요."],
     "estés": ["있다 (접속법 2인칭)", "동사", "원형 estar의 접속법 현재 2인칭 단수(tú). 'cuando estés libre(네가 한가할 때)'."],
     "euros": ["유로 (화폐)", "명사", "남성 명사 el euro의 복수형."],
     "exactamente": ["정확히", "부사", "형용사 exacta + -mente(부사화 어미)."],
     "excursión": ["소풍 / 당일치기 여행", "명사", "여성 명사(la excursión). 'hacer una excursión(근교 여행 가다)'."],
+    "experto": ["전문가 / 숙련자", "명사/형용사", "남성 단수형(여성 experta). 'como un experto(전문가처럼)'."],
+    "explicado": ["설명한", "동사(과거분사)", "원형 explicar(설명하다)의 과거분사. 'te has explicado(설명을 잘했다)'."],
     "explico": ["설명하다", "동사", "원형 explicar의 현재 1인칭 단수(yo). 'Te lo explico(내가 설명해줄게)'."],
+    "facilísimo": ["엄청 쉬운 / 아주 간단한", "형용사(최상급)", "fácil의 절대최상급(-ísimo). 스페인 본토 구어에서 아주 자주 써요."],
     "falla": ["실패하다 / 고장나다", "동사", "원형 fallar의 현재 3인칭 단수. 'Nunca falla(절대 실패 없지)'."],
+    "falta": ["필요 / 부족", "명사/동사", "'no hace falta(~할 필요 없다)'는 스페인 실전 회화 필수 덩어리!"],
+    "faltan": ["남다 / 부족하다 (복수)", "동사", "원형 faltar의 현재 3인칭 복수. '¿Cuántas paradas faltan?(몇 정거장 남았나요?)'."],
     "familia": ["가족", "명사", "여성 명사(la familia)."],
+    "familias": ["가족들", "명사", "la familia의 복수형."],
+    "farmacia": ["약국", "명사", "여성 명사(la farmacia). 스페인에서는 반짝이는 초록 십자가 표시로 쉽게 찾아요."],
+    "farmacéutico": ["약사 (남성)", "명사", "남성 명사(el farmacéutico, 여성 farmacéutica)."],
+    "farmacéuticos": ["약사들", "명사", "farmacéutico의 복수형."],
     "fascinante": ["매력적인 / 황홀한", "형용사", "남성·여성 형태가 같아요."],
     "favor": ["부탁 / 호의", "명사", "남성 명사(el favor). 'por favor(제발/부탁해요)' 정중 표현의 핵심!"],
+    "favorita": ["가장 좋아하는 (여성)", "형용사", "favorito의 여성 단수형(estación favorita)."],
     "favorito": ["가장 좋아하는", "형용사", "남성 단수형(여성 favorita). 'mi sitio favorito(내 최애 장소)'."],
     "feliz": ["행복한", "형용사", "남성·여성 형태가 같아요(복수 felices). '¡Feliz fin de semana!'."],
+    "fiebre": ["열 / 발열", "명사", "여성 명사(la fiebre). 'tener fiebre(열이 나다)', 'algo para la fiebre(해열제)'."],
     "fin": ["끝", "명사", "남성 명사(el fin). 'fin de semana(주말)' 숙어로 아주 자주 써요."],
+    "final": ["최종의 / 마지막의", "형용사/명사", "'reto final(최종 미션)', 'al final(결국)'."],
     "finde": ["주말 (구어)", "명사", "fin de semana의 스페인 본토 일상 줄임말(el finde)."],
+    "fines": ["주말들 / 끝", "명사", "el fin의 복수형. 'los fines de semana(매주 주말마다)'."],
+    "fondo": ["안쪽 / 끝쪽", "명사", "남성 명사(el fondo). 'al fondo(안쪽에/저 안쪽 끝에)'."],
     "foto": ["사진", "명사", "여성 명사(la foto, fotografía의 줄임말이라 -o여도 여성!). 'sacar una foto(사진 찍다)'."],
+    "fotos": ["사진들", "명사", "여성 명사 la foto의 복수형. 스페인에서는 'hacer fotos(사진 찍다)'를 써요."],
     "fresco": ["선선한 / 신선한", "형용사/명사", "'hace fresco(날씨가 선선하다)'."],
+    "fría": ["차가운 (여성)", "형용사", "frío의 여성 단수형. 'agua fría(차가운 물)'."],
+    "frío": ["추위 / 차가운", "명사/형용사", "'hace frío(춥다)', 'hace un frío que pela(살을 에는 듯이 춥다)'."],
+    "fuera": ["밖에 / 외식", "부사", "'cenar fuera(외식하다)', 'salir fuera(밖으로 나가다)'처럼 바깥을 뜻해요."],
     "funciona": ["작동하다", "동사", "원형 funcionar의 현재 3인칭 단수. 'No funciona(작동이 안 돼요)'."],
+    "funcionara": ["작동하다 (접속법 과거)", "동사", "원형 funcionar의 접속법 과거 1·3인칭 단수. 'si no funcionara bien(잘 작동하지 않는다면)'."],
     "fácil": ["쉬운", "형용사", "남성·여성 형태가 같아요. '¡Qué fácil!(정말 쉽네!)'."],
+    "fútbol": ["축구", "명사", "남성 명사(el fútbol). 'jugar al fútbol(축구를 하다)'."],
+    "gafas": ["안경", "명사", "항상 복수 여성 명사(las gafas). 스페인 본토에서 선글라스는 'las gafas de sol'!"],
+    "ganado": ["얻은 / 따낸", "동사(과거분사)", "원형 ganar(얻다/이기다)의 과거분사. 'nos hemos ganado(충분히 누릴 자격이 생겼다)'."],
     "ganas": ["욕구 / 하고 싶은 마음", "명사", "항상 복수형으로 'tener ganas de ~(하고 싶다)', '¡Qué ganas!(너무 기대돼!)'."],
+    "garganta": ["목 / 목구멍", "명사", "여성 명사(la garganta). 'dolor de garganta(인후통/목 아픔)'."],
     "gas": ["탄산 / 가스", "명사", "남성 명사(el gas). 'agua sin gas(일반 생수)', 'agua con gas(탄산수)'."],
     "genial": ["최고의 / 정말 좋은", "형용사/감탄사", "'¡Genial!(완전 좋아!)' 스페인에서 아주 흔한 긍정 반응이에요."],
     "gente": ["사람들", "명사", "여성 단수 집합명사(la gente). 뜻은 '사람들'이지만 단수 취급해요!"],
+    "gimnasio": ["헬스장 / 체육관", "명사", "남성 명사(el gimnasio). 'ir al gimnasio(헬스장에 가다)'."],
     "gira": ["돌다 / 회전하다", "동사", "원형 girar의 긍정 명령형(tú) 또는 현재 3인칭 단수. 'Gira a la derecha(오른쪽으로 돌아)'."],
+    "golpe": ["단번에 / 충격", "명사", "남성 명사(el golpe). 'de golpe(갑자기/한꺼번에)' 숙어로 자주 써요."],
     "gracias": ["감사합니다 / 고마워", "감탄사", "'Muchas gracias(정말 고마워)', 'Mil gracias(천 번 고마워)'."],
+    "grados": ["도 (기온·각도)", "명사", "el grado의 복수형. 'cinco grados(5도)'."],
+    "graduación": ["졸업 / 수료", "명사", "여성 명사(la graduación). 'celebrar la graduación(졸업을 축하하다)'."],
+    "gran": ["위대한 / 큰 / 멋진", "형용사", "grande가 단수 명사 앞에서 줄어든 형태(nuestro gran día)."],
     "grande": ["큰", "형용사", "남성·여성 형태 같아요. 명사 앞 단수에서는 gran으로 줄어들어요."],
     "grupo": ["그룹 / 모임", "명사", "남성 명사(el grupo)."],
     "guardar": ["저장하다 / 보관하다", "동사", "동사 원형(-ar 규칙). 'guardar la ubicación(위치를 저장하다)'."],
     "guay": ["짱이다 / 멋지다 (스페인 구어)", "형용사(구어)", "스페인 본토 대표 감탄사! '¡Qué guay!(완전 멋지다!)' 성·수 변화 없이 써요."],
+    "guitarra": ["기타", "명사", "여성 명사(la guitarra). 악기 연주는 'tocar la guitarra'라고 써요."],
     "gusta": ["좋아하다 (단수/동사)", "동사", "원형 gustar의 현재 3인칭 단수. 주어가 좋아하는 대상이므로 'Me gusta + 단수/원형' 구조예요."],
     "gustan": ["좋아하다 (복수)", "동사", "원형 gustar의 현재 3인칭 복수. 좋아하는 대상이 복수일 때 'Me gustan las tapas'."],
     "gustando": ["마음에 드는 중", "동사(현재분사)", "원형 gustar의 현재분사. 'Me está gustando mucho(점점 더 마음에 들어)'."],
     "gustaría": ["~하고 싶어요 (정중)", "동사(조건법)", "원형 gustar의 조건법 3인칭 단수. 'Me gustaría ~(하고 싶어요)' quiero보다 부드러운 표현!"],
     "guste": ["마음에 들다 (접속법)", "동사", "원형 gustar의 접속법 현재 3인칭 단수. 'Espero que te guste(네 마음에 들길 바라)'."],
+    "gusto": ["기분 / 즐거움 / 맛", "명사", "'a gusto(편안하게)', 'da gusto(~하니 참 좋다)' 등 스페인 핵심 숙어에 쓰여요."],
     "ha": ["~했다 (현재완료 조동사)", "동사", "조동사 haber의 현재 3인칭 단수. 과거분사와 결합해 오늘/최근 완료(ha llegado 등)를 만들어요."],
+    "habitaciones": ["방들 / 객실들", "명사", "la habitación의 복수형(강세 부호가 사라져요!)."],
+    "habitación": ["방 / 객실", "명사", "여성 명사(la habitación). 호텔 객실과 집 침실 모두에 써요."],
     "hablado": ["말한", "동사(과거분사)", "원형 hablar(말하다)의 과거분사."],
     "hablamos": ["이야기하다 / 연락하자", "동사", "원형 hablar의 현재 1인칭 복수(nosotros). 헤어질 때 '¡Hablamos!(연락해!)'로 써요."],
     "hablando": ["말하는 중", "동사(현재분사)", "원형 hablar의 현재분사. 'seguimos hablando(계속 얘기하자)'."],
     "hablar": ["말하다", "동사", "동사 원형(-ar 규칙). 'hablar español(스페인어 하다)'."],
     "hablas": ["말하다 (너)", "동사", "원형 hablar의 현재 2인칭 단수(tú). '¡Qué bien hablas!(말 정말 잘하네!)'."],
+    "hablemos": ["말하다 (접속법)", "동사", "원형 hablar의 접속법 현재 1인칭 복수(nosotros). 'espero que hablemos...'."],
     "hablo": ["말하다 (나)", "동사", "원형 hablar의 현재 1인칭 단수(yo). 'Hablo un poco de español'."],
     "hace": ["날씨가 ~하다 / ~전에 / 하다", "동사", "원형 hacer의 현재 3인칭 단수. 날씨(hace sol), 시간 경과(hace dos días)에 핵심!"],
+    "hacemos": ["하다 / 만들다", "동사", "원형 hacer의 현재 1인칭 복수(nosotros)."],
     "hacen": ["만들다 / 하다 (그들)", "동사", "원형 hacer의 현재 3인칭 복수. 가게·사람들이 '~를 잘 만든다'고 할 때 써요."],
     "hacer": ["하다 / 만들다", "동사", "불규칙 동사 원형. '¿Qué vamos a hacer?(우리 뭐 할까?)'."],
     "haces": ["하다 / 해주다 (너)", "동사", "원형 hacer의 현재 2인칭 단수(tú). '¿Me haces un descuento?(할인 좀 해주실래요?)'."],
+    "hacia": ["~ 쪽으로 / ~을 향해", "전치사", "방향을 나타내요(hacia el centro 시내 방향으로)."],
     "haga": ["하다 / (날씨가) ~하다 (접속법)", "동사", "원형 hacer의 접속법 현재 1·3인칭 단수. 'aunque haga fresco(좀 선선하더라도)'."],
+    "hambre": ["배고픔", "명사", "여성 명사지만 단수에서는 el hambre. 'tener hambre(배고프다)', 'entra hambre(배가 출출해진다)'."],
     "han": ["~했다 (현재완료 복수)", "동사", "조동사 haber의 현재 3인칭 복수(ellos). 'me han dicho(사람들이 말했어)'."],
+    "hará": ["할 것이다 / (날씨가) ~일 것이다", "동사(미래)", "hacer의 불규칙 단순미래 3인칭 단수. 'hará frío(추울 것이다)'."],
     "haré": ["할 것이다", "동사(미래)", "원형 hacer의 불규칙 미래 1인칭 단수(yo). 'haré un viaje(여행을 갈 거야)'."],
     "has": ["~했니 (현재완료 2인칭)", "동사", "조동사 haber의 현재 2인칭 단수(tú). '¿Has probado...?(~먹어봤어?)'."],
     "hasta": ["~까지", "전치사", "'¡Hasta pronto!(곧 봐!)', '¡Hasta mañana!(내일 봐!)', '¡Hasta luego!(이따 봐!)'."],
     "hay": ["~이 있다 (존재)", "동사", "원형 haber의 비인칭 현재형. 단·복수 상관없이 'hay' 하나로 존재를 말해요."],
+    "haya": ["있다 (접속법)", "동사", "haber 비인칭(hay)의 접속법 현재형. 'Aunque haya tráfico(차가 막히더라도)'."],
     "he": ["~했다 (현재완료 1인칭)", "동사", "조동사 haber의 현재 1인칭 단수(yo). 스페인 본토에서 오늘·최근 일에 아주 많이 써요."],
     "hecha": ["만들어진 / 익힌 (여성)", "형용사", "hacer의 불규칙 과거분사 hecho의 여성형. 'recién hecha(갓 만든)'."],
     "hechas": ["만들어진 (여성 복수)", "형용사", "hecho의 여성 복수형(tostadas recién hechas)."],
     "hecho": ["한 / 만든", "동사(과거분사)", "원형 hacer의 불규칙 과거분사. '¡Hecho!(좋아, 거래 성사/콜!)' 감탄사로도 써요."],
     "hemos": ["~했다 (현재완료 우리)", "동사", "조동사 haber의 현재 1인칭 복수(nosotros). 'Hemos cenado genial'."],
+    "hermana": ["언니 / 누나 / 여동생", "명사", "여성 명사(la hermana). mayor(손위)/menor(손아래)로 구분해요."],
+    "hermanas": ["자매들", "명사", "la hermana의 복수형."],
+    "hermano": ["형 / 오빠 / 남동생", "명사", "남성 명사(el hermano)."],
+    "hermanos": ["형제들 / 형제자매", "명사", "el hermano의 복수형. 남녀 형제자매를 통틀어 가리켜요."],
     "hielo": ["얼음", "명사", "남성 명사(el hielo). 'café con hielo(아이스 커피)' 스페인 여름 필수 주문!"],
     "hola": ["안녕 / 안녕하세요", "감탄사", "시간대와 격식에 상관없이 쓰는 가장 기본 스페인어 인사예요(h는 묵음!)."],
     "hora": ["시간 / 시각", "명사", "여성 명사(la hora). '¿A qué hora?(몇 시에?)', '¿Qué hora es?(몇 시예요?)'."],
+    "horario": ["시간표 / 운영 시간", "명사", "남성 명사(el horario). 'el horario del desayuno(조식 시간)'."],
+    "hotel": ["호텔", "명사", "남성 명사(el hotel). h는 묵음이라 '오텔'로 발음해요."],
     "hoy": ["오늘", "부사", "'hoy en día(요즘)', 'hoy invito yo(오늘은 내가 살게)'."],
+    "hubiera": ["있다면 (접속법 과거)", "동사", "haber 비인칭의 접속법 과거형. 'si hubiera una libre(빈방이 있다면)'."],
     "huy": ["어머 / 어이쿠", "감탄사", "가볍게 놀라거나 실수를 깨달았을 때 내는 감탄사(uy와 같아요)."],
+    "háblame": ["나에게 이야기해 줘", "동사(명령)", "원형 hablar(이야기하다)의 긍정 명령형(tú: habla) + me. 'Háblame de tu familia(네 가족 이야기해 줘)'."],
     "iba": ["가던 중이었다 / ~하려 했다", "동사", "원형 ir(가다)의 불규칙 불완료과거 1·3인칭 단수."],
     "ibérico": ["이베리코의", "형용사", "'jamón ibérico(이베리코 하몽)' 스페인 최고급 생햄을 가리켜요."],
     "idea": ["생각 / 아이디어", "명사", "여성 명사(la idea). '¡Buena idea!(좋은 생각이야!)', 'Ni idea(전혀 모르겠어)'."],
@@ -4330,29 +5524,46 @@ body.theme-chat .listen-sub-row.is-speaking {
     "ilusión": ["설렘 / 기대감", "명사", "여성 명사(la ilusión). 'Me hace mucha ilusión(정말 설레고 기대돼)' 스페인 핵심 감성 표현!"],
     "imaginabas": ["상상하다 (과거)", "동사", "원형 imaginar(상상하다)의 불완료과거 2인칭 단수(tú)."],
     "importa": ["중요하다 / 신경 쓰이다", "동사", "원형 importar의 현재 3인칭 단수. '¿Te importa si...?(~해도 괜찮을까?)' 정중한 허락 요청!"],
+    "impresiona": ["인상 깊다 / 감탄하게 하다", "동사", "원형 impresionar의 현재 3인칭 단수. 'Me impresiona(정말 대단해/인상 깊어)'."],
     "increíble": ["믿을 수 없는 / 엄청난", "형용사", "남성·여성 형태가 같아요."],
     "increíbles": ["엄청난 (복수)", "형용사", "increíble의 복수형."],
+    "indicado": ["표시된 / 안내된", "형용사(과거분사)", "원형 indicar의 과거분사. 'está bien indicado(표지판 안내가 잘 되어 있다)'."],
+    "información": ["정보 / 안내", "명사", "여성 명사(la información). 호텔·역에서 추가 안내를 물을 때 써요."],
+    "infusión": ["허브티 / 차", "명사", "여성 명사(la infusión). 스페인에서 카모마일·민트 등 따뜻한 차를 흔히 이렇게 불러요."],
     "inolvidable": ["잊을 수 없는", "형용사", "남성·여성 형태가 같아요."],
+    "inolvidables": ["잊을 수 없는 (복수)", "형용사", "inolvidable의 복수형. 'dos semanas inolvidables(잊지 못할 2주)'."],
+    "intento": ["노력하다 / 시도하다", "동사", "원형 intentar의 현재 1인칭 단수(yo). 'intento + 동사원형(~하려고 노력해)'."],
+    "invierno": ["겨울", "명사", "남성 명사(el invierno). 'en invierno(겨울에)'."],
     "invitan": ["초대하다 / 한턱내다 (복수)", "동사", "원형 invitar의 현재 3인칭 복수."],
     "invito": ["내가 살게 / 초대하다", "동사", "원형 invitar의 현재 1인칭 단수(yo). '¡Hoy invito yo!(오늘은 내가 낼게!)'."],
     "ir": ["가다", "동사", "불규칙 동사 원형. 'ir a + 동사원형'은 가까운 미래('~할 거다') 필수 구문!"],
+    "irán": ["갈 것이다 / 잘 맞을 것이다", "동사(미래)", "ir의 단순미래 3인칭 복수. 'le irán muy bien(아주 잘 들을/효과 있을 겁니다)'."],
     "izquierda": ["왼쪽", "명사/형용사", "여성 명사(la izquierda). 'a la izquierda(왼쪽으로)'."],
     "jamón": ["하몽 (스페인 생햄)", "명사", "남성 명사(el jamón). 스페인 대표 음식."],
+    "jarabe": ["시럽 / 물약", "명사", "남성 명사(el jarabe). 기침·목감기 시럽약을 말해요."],
+    "jersey": ["스웨터 / 니트", "명사", "남성 명사(el jersey). 스페인 본토에서 '헤르세이'라고 발음해요!"],
+    "juego": ["경기하다 / 놀다", "동사", "원형 jugar(u→ue)의 현재 1인칭 단수(yo). 'juego al fútbol(축구해)'."],
+    "junto": ["바로 옆에 / 함께", "형용사/부사", "'junto a ~(~ 바로 옆에)'로 위치를 나타낼 때 자주 써요."],
     "juntos": ["함께 / 같이", "형용사", "남성 복수형(여성만 있으면 juntas). 'ir juntos(같이 가다)'."],
     "justa": ["딱 맞는 (여성)", "형용사", "justo의 여성 단수형."],
     "justo": ["바로 / 딱", "부사/형용사", "'justo aquí(바로 여기)', 'justo enfrente(바로 맞은편)' 강조 부사로 자주 써요."],
+    "kilómetros": ["킬로미터", "명사", "el kilómetro의 복수형."],
     "la": ["그 (여성 정관사) / 그녀·그것을", "관사/대명사", "여성 단수 명사 앞 정관사(la calle) 또는 직접목적대명사."],
     "lado": ["옆 / 쪽", "명사", "남성 명사(el lado). 'al lado de ~(옆에)' 위치 표현 필수!"],
     "las": ["그 (여성 복수 관사)", "관사/대명사", "여성 복수 명사 앞 정관사. 시각 표현 'a las seis(6시에)'에도 써요."],
     "le": ["그/그녀/당신에게", "대명사", "3인칭 단수 간접목적대명사(usted 정중 표현에도 사용)."],
     "leche": ["우유", "명사", "여성 명사(la leche). 'café con leche(카페라떼)'."],
+    "leer": ["읽다", "동사", "동사 원형(-er). 독서 취미를 말할 때 써요."],
     "lejos": ["멀리", "부사", "'¿Está muy lejos?(많이 머나요?)' 반대는 cerca."],
     "les": ["그들/당신들에게", "대명사", "3인칭 복수 간접목적대명사."],
     "libre": ["한가한 / 비어있는", "형용사", "남성·여성 형태 같아요. '¿Estás libre?(시간 돼?)' / '¿Está libre?(자리 비었어요?)'."],
+    "ligera": ["가벼운 (여성)", "형용사", "ligero의 여성 단수형. 'chaqueta ligera(가벼운 재킷)'."],
     "limón": ["레몬", "명사", "남성 명사(el limón). 'té con limón(레몬티)'."],
+    "listo": ["준비된 / 완료된", "형용사", "'¿Listo?(준비됐어?)', 'Listo(다 됐어!)'로 아주 자주 써요(여성 lista)."],
     "llamas": ["부르다 / 이름이 ~이다", "동사", "재귀동사 llamarse의 현재 2인칭 단수(tú). '¿Cómo te llamas?(이름이 뭐야?)'."],
     "llamo": ["이름이 ~이다 / 전화하다", "동사", "원형 llamar(se)의 현재 1인칭 단수(yo). 'Me llamo ~(내 이름은 ~야)'."],
     "llega": ["도착하다", "동사", "원형 llegar의 현재 3인칭 단수."],
+    "llegado": ["도착한", "동사(과거분사)", "원형 llegar(도착하다)의 과거분사. 'ha llegado puntual(제시간에 왔다)'."],
     "llegamos": ["도착하다 (우리)", "동사", "원형 llegar의 현재/단순과거 1인칭 복수(nosotros)."],
     "llegar": ["도착하다 / 가닿다", "동사", "동사 원형(-ar). '¿Cómo llego a...?(~에 어떻게 가요?)'."],
     "llegas": ["도착하다 (너)", "동사", "원형 llegar의 현재 2인칭 단수(tú)."],
@@ -4361,6 +5572,8 @@ body.theme-chat .listen-sub-row.is-speaking {
     "llegue": ["도착하면 (접속법)", "동사", "원형 llegar의 접속법 현재 1·3인칭 단수(g→gu 철자변화). 'cuando llegue(도착하면)'."],
     "llegué": ["도착했다 (나)", "동사", "원형 llegar의 단순과거 1인칭 단수(yo, g→gu). 'Llegué ayer(어제 도착했어)'."],
     "llegó": ["도착했다", "동사", "원형 llegar의 단순과거 3인칭 단수."],
+    "llenísimo": ["엄청 꽉 찬 / 만원인", "형용사(최상급)", "lleno(가득 찬)의 절대최상급(-ísimo). 지하철이나 바가 붐빌 때 써요."],
+    "llevado": ["이끈 / 지낸 / 입은", "동사(과거분사)", "원형 llevar의 과거분사. 'has llevado la conversación(대화를 잘 이끌었다)'."],
     "llevamos": ["데려가다 / (~한 지) ~되다", "동사", "원형 llevar의 현재 1인칭 복수(nosotros). 기간 표현 'llevamos + 시간'도 자주 써요."],
     "llevar": ["가져가다 / 포장하다 / 입다", "동사", "동사 원형(-ar 규칙). 카페에서 'para llevar(테이크아웃/포장)' 필수!"],
     "llevas": ["가지고 다니다 / 입다 (너)", "동사", "원형 llevar의 현재 2인칭 단수(tú)."],
@@ -4368,6 +5581,8 @@ body.theme-chat .listen-sub-row.is-speaking {
     "llevemos": ["챙기자 (권유)", "동사", "원형 llevar의 접속법 현재 1인칭 복수(nosotros)."],
     "llevo": ["가져가다 / 이거 살게요", "동사", "원형 llevar(se)의 현재 1인칭 단수(yo). 쇼핑에서 'Me lo llevo(이걸로 할게요!)' 필수 표현!"],
     "llover": ["비가 오다", "동사", "동사 원형(o→ue). 'va a llover(비가 올 거야)'."],
+    "llovió": ["비가 왔다", "동사(과거)", "원형 llover(비가 오다)의 단순과거 3인칭 단수."],
+    "llueva": ["비가 오다 (접속법)", "동사", "원형 llover(o→ue)의 접속법 현재 3인칭 단수. 'Ojalá no llueva(비가 안 오면 좋겠다)'."],
     "llueve": ["비가 온다", "동사", "원형 llover(o→ue)의 비인칭 현재 3인칭 단수. 'Si llueve(만약 비가 오면)'."],
     "lluvia": ["비", "명사", "여성 명사(la lluvia)."],
     "lo": ["그것을 / ~한 것", "대명사/관사", "남성 직접목적대명사 또는 중성 관사('lo de siempre: 늘 먹던 것', 'lo mejor: 최고')."],
@@ -4375,108 +5590,168 @@ body.theme-chat .listen-sub-row.is-speaking {
     "los": ["그 (남성 복수 관사)", "관사/대명사", "남성 복수 명사 앞 정관사."],
     "lucía": ["루시아", "고유명사", "스페인 여성 이름(대화 파트너)."],
     "luego": ["나중에 / 이따가", "부사", "'¡Hasta luego!(이따 봐/안녕!)' 가장 흔한 작별 인사 중 하나예요."],
+    "lujo": ["호사 / 럭셔리", "명사", "남성 명사(el lujo). '¡Qué lujo!(정말 호사다/최고네!)' 감탄사로 자주 써요."],
+    "luminoso": ["채광이 좋은 / 밝은", "형용사", "남성 단수형(여성 luminosa). 스페인에서 집을 묘사할 때 최고의 칭찬이에요."],
+    "luz": ["빛 / 햇빛 / 전기", "명사", "여성 명사(la luz). 'entra mucha luz(햇빛이 잘 들어온다)'."],
+    "línea": ["노선 / 호선 / 선", "명사", "여성 명사(la línea). 'la línea uno/dos(1호선/2호선)'."],
+    "lío": ["혼란 / 뒤죽박죽 / 번거로움", "명사", "남성 명사(el lío). 스페인 본토 구어 '¡Qué lío!(완전 헷갈린다!)'."],
     "madrid": ["마드리드", "고유명사", "스페인의 수도."],
     "madrileño": ["마드리드 사람 / 마드리드의", "명사/형용사", "남성 단수형(여성 madrileña)."],
     "madrileños": ["마드리드 사람들", "명사", "madrileño의 복수형."],
     "mala": ["나쁜 / 안 좋은 (여성)", "형용사", "malo의 여성 단수형. 'mala suerte(불운/아쉽네)'."],
+    "maleta": ["캐리어 / 여행 가방", "명사", "여성 명사(la maleta). 'hacer la maleta(짐을 싸다)'."],
+    "maletas": ["캐리어들 / 짐", "명사", "la maleta의 복수형. 'dejar las maletas(짐을 맡기다)'."],
     "mando": ["보내다", "동사", "원형 mandar(보내다)의 현재 1인칭 단수(yo). 'Te mando un mensaje(문자 보낼게)'."],
     "mano": ["손", "명사", "여성 명사(la mano, -o로 끝나지만 여성 예외!). 'hecho a mano(수제/손으로 만든)'."],
+    "maravilla": ["경이로움 / 아주 멋짐", "명사", "여성 명사(la maravilla). 'de maravilla(아주 훌륭하게/완벽하게)'."],
     "marchando": ["주문 나갑니다! / 출발!", "동사(현재분사)", "원형 marchar의 현재분사. 스페인 바·식당 직원이 주문 받고 '¡Marchando!(금방 나갑니다!)'라고 해요."],
     "mayor": ["더 큰 / 중앙의 / 나이가 더 많은", "형용사", "grande의 비교급. 'Plaza Mayor(마요르 광장)'."],
     "mañana": ["내일 / 아침", "부사/명사", "부사로는 '내일', 여성 명사(la mañana)로는 '오전/아침'이에요."],
     "me": ["나를 / 나에게", "대명사", "1인칭 목적·재귀대명사(me llamo, me gusta, me pones)."],
     "media": ["반 / 30분", "형용사", "medio의 여성형. 시각에서 'y media(30분)', 'media hora(30분)'."],
+    "medicamento": ["약 / 의약품", "명사", "남성 명사(el medicamento). 약국에서 약을 정중하게 부르는 표현이에요."],
+    "mediodía": ["정오 / 한낮", "명사", "남성 명사(el mediodía). 'al mediodía(정오에/한낮에)'."],
     "mejor": ["더 좋은 / 차라리", "형용사/부사", "bueno/bien의 비교급. '¡Mucho mejor!(훨씬 낫다!)', 'Lo mejor(최고)'."],
+    "mejorado": ["향상된 / 나아진", "동사(과거분사)", "원형 mejorar(나아지다)의 과거분사. 'has mejorado(실력이 늘었다)'."],
     "mejorar": ["향상시키다 / 나아지다", "동사", "동사 원형(-ar 규칙)."],
     "mejores": ["더 좋은 / 최고의 (복수)", "형용사", "mejor의 복수형(las mejores napolitanas)."],
+    "menor": ["더 어린 / 손아래의", "형용사", "남성·여성 형태가 같아요. 'hermano menor(남동생)'."],
     "mensaje": ["메시지 / 문자", "명사", "남성 명사(el mensaje). 'mandar un mensaje(메시지 보내다)'."],
     "mercado": ["시장 / 마켓", "명사", "남성 명사(el mercado). 마드리드 산미겔 시장 등이 유명해요."],
     "mercados": ["시장들", "명사", "el mercado의 복수형."],
     "mes": ["달 / 월", "명사", "남성 명사(el mes). 'el mes que viene(다음 달)'."],
     "mesa": ["테이블 / 자리", "명사", "여성 명사(la mesa). 식당에서 'una mesa para dos(2인 자리)'."],
+    "meses": ["개월 / 달들", "명사", "el mes의 복수형. 'dos meses(두 달)'."],
     "metro": ["지하철", "명사", "남성 명사(el metro). 'en metro(지하철로)'."],
     "metálico": ["현금 (동전·지폐)", "명사", "'en metálico(현금으로)'는 스페인 본토에서 en efectivo와 함께 쓰여요."],
     "mi": ["나의", "소유형용사", "단수 명사 앞(mi amigo, mi casa). 강세 있는 mí는 전치사 뒤 '나'."],
+    "mientras": ["~하는 동안 / ~하면서", "접속사", "두 동작이 동시에 일어날 때 연결해요(mientras paseo)."],
     "mil": ["천 (1,000)", "수사", "'¡Mil gracias!(정말정말 고마워!)' 과장된 감사 표현으로 자주 써요."],
     "minuto": ["분 (시간)", "명사", "남성 명사(el minuto). 'un minuto(잠깐만)'."],
     "minutos": ["분들", "명사", "el minuto의 복수형. 'en cinco minutos(5분 뒤에)'."],
     "mira": ["봐봐 / 저기 있잖아", "동사/추임새", "원형 mirar(보다)의 긍정 명령형(tú). 대화에서 시선을 끌 때 '있잖아, 봐봐'로 자주 써요."],
+    "miramos": ["보다 / 확인하다", "동사", "원형 mirar의 현재 1인칭 복수(nosotros)."],
     "mirando": ["구경하는 중 / 보는 중", "동사(현재분사)", "원형 mirar의 현재분사. 가게에서 'Solo estoy mirando(그냥 구경 중이에요)' 필수!"],
     "mirar": ["보다 / 구경하다", "동사", "동사 원형(-ar 규칙)."],
+    "miro": ["보다 / 확인하다", "동사", "원형 mirar의 현재 1인칭 단수(yo)."],
+    "mis": ["나의 (복수)", "소유형용사", "mi의 복수형(mis padres, mis amigos, mis zapatillas)."],
+    "misión": ["미션 / 임무", "명사", "여성 명사(la misión). 'día de misión(미션의 날)'."],
     "misma": ["같은 (여성)", "형용사", "mismo의 여성 단수형(la misma calle)."],
     "mismo": ["같은 / 바로 그", "형용사", "'ahora mismo(바로 지금)', 'lo mismo(똑같은 것)'."],
     "mmm": ["음~ (감탄)", "감탄사", "음식이 맛있거나 생각할 때 내는 소리."],
+    "moderna": ["현대적인 (여성)", "형용사", "moderno의 여성 단수형. 'La cocina es moderna(부엌이 현대적이에요)'."],
     "mojarnos": ["비에 젖다 (우리가)", "동사+대명사", "재귀동사 mojarse(젖다)의 원형 + nos. 'sin mojarnos(비 안 맞고)'."],
     "mola": ["완전 멋지다 / 짱이다 (구어)", "동사(구어)", "원형 molar의 현재 3인칭 단수. 스페인 본토에서 gustar보다 더 힙하게 '¡Cómo mola!/Me mola!'로 써요."],
     "momento": ["순간 / 잠깐", "명사", "남성 명사(el momento). 'Un momento, por favor(잠시만요)'."],
     "momentos": ["순간들", "명사", "el momento의 복수형."],
+    "montar": ["타다 / 조립하다", "동사", "동사 원형(-ar 규칙). 'montar en bici(자전거 타다)'."],
     "mucha": ["많은 (여성 단수)", "형용사", "mucho의 여성 단수형(mucha gente, mucha prisa)."],
     "muchas": ["많은 (여성 복수)", "형용사", "mucho의 여성 복수형(muchas gracias)."],
     "mucho": ["많이 / 많은", "부사/형용사", "부사일 땐 변화 없고(gracias → muchas), 형용사일 땐 명사 성·수에 맞춰요."],
     "muchísima": ["엄청나게 많은 (여성)", "형용사(최상급)", "mucha의 절대최상급(muchísima ilusión)."],
     "muchísimo": ["엄청 많이 / 정말", "부사(최상급)", "mucho의 절대최상급. 'Me gusta muchísimo(진짜 엄청 좋아해)'."],
+    "mudaste": ["이사했다 (너)", "동사(과거)", "재귀동사 mudarse의 단순과거 2인칭 단수(tú). '¿Te mudaste hace poco?'."],
+    "mudé": ["이사했다 (나)", "동사(과거)", "재귀동사 mudarse의 단순과거 1인칭 단수(yo). 'me mudé a mi piso actual'."],
+    "mueves": ["움직이다 / 돌아다니다", "동사", "재귀동사 moverse(o→ue)의 현재 2인칭 단수(tú). 'te mueves por la ciudad(도시 곳곳을 다니다)'."],
     "museo": ["박물관 / 미술관", "명사", "남성 명사(el museo). 'Museo del Prado(프라도 미술관)'."],
     "muy": ["매우 / 아주", "부사", "형용사·부사 앞에만 써요(muy bien, muy cerca). 동사 뒤엔 mucho!"],
     "máquina": ["기계 / 자판기", "명사", "여성 명사(la máquina)."],
     "más": ["더 / 가장", "부사", "비교급('más despacio: 더 천천히')·최상급('la más cercana: 가장 가까운')에 써요."],
+    "médica": ["의학의 / 의사의 (여성)", "형용사", "médico의 여성 단수형. 'receta médica(의사 처방전)'."],
     "mí": ["나 (전치사 뒤)", "대명사", "'para mí(내게는)', 'a mí me gusta(나는 좋아해)'처럼 전치사 뒤에 써요."],
     "mío": ["나의 것", "소유대명사", "남성 단수형(여성 mía)."],
     "móvil": ["휴대폰", "명사", "남성 명사(el móvil). 스페인 본토 표현이에요(중남미는 celular)."],
+    "música": ["음악", "명사", "여성 명사(la música). 'escuchar música(음악을 듣다)'."],
     "nada": ["아무것도 (아니다)", "대명사", "'De nada(천만에요)', 'No pasa nada(괜찮아/별일 아니야)' 필수!"],
+    "nadaba": ["수영하곤 했다", "동사(불완료과거)", "원형 nadar의 불완료과거 1/3인칭 단수. 예전 습관을 말할 때 써요."],
+    "nadar": ["수영하다", "동사", "동사 원형(-ar 규칙)."],
     "napolitanas": ["나폴리타나 (초코 페스트리)", "명사", "여성 명사 la napolitana의 복수형. 스페인 빵집 인기 간식이에요."],
     "naranja": ["오렌지", "명사", "여성 명사(la naranja). 'zumo de naranja(오렌지 주스)'."],
+    "necesita": ["필요하다 (존댓말/3인칭)", "동사", "원형 necesitar의 현재 3인칭 단수(él/ella/usted)."],
     "necesitas": ["필요하다 (너)", "동사", "원형 necesitar의 현재 2인칭 단수(tú). '¿Necesitas algo?(뭐 필요해?)'."],
+    "necesito": ["필요하다 (나)", "동사", "원형 necesitar의 현재 1인칭 단수(yo)."],
+    "nevera": ["냉장고", "명사", "여성 명사(la nevera). 스페인 본토 표준 표현이에요(중남미는 refrigerador/heladera)."],
     "ni": ["~도 아닌 / 심지어 ~도", "접속사", "'Ni idea(전혀 몰라)', 'ni imaginabas(상상도 못 했어)'."],
     "ninguna": ["어떠한 ~도 없는 (여성)", "형용사", "ninguno의 여성 단수형."],
     "ningún": ["어떠한 ~도 없는", "형용사", "ninguno가 남성 단수 명사 앞에서 줄어든 형태(sin ningún problema)."],
     "no": ["아니오 / ~하지 않다", "부사", "동사 바로 앞에 두어 부정문을 만들어요."],
     "noche": ["밤 / 저녁", "명사", "여성 명사(la noche). 'esta noche(오늘 밤)', 'por la noche(밤에)'."],
     "noches": ["밤들 / 저녁 인사", "명사", "'Buenas noches(안녕하세요/안녕히 주무세요)'."],
+    "nombre": ["이름 / 명의", "명사", "남성 명사(el nombre). 'a mi nombre(제 이름으로)'."],
     "normal": ["보통의 / 자연스러운", "형용사", "'Es normal(당연하지/그럴 수 있어)'."],
     "nos": ["우리를 / 서로", "대명사", "1인칭 복수 대명사. 'Nos vemos(또 봐!)' 필수 인사!"],
     "nosotros": ["우리", "대명사", "1인칭 복수 주격/전치사격 대명사(여성만 있으면 nosotras)."],
+    "nota": ["느끼다 / 알아차리다", "동사", "원형 notar의 현재 3인칭 단수(usted). 'si nota cualquier problema(문제가 느껴지시면)'."],
+    "noto": ["느끼다 / 알아차리다", "동사", "원형 notar의 현재 1인칭 단수(yo). 'noto tu voz rara(네 목소리가 좀 달라)'."],
+    "nublado": ["흐린 / 구름 낀", "형용사", "'Está nublado(하늘이 흐리다)' 날씨 묘사 필수 표현!"],
+    "nuestra": ["우리의 (여성 단수)", "소유형용사", "nuestro의 여성 단수형(nuestra parada, nuestra ruta)."],
+    "nuestras": ["우리의 (여성 복수)", "소유형용사", "nuestro의 여성 복수형(nuestras aficiones, nuestras familias)."],
+    "nuestro": ["우리의 (남성 단수)", "소유형용사", "남성 단수 명사 앞에 써요(nuestro reto, nuestro gran día)."],
+    "nueva": ["새로운 (여성)", "형용사", "nuevo의 여성 단수형(afición nueva)."],
     "nuevo": ["새로운", "형용사", "남성 단수형(여성 nueva). 'de nuevo(다시)'."],
     "nuevos": ["새로운 (남성 복수)", "형용사", "nuevo의 남성 복수형."],
+    "nunca": ["결코 / 한 번도 ~않다", "부사", "'Nunca te lo he preguntado(한 번도 안 물어봤네)'."],
     "o": ["또는 / 아니면", "접속사", "선택지를 연결해요(¿café o té?)."],
     "ocupado": ["바쁜 / 사용 중인", "형용사", "남성 단수형(여성 ocupada). 'Estoy ocupado(나 바빠)'."],
+    "ocurre": ["일어나다 / 무슨 일이다", "동사", "원형 ocurrir의 현재 3인칭 단수. '¿Qué le ocurre?(어디가 불편하세요?)'."],
+    "ocurrir": ["떠오르다 / 일어나다", "동사", "'se me acaba de ocurrir(방금 좋은 생각이 떠올랐다)' 필수 구어 덩어리!"],
     "oficialmente": ["공식적으로", "부사", "oficial + -mente."],
     "ojalá": ["제발 ~하길 / ~했으면 좋겠다", "감탄사", "항상 접속법과 함께 소망을 표현해요('¡Ojalá podamos!(우리가 할 수 있으면 좋겠다!)')."],
+    "orden": ["정돈 / 이상 없음 / 순서", "명사", "'todo está en orden(모두 이상 없습니다/확인 완료)' 호텔 체크인 단골 표현!"],
+    "ordenador": ["컴퓨터", "명사", "남성 명사(el ordenador). 스페인 본토 표현이에요(중남미는 computadora)."],
+    "organización": ["계획성 / 정리 / 조직", "명사", "여성 명사(la organización). '¡Qué organización!(계획이 완벽하네!)'."],
     "organizamos": ["계획하다 / 준비하다", "동사", "원형 organizar의 현재 1인칭 복수(nosotros)."],
+    "organizar": ["계획을 짜다 / 정리하다", "동사", "동사 원형(-ar). 여행이나 약속 일정을 짤 때 써요."],
     "orientación": ["방향 감각", "명사", "여성 명사(la orientación). 'sentido de la orientación(길 찾는 감각)'."],
+    "otoño": ["가을", "명사", "남성 명사(el otoño). 'en otoño(가을에)'."],
     "otra": ["다른 / 또 하나의 (여성)", "형용사", "otro의 여성 단수형. 'otra vez(다시 한 번)', 'otra ronda(한 잔 더)'."],
+    "otro": ["다른 / 또 하나의 (남성)", "형용사", "남성 단수형(여성 otra). 'otro barrio(다른 동네)', 'otro deporte(다른 운동)'."],
     "oye": ["있잖아 / 저기요", "추임새/동사", "원형 oír(듣다)의 명령형(tú). 스페인에서 말을 걸거나 주의를 끌 때 가장 자주 쓰는 추임새!"],
+    "padres": ["부모님", "명사", "el padre(아버지)의 복수형으로 '부모님'을 뜻해요."],
     "pagar": ["계산하다 / 결제하다", "동사", "동사 원형(-ar 규칙). '¿Puedo pagar con tarjeta?(카드로 결제해도 돼요?)'."],
     "pago": ["결제 / 내가 낸다", "명사/동사", "동사 pagar의 현재 1인칭 단수(yo) 또는 명사 '결제'."],
     "palabra": ["단어 / 말", "명사", "여성 명사(la palabra)."],
     "panadería": ["빵집 / 베이커리", "명사", "여성 명사(la panadería)."],
     "para": ["~을 위해 / ~행 / ~용", "전치사", "목적('para llevar: 포장용'), 수신인('para mí'), 기한을 나타내요."],
     "parada": ["정류장 / 정거장", "명사", "여성 명사(la parada). 'en la tercera parada(세 번째 정거장에서)'."],
+    "paradas": ["정거장들 / 정류장들", "명사", "la parada의 복수형. 지하철·버스 정거장 수를 셀 때 써요."],
     "paraguas": ["우산", "명사", "남성 명사(el paraguas, 단·복수 형태 동일!)."],
+    "paramos": ["멈추다 / 잠시 들르다", "동사", "원형 parar의 현재 1인칭 복수(nosotros). 'paramos en una terraza(테라스에 잠깐 쉬자)'."],
     "parece": ["~인 것 같다 / 어떻게 생각해?", "동사", "원형 parecer의 현재 3인칭 단수. '¿Qué te parece?(어때?)' 의견 물을 때 필수!"],
+    "parecidas": ["비슷한 (여성 복수)", "형용사", "parecido의 여성 복수형(aficiones parecidas)."],
     "parque": ["공원", "명사", "남성 명사(el parque). 'Parque del Retiro(레티로 공원)'."],
     "parte": ["부분 / 일원", "명사", "여성 명사(la parte). 'formar parte de ~(의 일부가 되다)'."],
-    "pasa": ["일어나다 / 지나가다", "동사", "원형 pasar의 현재 3인칭 단수. '¿Qué pasa?(무슨 일이야?)', 'No pasa nada(괜찮아)'."],
+    "pasa": ["일어나다 / 지나가다 / (버스가) 오다", "동사", "원형 pasar의 현재 3인칭 단수. '¿Qué pasa?(무슨 일이야?)', 'pasa dentro de quince minutos(15분 뒤에 와요)'."],
     "pasada": ["지난 (여성) / 대박", "형용사/명사", "'la semana pasada(지난주)'. 스페인 구어로 '¡Qué pasada!(대박이다!)'."],
     "pasado": ["지난 (남성)", "형용사", "'el fin de semana pasado(지난 주말)'."],
+    "pasaporte": ["여권", "명사", "남성 명사(el pasaporte). 호텔 체크인과 공항 필수 단어!"],
     "pasar": ["보내다 / 지나가다 / 들르다", "동사", "동사 원형(-ar). 'pasarlo bien(즐거운 시간 보내다)'."],
+    "paseando": ["산책하는 중", "동사(현재분사)", "원형 pasear(산책하다)의 현재분사."],
     "pasear": ["산책하다", "동사", "동사 원형(-ar 규칙)."],
     "paseo": ["산책", "명사", "남성 명사(el paseo). 'dar un paseo(산책하다)'."],
     "paseé": ["산책했다", "동사", "원형 pasear(산책하다)의 단순과거 1인칭 단수(yo)."],
+    "paso": ["들르다 / 지나가다", "동사", "원형 pasar의 현재 1인칭 단수(yo). 'paso por la recepción(프런트에 들른다)'."],
+    "pastillas": ["알약들 / 정제", "명사", "여성 명사 la pastilla의 복수형. 약국에서 가장 흔히 쓰는 단어예요."],
     "patatas": ["감자", "명사", "여성 명사 la patata의 복수형. 스페인 본토는 patatas(중남미는 papas)!"],
+    "patio": ["안뜰 / 중정", "명사", "남성 명사(el patio). 스페인 호텔·주택 안쪽의 조용한 정원·안뜰을 말해요."],
     "pedido": ["주문 / 주문한", "명사/과거분사", "남성 명사(el pedido) 또는 pedir의 과거분사."],
     "pedimos": ["주문하다 (우리)", "동사", "원형 pedir의 현재/단순과거 1인칭 복수(nosotros). '¿Pedimos unas tapas?(타파스 좀 시킬까?)'."],
     "pedir": ["주문하다 / 부탁하다", "동사", "동사 원형(e→i). 식당에서 음식 주문할 때 필수 동사!"],
     "pedí": ["주문했다 / 부탁했다", "동사", "원형 pedir(주문하다)의 단순과거 1인칭 단수(yo)."],
+    "pela": ["껍질을 벗기다 / 매섭다", "동사", "원형 pelar의 3인칭 단수. 'hace un frío que pela(살을 에는 듯이 춥다)' 관용구에 써요."],
     "pensado": ["생각해 둔", "동사(과거분사)", "원형 pensar(생각하다)의 과거분사. 'tener pensado(계획해 두다)'."],
     "pensando": ["생각하는 중", "동사(현재분사)", "원형 pensar의 현재분사. 'estaba pensando en ~(을 생각하고 있었어)'."],
     "pequeño": ["작은 / 약간의", "형용사", "남성 단수형(여성 pequeña). 'un pequeño descuento(조금 할인)'."],
+    "perdemos": ["놓치다 / 잃다", "동사", "원형 perder의 현재 1인칭 복수(nosotros). 'si perdemos este autobús(이 버스를 놓치면)'."],
     "perderme": ["길을 잃다 (내가)", "동사+대명사", "재귀동사 perderse(길 잃다, e→ie)의 원형 + me."],
     "perderte": ["길을 잃다 / 놓치다 (네가)", "동사+대명사", "재귀동사 perderse의 원형 + te. 'para no perderte(길 안 잃게)'."],
     "perdido": ["길을 잃은 / 잃어버린", "형용사/과거분사", "원형 perder의 과거분사. 'me he perdido(길을 잃었어요)'."],
     "perdona": ["실례지만 / 미안해", "동사/감탄사", "원형 perdonar의 명령형(tú). 스페인에서 길 묻거나 직원 부를 때 가장 자연스러운 말이에요."],
     "perdone": ["실례합니다 (정중)", "동사/감탄사", "원형 perdonar의 정중 명령형(usted). 어른이나 격식 있는 자리에서 써요."],
+    "perfecta": ["완벽한 (여성)", "형용사", "perfecto의 여성 단수형(organización perfecta)."],
     "perfecto": ["완벽해 / 알겠어", "형용사/감탄사", "약속·주문에 동의할 때 '¡Perfecto!' 아주 자주 써요."],
     "pero": ["하지만 / 그러나", "접속사", "앞뒤 대조를 연결하는 가장 기본 접속사예요."],
+    "persona": ["사람", "명사", "여성 명사(la persona). 남녀 구분 없이 항상 여성 관사를 써요."],
     "picante": ["매운", "형용사", "남성·여성 형태 같아요. '¿Es muy picante?(많이 매워요?)'."],
     "pidamos": ["주문하자 / ~하자 (접속법)", "동사", "원형 pedir(e→i)의 접속법 현재 1인칭 복수(nosotros). 'lo que pidamos(우리가 뭘 시키든)'."],
     "pide": ["주문해 / 부탁해", "동사", "원형 pedir(e→i)의 긍정 명령형(tú) 또는 현재 3인칭 단수."],
@@ -4486,29 +5761,47 @@ body.theme-chat .listen-sub-row.is-speaking {
     "pienso": ["생각하다 / ~할 작정이다", "동사", "원형 pensar(e→ie)의 현재 1인칭 단수(yo). 'pienso + 동사원형(~할 생각이다)'."],
     "pierdes": ["잃다 / 놓치다 (너)", "동사", "원형 perder(e→ie)의 현재 2인칭 단수(tú). 'No te lo pierdes(놓치지 마)'."],
     "pierdo": ["길을 잃다 (나)", "동사", "원형 perder(se)(e→ie)의 현재 1인칭 단수(yo). 'si me pierdo(만약 내가 길 잃으면)'."],
+    "piscina": ["수영장", "명사", "여성 명사(la piscina). 스페인 본토 표현이에요(중남미는 alberca/pileta)."],
+    "piso": ["아파트 / 집", "명사", "남성 명사(el piso). 스페인 본토에서 일반적인 아파트를 모두 piso라고 해요."],
     "placer": ["기쁨 / 즐거움", "명사", "남성 명사(el placer). '¡Un placer!(반갑습니다/영광이에요)'."],
     "plan": ["계획 / 약속", "명사", "남성 명사(el plan). '¿Tienes plan?(약속 있어?)', '¡Buen plan!(좋은 계획이야!)'."],
     "planazo": ["완전 대박 계획 (구어)", "명사(구어)", "plan + 확대접미사 -azo! 스페인에서 정말 신나는 약속을 '¡Qué planazo!'라고 해요."],
+    "planta": ["층 / 식물", "명사", "여성 명사(la planta). 스페인 건물 층수(primera planta, planta baja)로 꼭 쓰여요."],
+    "plantas": ["식물들 / 층들", "명사", "la planta의 복수형. 'balcón con plantas(식물이 있는 발코니)'."],
     "playa": ["해변 / 바다", "명사", "여성 명사(la playa)."],
     "plaza": ["광장", "명사", "여성 명사(la plaza). 'Plaza Mayor(마요르 광장)'."],
     "poco": ["조금 / 약간", "부사/형용사", "'un poco(조금)', 'poco a poco(조금씩/천천히)'."],
     "podamos": ["할 수 있다 (접속법 우리)", "동사", "원형 poder(o→ue)의 접속법 현재 1인칭 복수(nosotros). 'Ojalá podamos(우리가 할 수 있길)'."],
     "podemos": ["할 수 있다 (우리)", "동사", "원형 poder의 현재 1인칭 복수(nosotros). '¿Podemos quedar?(우리 만날 수 있을까?)'."],
+    "poder": ["할 수 있다", "동사", "동사 원형(o→ue). 'para poder pasar(지나갈 수 있도록)'."],
+    "podríamos": ["~할 수 있을 텐데 (조건법)", "동사", "poder의 불규칙 조건법 1인칭 복수(nosotros). 부드럽게 제안할 때 써요."],
+    "polvo": ["먼지 / 가루", "명사", "남성 명사(el polvo). 'estar hecho polvo(완전 녹초다)' 스페인 대표 구어에 쓰여요."],
     "pone": ["놓다 / 주다 (3인칭·usted)", "동사", "원형 poner의 현재 3인칭 단수. 정중 주문 '¿Me pone un café?(커피 한 잔 주시겠어요?)'."],
     "pones": ["주다 / 내오다 (2인칭)", "동사", "원형 poner의 현재 2인칭 단수(tú). 스페인 본토 카페·바 필수 주문 '¿Me pones...?(~주시겠어요?)'!"],
     "pongo": ["놓다 / 내드리다 (나)", "동사", "원형 poner의 불규칙 현재 1인칭 단수(yo). 직원이 'Ahora te lo pongo(지금 내드릴게요)'."],
     "ponme": ["나에게 주세요", "동사(명령)", "원형 poner의 불규칙 명령형(tú: pon) + me. 단골집에서 'Ponme lo de siempre(늘 먹던 걸로 주세요)'."],
+    "ponte": ["입어라 / ~해라 (재귀명령)", "동사(명령)", "재귀동사 ponerse의 불규칙 명령형(tú). 'ponte cómodo(편하게 있어)'."],
     "poquito": ["아주 조금", "부사/형용사", "poco의 축소형(-ito)으로 어감을 부드럽게 해요. 'un poquito(살짝만)'."],
     "por": ["~을 통해 / ~때문에 / ~동안", "전치사", "'por favor(부탁해)', 'por aquí(이쪽으로)', 'por la tarde(오후에)'."],
+    "porque": ["왜냐하면 / ~해서", "접속사", "이유를 설명할 때 써요(의문사 ¿por qué?와 붙여쓰기·강세로 구분!)."],
+    "posible": ["가능한", "형용사", "남성·여성 형태가 같아요. '¿Sería posible...?(~할 수 있을까요?)'."],
+    "practicando": ["연습하는 중", "동사(현재분사)", "원형 practicar의 현재분사. 'seguiré practicando(계속 연습할 거예요)'."],
     "practicar": ["연습하다", "동사", "동사 원형(-ar 규칙). 'practicar español(스페인어 연습하다)'."],
+    "practicas": ["연습하다 / (운동을) 하다", "동사", "원형 practicar의 현재 2인칭 단수(tú). '¿Practicas algún deporte?'."],
     "prado": ["프라도 (미술관)", "고유명사", "마드리드 세계 3대 미술관 'Museo del Prado'."],
     "precio": ["가격", "명사", "남성 명사(el precio). 'buen precio(좋은 가격)'."],
+    "precioso": ["아주 예쁜 / 아름다운", "형용사", "남성 단수형(여성 preciosa). 스페인 본토에서 정말 자주 쓰는 칭찬 형용사예요."],
     "prefieres": ["더 좋아하다 / 선호하다 (너)", "동사", "원형 preferir(e→ie)의 현재 2인칭 단수(tú). '¿Qué prefieres?(뭐가 더 좋아?)'."],
     "prefiero": ["~을 더 좋아하다 (나)", "동사", "원형 preferir(e→ie)의 현재 1인칭 단수(yo). 'Prefiero terraza(난 테라스가 더 좋아)'."],
     "pregunta": ["질문 / 물어봐", "명사/동사", "여성 명사(la pregunta) 또는 preguntar의 명령형(tú)/현재 3인칭."],
+    "preguntado": ["물어본", "동사(과거분사)", "원형 preguntar의 과거분사. 'te lo he preguntado(너한테 물어봤다)'."],
+    "preguntando": ["물어보는 중", "동사(현재분사)", "원형 preguntar의 현재분사."],
     "pregúntale": ["그/그녀에게 물어봐", "동사(명령)", "원형 preguntar의 명령형(pregunta) + le."],
     "preocupes": ["걱정하다 (부정명령)", "동사", "원형 preocuparse의 접속법 현재 2인칭 단수(tú). '¡No te preocupes!(걱정 마!)' 필수 표현!"],
+    "prepara": ["준비해라 / 준비하다", "동사", "원형 preparar의 명령형(tú) 또는 현재 3인칭 단수."],
+    "preparado": ["준비된", "형용사(과거분사)", "남성 단수형(여성 preparada). 'ir bien preparado(준비를 단단히 하고 가다)'."],
     "preparo": ["준비하다", "동사", "원형 preparar의 현재 1인칭 단수(yo). 'Te preparo ~(준비해줄게)'."],
+    "primavera": ["봄", "명사", "여성 명사(la primavera). 'en primavera(봄에)'."],
     "primero": ["먼저 / 첫 번째로", "부사/서수", "'vamos primero a ~(먼저 ~에 가자)'."],
     "principal": ["주된 / 중앙의", "형용사", "'la puerta principal(정문)'."],
     "prisa": ["급함 / 서두름", "명사", "여성 명사(la prisa). 'sin prisa(천천히/서두르지 말고)', 'tener prisa(급하다)'."],
@@ -4518,14 +5811,19 @@ body.theme-chat .listen-sub-row.is-speaking {
     "problema": ["문제", "명사", "남성 명사(el problema, -ma 그리스어 유래라 남성!). 'Sin problema(문제없어/괜찮아)'."],
     "progreso": ["발전 / 진전", "명사", "남성 명사(el progreso)."],
     "pronto": ["곧 / 일찍", "부사", "'¡Hasta pronto!(곧 또 봐!)'."],
+    "pronóstico": ["일기예보 / 예측", "명사", "남성 명사(el pronóstico). 날씨 예보를 확인할 때 써요."],
     "pruebas": ["입어보다 / 맛보다 (너)", "동사", "원형 probar(o→ue)의 현재 2인칭 단수(tú). '¿Te la pruebas?(입어볼래?)'."],
     "pruébatela": ["그것을 입어봐", "동사(명령)", "probarse의 긍정 명령형(prueba) + te + la(여성 명사: 티셔츠/재킷)."],
     "próxima": ["다음의 (여성)", "형용사", "próximo의 여성 단수형. 'la próxima vez(다음에)'."],
+    "pueda": ["할 수 있다 (접속법)", "동사", "poder의 접속법 현재 1/3인칭 단수. 'Ojalá pueda conocer...(만나볼 수 있으면 좋겠다)'."],
+    "puede": ["할 수 있다 (존댓말/3인칭)", "동사", "poder의 현재 3인칭 단수(él/ella/usted). '¿Me puede dar...?(주실 수 있나요?)'."],
     "puedes": ["할 수 있다 (너)", "동사", "원형 poder(o→ue)의 현재 2인칭 단수(tú). '¿Puedes repetir?(다시 말해줄래?)'."],
     "puedo": ["할 수 있다 (나)", "동사", "원형 poder(o→ue)의 현재 1인칭 단수(yo). '¿Puedo pagar...?(~로 결제할 수 있나요?)'."],
     "puerta": ["문 / 출입구", "명사", "여성 명사(la puerta). 'en la puerta(문 앞에서)'."],
     "pues": ["글쎄 / 음 / 그럼", "추임새", "스페인 본토 대화에서 생각할 시간 벌거나 자연스럽게 이어갈 때 쓰는 대표 추임새!"],
     "puesto": ["가판대 / 노점 / 놓은", "명사/과거분사", "시장에서 개별 상점/가판대(el puesto) 또는 poner의 불규칙 과거분사."],
+    "puntual": ["정시의 / 시간을 잘 지키는", "형용사", "남성·여성 형태가 같아요. 기차·지하철이 제시간에 올 때 써요."],
+    "puntuales": ["정시에 도착하는 (복수)", "형용사", "puntual의 복수형. 'llegamos puntuales(제시간에 도착한다)'."],
     "pérdida": ["헷갈림 / 길 잃음", "명사", "여성 명사(la pérdida). 'No tiene pérdida(길 잃을 염려 없어요/찾기 쉬워요)' 길 안내 명표현!"],
     "pídele": ["그/그녀에게 부탁해", "동사(명령)", "pedir의 명령형(pide) + 간접목적대명사 le."],
     "pídelo": ["그걸 주문해", "동사(명령)", "pedir의 명령형(pide) + 직접목적대명사 lo."],
@@ -4535,45 +5833,85 @@ body.theme-chat .listen-sub-row.is-speaking {
     "quedar": ["약속 잡다 / 만나다", "동사", "동사 원형(-ar 규칙). '¿Podemos quedar?(우리 만날 수 있어?)'."],
     "quedaría": ["어울릴 것이다 (조건법)", "동사", "원형 quedar의 조건법 3인칭 단수. 'Te quedaría genial(너한테 진짜 잘 어울릴 거야)'."],
     "quedé": ["약속해서 만났다", "동사", "원형 quedar의 단순과거 1인칭 단수(yo). 'Quedé con unos amigos(친구들이랑 만났어)'."],
+    "queso": ["치즈", "명사", "남성 명사(el queso). 스페인 만체고 치즈 등이 유명해요."],
     "quieras": ["원하다 (접속법 2인칭)", "동사", "원형 querer(e→ie)의 접속법 현재 2인칭 단수(tú). 'cuando quieras(네가 원할 때 언제든)'."],
     "quiere": ["원하다 (3인칭·usted)", "동사", "원형 querer(e→ie)의 현재 3인칭 단수."],
     "quieres": ["원하다 (너)", "동사", "원형 querer(e→ie)의 현재 2인칭 단수(tú). 'Si quieres(네가 원하면)'."],
     "quiero": ["원하다 (나)", "동사", "원형 querer(e→ie)의 현재 1인칭 단수(yo). 'Quiero probar ~(을 먹어보고 싶어)'."],
     "quince": ["열다섯 (15)", "수사", "숫자 15."],
     "qué": ["무엇 / 정말 ~하다!", "의문사/감탄사", "'¿Qué tal?(잘 지내?)', '¡Qué guay!(완전 멋져!)', '¿Qué hora es?(몇 시야?)'."],
+    "rara": ["이상한 / 평소와 다른 (여성)", "형용사", "raro의 여성 단수형. 'tu voz un poco rara(목소리가 좀 평소와 다르네)'."],
+    "raro": ["이상한 / 특이한 (남성)", "형용사", "'un ruido raro(이상한 소리)'처럼 고장·이상을 말할 때 써요."],
+    "recargamos": ["충전하다 (우리)", "동사", "원형 recargar의 현재 1인칭 복수(nosotros). 교통카드 충전에 써요."],
+    "recargar": ["충전하다", "동사", "동사 원형(-ar). 교통카드·유심 데이터·배터리 충전에 모두 써요."],
+    "recepción": ["프런트 / 안내 데스크", "명사", "여성 명사(la recepción). 호텔 체크인·문의를 하는 곳이에요."],
+    "receta": ["처방전 / 요리법", "명사", "여성 명사(la receta). 약국에서는 'receta médica(의사 처방전)'."],
     "recién": ["막 / 갓", "부사", "과거분사 앞에 붙어 'recién hechas(갓 만든)'처럼 신선함을 강조해요."],
+    "recomendado": ["추천한", "동사(과거분사)", "원형 recomendar의 과거분사. 'me ha recomendado(나에게 추천해 줬다)'."],
+    "recomiendan": ["추천하다 (그들)", "동사", "원형 recomendar(e→ie)의 현재 3인칭 복수."],
     "recomiendas": ["추천하다 (너)", "동사", "원형 recomendar(e→ie)의 현재 2인칭 단수(tú). '¿Qué me recomiendas?(뭘 추천해요?)'."],
+    "recomiendo": ["추천하다 (나)", "동사", "원형 recomendar(e→ie)의 현재 1인칭 단수(yo). 'Te recomiendo que...'."],
     "recto": ["직진으로 / 곧장", "부사", "'Sigue todo recto(계속 직진하세요)' 길 찾기 필수 표현!"],
     "recuerdo": ["기념품 / 추억 / 기억하다", "명사/동사", "남성 명사(el recuerdo: 기념품·추억) 또는 recordar의 1인칭 단수."],
     "recuerdos": ["기념품들 / 추억들", "명사", "el recuerdo의 복수형."],
+    "recuperarme": ["내가 회복하다", "동사", "재귀동사 recuperarse의 1인칭 결합형. 'para recuperarme pronto(빨리 회복하려고)'."],
+    "recuperes": ["회복하다 (접속법)", "동사", "재귀동사 recuperarse의 접속법 현재 2인칭 단수(tú). 'para que te recuperes'."],
+    "redondo": ["완벽한 / 둥근", "형용사", "'un día redondo(빈틈없이 완벽한 하루)'는 스페인 본토 멋진 관용 표현이에요!"],
+    "refresca": ["선선해지다", "동사", "원형 refrescar의 현재 3인칭 단수. 밤에 기온이 내려갈 때 'por la noche refresca'로 써요."],
     "refrescos": ["탄산음료 / 청량음료", "명사", "남성 명사 el refresco의 복수형."],
     "regalo": ["선물", "명사", "남성 명사(el regalo). 'para regalo(선물용으로)'."],
+    "registro": ["체크인 / 등록", "명사", "남성 명사(el registro). 호텔 체크인을 순스페인어로 말할 때 써요."],
+    "relaja": ["마음을 편하게 하다", "동사", "원형 relajar의 현재 3인칭 단수. 'Me relaja muchísimo(정말 힐링된다)'."],
     "relajado": ["여유로운 / 편안한", "형용사", "남성 단수형(여성 relajada). 'un plan relajado(여유로운 계획)'."],
     "repente": ["갑자기", "부사", "'de repente(갑자기)' 숙어로만 쓰여요."],
     "repentina": ["갑작스러운 (여성)", "형용사", "repentino의 여성 단수형."],
     "repetir": ["반복하다 / 다시 말하다", "동사", "동사 원형(e→i). '¿Puedes repetir, por favor?(다시 한 번 말해줄래요?)'."],
+    "reserva": ["예약", "명사", "여성 명사(la reserva). 'tengo una reserva(예약했어요)' 호텔·식당 필수 표현!"],
     "reservemos": ["예약하자 (권유)", "동사", "원형 reservar(예약하다)의 접속법 현재 1인칭 복수(nosotros)."],
+    "reservé": ["예약했다 (나)", "동사(과거)", "원형 reservar의 단순과거 1인칭 단수(yo)."],
+    "resfriado": ["감기", "명사/형용사", "남성 명사(el resfriado). 'coger un resfriado(감기에 걸리다)'."],
+    "respondes": ["대답하다 / 답장하다", "동사", "원형 responder의 현재 2인칭 단수(tú)."],
     "retiro": ["레티로 (공원)", "고유명사", "마드리드 중심의 유명한 왕립 공원 'Parque del Retiro'."],
+    "reto": ["도전 / 미션", "명사", "남성 명사(el reto). 'nuestro reto final(우리의 최종 미션)'."],
+    "reunirnos": ["우리가 모이다", "동사", "재귀동사 reunirse의 1인칭 복수 결합형. 'reunirnos en familia(가족끼리 모이다)'."],
     "reunión": ["회의 / 모임", "명사", "여성 명사(la reunión)."],
     "rico": ["맛있는 / 부유한", "형용사", "음식에 쓰면 '¡Qué rico!(정말 맛있다!)'."],
     "rincón": ["구석 / 아지트 / 숨은 공간", "명사", "남성 명사(el rincón). 동네의 아늑한 명소를 말할 때 써요."],
     "riquísimo": ["엄청나게 맛있는", "형용사(최상급)", "rico의 절대최상급(-ísimo). 음식 극찬 필수어!"],
+    "roja": ["빨간색의 (여성)", "형용사", "rojo의 여성 단수형(máquina roja)."],
     "ronda": ["한 잔(한 판) 돌리기", "명사", "여성 명사(la ronda). 바에서 'otra ronda(한 잔씩 더!)'."],
+    "ropa": ["옷 / 의류", "명사", "여성 단수 집합명사(la ropa). 복수형 대신 단수로 옷 전체를 가리켜요."],
+    "ruido": ["소음 / 소리", "명사", "남성 명사(el ruido). 'hacer un ruido raro(이상한 소리가 나다)'."],
+    "ruta": ["코스 / 경로 / 루트", "명사", "여성 명사(la ruta). 여행 일정이나 산책 코스를 말할 때 써요."],
     "rápida": ["빠른 (여성)", "형용사", "rápido의 여성 단수형."],
     "rápido": ["빠른 / 빠르게", "형용사/부사", "남성 단수형 또는 부사 '빠르게'."],
+    "sabemos": ["알다 (우리)", "동사", "원형 saber의 현재 1인칭 복수(nosotros)."],
+    "saber": ["알다", "동사", "동사 원형(-er). 사실·정보·방법을 알 때 써요."],
+    "saberlo": ["그것을 알다", "동사", "saber + 중성 대명사 lo. 'me hace ilusión saberlo(알게 돼서 기대된다)'."],
+    "sabes": ["알다 (너)", "동사", "원형 saber의 현재 2인칭 단수(tú). '¿Sabes qué...?(~인지 알아?)'."],
     "sabía": ["알고 있었다", "동사", "원형 saber(알다)의 불완료과거 1·3인칭 단수."],
     "sacar": ["꺼내다 / (사진) 찍다", "동사", "동사 원형(-ar). 'sacar una foto(사진 찍다)', 'sacar dinero(돈 뽑다)'."],
+    "saco": ["꺼내다 / 뽑다", "동사", "원형 sacar의 현재 1인칭 단수(yo). 'saco agua de la nevera(냉장고에서 물을 꺼낸다)'."],
     "sal": ["나가다 (명령)", "동사", "원형 salir(나가다)의 불규칙 긍정 명령형(tú). 'Sal por la puerta principal(정문으로 나가)'."],
     "sale": ["나가다 / 출발하다 / 나오다", "동사", "원형 salir의 현재 3인칭 단수."],
     "salga": ["나가다 (접속법)", "동사", "원형 salir의 불규칙 접속법 현재 1·3인칭 단수. 'cuando salga del trabajo(퇴근하면)'."],
     "salgas": ["나가다 (접속법 2인칭)", "동사", "원형 salir의 접속법 현재 2인칭 단수(tú). 'cuando salgas(네가 나올 때)'."],
     "salgo": ["나가다 / 퇴근하다 (나)", "동사", "원형 salir의 불규칙 현재 1인칭 단수(yo). 'Salgo a las seis(6시에 퇴근해)'."],
+    "salidas": ["출구들 / 출발", "명사", "여성 명사 la salida의 복수형. 지하철역 출구를 말해요."],
     "salido": ["나간 / 출발한", "동사(과거분사)", "원형 salir의 과거분사. '¿Ya has salido?(벌써 출발했어?)'."],
+    "saliendo": ["나가는 중", "동사(현재분사)", "원형 salir(나가다)의 현재분사."],
+    "salimos": ["나가다 / 출발하다", "동사", "원형 salir의 현재 1인칭 복수(nosotros)."],
+    "salir": ["나가다 / 내리다 / 외출하다", "동사", "동사 원형(-ir). 지하철에서 내릴 때 'Voy a salir(저 내릴게요)'로도 써요."],
     "salsa": ["소스", "명사", "여성 명사(la salsa). 'salsa brava(매콤한 브라바 소스)'."],
+    "saludar": ["인사하다 / 안부를 전하다", "동사", "동사 원형(-ar 규칙). 'saludar a tu familia(네 가족에게 인사드리다)'."],
+    "salón": ["거실", "명사", "남성 명사(el salón). 스페인 본토에서 집 거실을 부르는 표준 단어예요."],
     "se": ["재귀·수동·간접 대명사", "대명사", "재귀동사(se llama)나 일반 주어('¿Cómo se dice?: 어떻게 말해요?')에 써요."],
     "sea": ["~이다 (접속법)", "동사", "원형 ser의 불규칙 접속법 현재 1·3인칭 단수. 'que sea artesanal(수공예품인 것으로)'."],
     "seguimos": ["계속하다 (우리)", "동사", "원형 seguir(계속하다, e→i)의 현재 1인칭 복수(nosotros). 'seguimos hablando(계속 얘기하자)'."],
     "seguir": ["계속하다 / 따라가다", "동사", "동사 원형(e→i). 'seguir + 현재분사(계속 ~하다)'."],
+    "seguiré": ["계속 ~할 것이다", "동사(미래)", "원형 seguir의 단순미래 1인칭 단수(yo). 'Seguiré practicando(계속 연습할 거예요)'."],
+    "segunda": ["두 번째의 (여성)", "서수", "segundo의 여성 단수형. 'la segunda planta(2층)'."],
+    "segundo": ["두 번째의 (남성)", "서수", "'el segundo andén(두 번째 승강장)'."],
     "seguro": ["확실히 / 물론 / 안전한", "부사/형용사", "'¡Seguro que sí!(분명 그럴 거야!)'."],
     "seis": ["여섯 (6)", "수사", "'a las seis(6시에)'."],
     "semana": ["주 (1주일)", "명사", "여성 명사(la semana). 'fin de semana(주말)', 'la semana pasada(지난주)'."],
@@ -4581,41 +5919,64 @@ body.theme-chat .listen-sub-row.is-speaking {
     "semáforo": ["신호등", "명사", "남성 명사(el semáforo). 길 안내에서 기준점으로 자주 나와요."],
     "sentarme": ["앉다 (내가)", "동사+대명사", "재귀동사 sentarse(앉다, e→ie)의 원형 + me."],
     "ser": ["~이다 (본질·직업·출신)", "동사", "스페인어 양대 be동사 중 본질·시간·특성을 나타내는 동사 원형."],
+    "sería": ["~일 것이다 / ~할 수 있을까요 (조건법)", "동사", "ser의 조건법 1/3인칭 단수. '¿Sería posible...?'는 최고의 정중 요청 표현!"],
     "seúl": ["서울", "고유명사", "대한민국의 수도 서울."],
     "si": ["만약 ~라면", "접속사", "강세 부호 없는 si는 조건('Si quieres: 원하면'). 강세 있는 sí는 '응/네'!"],
     "sido": ["~였다 (과거분사)", "동사(과거분사)", "원형 ser의 과거분사. 'ha sido genial(정말 좋았어)'."],
     "siempre": ["항상 / 늘", "부사", "'lo de siempre(늘 먹던 것)'."],
     "siente": ["느끼다 / 느껴지다", "동사", "원형 sentir(se)(e→ie)의 현재 3인칭 단수. 'se siente muy especial(정말 특별하게 느껴져)'."],
+    "sientes": ["느끼다 (너)", "동사", "재귀동사 sentirse(e→ie)의 현재 2인칭 단수(tú). '¿Cómo te sientes?(기분/몸 어때?)'."],
+    "siento": ["느끼다 / 미안하다 (나)", "동사", "sentir(se)의 현재 1인칭 단수(yo). 'Me siento cansado/seguro(피곤하다/자신감 있다)'."],
+    "siete": ["7 / 일곱", "수사", "숫자 7. 'de siete a diez(7시부터 10시까지)'."],
     "sigue": ["직진해 / 계속해", "동사", "원형 seguir(e→i)의 긍정 명령형(tú) 또는 현재 3인칭 단수. 'Sigue recto(직진하세요)'."],
+    "siguiente": ["다음의", "형용사", "남성·여성 형태가 같아요. 'el siguiente autobús(다음 버스)', 'la siguiente parada(다음 역)'."],
     "sin": ["~없이", "전치사", "'sin gas(탄산 없이)', 'sin problema(문제없이)', 'sin prisa(서두르지 않고)'."],
+    "sirven": ["제공하다 / 서빙하다", "동사", "원형 servir(e→i)의 현재 3인칭 복수. '¿A qué hora sirven el desayuno?'."],
     "sitio": ["장소 / 자리", "명사", "남성 명사(el sitio). 'mi sitio favorito(내 최애 장소)'."],
     "sitios": ["장소들", "명사", "el sitio의 복수형."],
     "sitúo": ["위치를 파악하다 (나)", "동사", "재귀동사 situarse의 현재 1인칭 단수(yo). 'No me sitúo(여기가 어디인지 감이 안 와요)'."],
+    "siéntate": ["앉아라", "동사(명령)", "재귀동사 sentarse(e→ie)의 명령형(tú). 집에 손님이 왔을 때 편하게 앉으라고 해요."],
     "sois": ["~이다 (너희들은)", "동사", "원형 ser의 현재 2인칭 복수(vosotros). 스페인 본토 전용 활용!"],
     "sol": ["해 / 햇빛", "명사", "남성 명사(el sol). 'hace sol(해가 쨍쨍하다/맑다)', 'al sol(햇볕 아래에서)'."],
+    "solemos": ["보통 ~하곤 하다 (우리)", "동사", "원형 soler의 현재 1인칭 복수(nosotros). 습관을 나타낼 때 써요."],
     "solo": ["혼자 / 단지 / 에스프레소", "형용사/부사", "'café solo(에스프레소)', 'solo estoy mirando(그냥 구경만 해요)'."],
+    "soltura": ["유창함 / 자연스러움", "명사", "여성 명사(la soltura). 'hablar con soltura(막힘없이 자연스럽게 말하다)'."],
     "son": ["~이다 (그들/시간)", "동사", "원형 ser의 현재 3인칭 복수. 'Son cinco minutos(5분 거리예요)', 'Son las seis(6시예요)'."],
     "sorpresa": ["깜짝 / 놀라움", "명사", "여성 명사(la sorpresa). '¡Qué sorpresa!(어머, 깜짝이야!)'."],
     "soy": ["~이다 (나는)", "동사", "원형 ser의 불규칙 현재 1인칭 단수(yo). 'Soy de Corea(난 한국 출신이야)'."],
+    "su": ["당신의 / 그의 / 그녀의", "소유형용사", "존댓말 usted나 3인칭 단·복수의 소유를 나타내요(Su habitación)."],
     "suave": ["부드러운 / 순한", "형용사", "남성·여성 형태 같아요. 음식 맛·향기가 순할 때 써요."],
+    "subimos": ["타다 / 올라가다", "동사", "원형 subir의 현재 1인칭 복수(nosotros). 교통수단에 승차할 때 써요."],
+    "subir": ["타다 / 올라가다", "동사", "동사 원형(-ir 규칙). 'antes de subir(타기 전에)'."],
+    "sueles": ["보통 ~하곤 하다 (너)", "동사", "원형 soler(o→ue)의 현재 2인칭 단수(tú)."],
+    "suelo": ["보통 ~하곤 하다 (나)", "동사", "원형 soler(o→ue)의 현재 1인칭 단수(yo). 'suelo escuchar música'."],
+    "suena": ["들리다 / 울리다", "동사", "원형 sonar(o→ue)의 현재 3인칭 단수. '¡Suena súper acogedor!(엄청 아늑하게 들리네!)'."],
     "suerte": ["행운", "명사", "여성 명사(la suerte). '¡Qué suerte!(운이 정말 좋네!)', '¡Buena suerte!(행운을 빌어!)'."],
+    "superado": ["통과한 / 해낸", "형용사(과거분사)", "원형 superar(극복하다/통과하다)의 과거분사."],
     "supuesto": ["물론", "부사(숙어)", "'¡Por supuesto!(물론이죠!)' 정중하고 확실한 동의 표현."],
     "sur": ["남쪽", "명사", "남성 명사(el sur). 'Corea del Sur(대한민국)'."],
     "sábado": ["토요일", "명사", "남성 명사(el sábado). 'el sábado(토요일에)'."],
+    "sábados": ["토요일들", "명사", "el sábado의 복수형. 'los sábados(매주 토요일마다)'."],
     "sí": ["네 / 응", "부사", "강세 부호가 꼭 들어가는 긍정 대답 '¡Sí!'."],
+    "síntomas": ["증상들", "명사", "남성 명사 el síntoma의 복수형(-a로 끝나도 남성 명사예요!)."],
     "súper": ["완전 / 엄청", "부사(구어)", "형용사·부사 앞에서 강조해요('súper bien', 'súper rico')."],
     "tal": ["어떠한 / 그런", "형용사/부사", "'¿Qué tal?(잘 지내?/어때?)' 스페인 최고 빈도 인사·안부 표현!"],
     "talla": ["사이즈 (옷)", "명사", "여성 명사(la talla). 옷 살 때 '¿Tienes otra talla?(다른 사이즈 있어요?)'."],
     "tallas": ["사이즈들", "명사", "la talla의 복수형."],
     "también": ["~도 / 또한", "부사", "'Yo también(나도 그래)'."],
     "tan": ["그렇게 / 너무나", "부사", "형용사·부사 앞에서 정도를 강조해요('tan bonito: 그렇게 예쁜')."],
+    "tantas": ["그렇게 많은 (여성 복수)", "형용사", "tanto의 여성 복수형(tantas aficiones, tantas plantas)."],
     "tanto": ["그렇게 많이", "부사/형용사", "'tanto como(만큼 많이)'."],
     "tapa": ["타파 (한 접시 안주)", "명사", "여성 명사(la tapa). 스페인 바에서 음료와 함께 즐기는 작은 요리."],
     "tapas": ["타파스", "명사", "la tapa의 복수형. 'ir de tapas(타파스 투어 가다)'."],
     "tapear": ["타파스 투어를 하다", "동사", "타파스를 먹으며 바를 돌아다니는 스페인 고유 문화 동사(-ar 규칙)!"],
+    "tarda": ["시간이 걸리다", "동사", "원형 tardar의 현재 3인칭 단수. 'El viaje tarda diez minutos(이동하는 데 10분 걸려요)'."],
     "tarde": ["오후 / 늦은", "명사/부사", "명사(la tarde: 오후, 'esta tarde: 오늘 오후'), 부사('늦게')."],
+    "tardes": ["오후들", "명사", "la tarde의 복수형. 'Buenas tardes(안녕하세요 - 오후 인사)'에 써요."],
     "tarjeta": ["카드 (신용·체크)", "명사", "여성 명사(la tarjeta). 'pagar con tarjeta(카드 결제하다)'."],
     "te": ["너를 / 너에게", "대명사", "2인칭 단수(tú) 목적·재귀대명사(te gusta, te aviso)."],
+    "temperaturas": ["기온들 / 온도", "명사", "여성 명사 la temperatura의 복수형. 일기예보에서 주로 복수로 써요."],
+    "ten": ["가지고 있어라 / 지녀라", "동사(명령)", "tener의 불규칙 명령형(tú). 'ten a mano(손에 가까이 챙겨 둬)'."],
     "tenemos": ["가지고 있다 (우리)", "동사", "원형 tener의 현재 1인칭 복수(nosotros). 'tenemos que ~(해야 해)'."],
     "tengas": ["가지다 (접속법 2인칭)", "동사", "원형 tener의 불규칙 접속법 현재 2인칭 단수(tú). '¡Que tengas un buen día!(좋은 하루 보내!)'."],
     "tengo": ["가지고 있다 (나)", "동사", "원형 tener의 불규칙 현재 1인칭 단수(yo). 'tengo ganas de ~(하고 싶어)'."],
@@ -4629,21 +5990,39 @@ body.theme-chat .listen-sub-row.is-speaking {
     "tiene": ["가지고 있다 (3인칭·usted)", "동사", "원형 tener(e→ie)의 현재 3인칭 단수. 'No tiene pérdida(찾기 쉬워요)'."],
     "tienen": ["가지고 있다 / 판다 (그들)", "동사", "원형 tener(e→ie)의 현재 3인칭 복수. 가게에 물건·메뉴가 있는지 말할 때 써요."],
     "tienes": ["가지고 있다 (너)", "동사", "원형 tener(e→ie)의 현재 2인칭 단수(tú). '¿Tienes...?(~있어?)'."],
+    "tiritas": ["반창고들", "명사", "여성 명사 la tirita의 복수형. 스페인 본토 표현이에요(중남미는 curitas)."],
+    "toalla": ["수건 / 타월", "명사", "여성 명사(la toalla). 호텔에서 추가 수건을 요청할 때 필수!"],
+    "tocado": ["배정된 / 걸린 / 만진", "동사(과거분사)", "tocar의 과거분사. 스페인에서 'nos ha tocado(우리가 운 좋게 배정받았다/걸렸다)'로 아주 자주 써요."],
+    "tocar": ["연주하다 / 만지다 / 차례가 되다", "동사", "동사 원형(-ar). 악기 앞에서는 '연주하다(tocar la guitarra)' 뜻이에요."],
+    "toda": ["모든 / 내내 (여성 단수)", "형용사", "todo의 여성 단수형(toda la tarde, toda la ciudad)."],
     "todavía": ["아직", "부사", "'todavía no(아직 아니야)', 'todavía estoy aprendiendo(아직 배우는 중이야)'."],
     "todo": ["모든 / 전부", "형용사/대명사", "'todo recto(쭉 직진)', 'todo bien(다 잘 돼)'."],
     "todos": ["모두 / 모든 (남성 복수)", "형용사/대명사", "'todos los días(매일)', 'todos los madrileños(모든 마드리드 사람들)'."],
     "toma": ["자 받아 / 마시다", "동사/감탄사", "원형 tomar의 명령형(tú)/현재 3인칭. '¡Toma ya!(아싸/해냈다!)' 스페인 감탄사!"],
+    "tomamos": ["마시다 / 먹다 (우리)", "동사", "원형 tomar의 현재 1인칭 복수(nosotros)."],
     "tomar": ["마시다 / 먹다 / 타다", "동사", "동사 원형(-ar). 스페인에서 음료·가벼운 식사에 가장 흔히 쓰는 동사('tomar algo', 'tomar un café')."],
     "tomate": ["토마토", "명사", "남성 명사(el tomate). 'tostada con tomate(토마토 토스트)' 스페인 국민 아침 메뉴!"],
+    "tope": ["최고치 / 풀파워", "명사", "남성 명사(el tope). 스페인 구어 '¡A tope!(풀파워로/최선을 다해!)'."],
+    "toques": ["연주하다 (접속법)", "동사", "tocar의 접속법 현재 2인칭 단수(tú). '¡Qué pasada que toques la guitarra!'."],
+    "tornos": ["개찰구", "명사", "남성 명사 el torno의 복수형. 지하철 교통카드 찍고 지나가는 개찰구예요."],
     "tortilla": ["토르티야 (스페인 감자 오믈렛)", "명사", "여성 명사(la tortilla de patatas). 스페인 대표 국민 음식!"],
+    "tos": ["기침", "명사", "여성 명사(la tos). 'tener tos(기침이 나다)'."],
     "tostada": ["토스트", "명사", "여성 명사(la tostada). 바게트를 구워 올리브유·토마토를 얹어 먹어요."],
     "tostadas": ["토스트들", "명사", "la tostada의 복수형."],
+    "totalmente": ["완전히 / 전적으로", "부사", "'totalmente despejado(완전히 맑은)'처럼 형용사를 강조해요."],
+    "trabajando": ["일하는 중", "동사(현재분사)", "원형 trabajar(일하다)의 현재분사."],
+    "trabajar": ["일하다", "동사", "동사 원형(-ar 규칙). 'después de trabajar(퇴근 후에)'."],
     "trabajo": ["일 / 직장", "명사", "남성 명사(el trabajo). 'salir del trabajo(퇴근하다)'."],
     "trae": ["가져오다", "동사", "원형 traer(가져오다)의 명령형(tú) 또는 현재 3인칭 단수."],
     "traerme": ["나에게 가져다주다", "동사+대명사", "동사원형 traer + me. '¿Me puede traer...?(~가져다주시겠어요?)'."],
     "traerte": ["너에게 가져다주다", "동사+대명사", "동사원형 traer + te."],
+    "traigas": ["가져오다 (접속법)", "동사", "원형 traer의 접속법 현재 2인칭 단수(tú). 'me alegro de que traigas chaqueta'."],
     "traigo": ["가져오다 (나)", "동사", "원형 traer의 불규칙 현재 1인칭 단수(yo). 'Solo traigo aquí a...(여기엔 ~만 데려와)'."],
+    "tranquila": ["조용한 / 차분한 (여성)", "형용사", "tranquilo의 여성 단수형(habitación tranquila)."],
     "tranquilo": ["편안한 / 걱정 마", "형용사/감탄사", "남성 단수형(여성 대상이면 tranquila). '¡Tranquilo!(진정해/괜찮아!)'."],
+    "tranquilos": ["조용히 / 편안하게 (남성 복수)", "형용사", "tranquilo의 남성 복수형(dormir tranquilos, pasear tranquilos)."],
+    "transbordo": ["환승", "명사", "남성 명사(el transbordo). 'hacer transbordo(환승하다)' 지하철 필수 단어!"],
+    "transporte": ["교통 / 대중교통", "명사", "남성 명사(el transporte). 'tarjeta de transporte(교통카드)'."],
     "traído": ["가져온", "동사(과거분사)", "원형 traer의 과거분사."],
     "tren": ["기차", "명사", "남성 명사(el tren). 'en tren(기차로)'."],
     "tres": ["셋 (3)", "수사", "숫자 3."],
@@ -4656,10 +6035,13 @@ body.theme-chat .listen-sub-row.is-speaking {
     "un": ["하나의 / 어떤 (남성)", "관사", "남성 단수 명사 앞 부정관사(un café)."],
     "una": ["하나의 / 어떤 (여성)", "관사", "여성 단수 명사 앞 부정관사(una mesa)."],
     "unas": ["몇 개의 (여성 복수)", "관사", "여성 복수 부정관사(unas tapas: 타파스 좀)."],
+    "unidos": ["화목한 / 뭉친 (남성 복수)", "형용사", "unido의 복수형. 'estar unidos(사이가 돈독하다)'."],
+    "uno": ["1 / 하나", "수사", "숫자 1. 'la línea uno(1호선)'."],
     "unos": ["몇 명의 / 약 ~ (남성 복수)", "관사", "남성 복수 부정관사(unos amigos: 친구 몇 명, unos minutos: 몇 분)."],
     "usas": ["사용하다 (너)", "동사", "원형 usar의 현재 2인칭 단수(tú)."],
     "uy": ["어이쿠 / 어머", "감탄사", "가벼운 놀람이나 감탄 표현."],
     "va": ["가다 / ~할 것이다", "동사", "원형 ir의 불규칙 현재 3인칭 단수. '¿Qué tal va?(어떻게 돼가?)', 'va a llover(비 올 거야)'."],
+    "vagón": ["열차 칸 / 객차", "명사", "남성 명사(el vagón). 지하철이나 기차의 한 칸을 말해요."],
     "vale": ["알겠어 / 좋아 (스페인 필수어)", "감탄사/추임새", "스페인 본토에서 OK·응·좋아 대신 가장 많이 쓰는 국민 추임새!"],
     "vamos": ["가자! / 가다 (우리)", "동사", "원형 ir의 현재 1인칭 복수(nosotros). '¡Vamos!(가자!)', 'vamos a + 동사원형(~하자)'."],
     "varias": ["여러 개의 (여성 복수)", "형용사", "vario의 여성 복수형(varias cosas)."],
@@ -4672,9 +6054,12 @@ body.theme-chat .listen-sub-row.is-speaking {
     "vemos": ["보다 / 만나다 (우리)", "동사", "원형 ver의 현재 1인칭 복수(nosotros). '¡Nos vemos!(또 봐!)'."],
     "vendedor": ["판매원 / 상인", "명사", "남성 명사(el vendedor, 여성 vendedora)."],
     "venga": ["자, 어서! / 좋아!", "추임새/동사", "원형 venir의 접속법이자 스페인 본토 대표 추임새! '자 가자/좋아/힘내' 뉘앙스."],
+    "vengas": ["오다 (접속법)", "동사", "원형 venir의 접속법 현재 2인칭 단수(tú). 'Cuando vengas a Seúl(네가 서울에 오면)'."],
     "venir": ["오다", "동사", "불규칙 동사 원형."],
+    "venta": ["판매", "명사", "여성 명사(la venta). 'de venta libre(처방전 없이 살 수 있는 일반의약품)'."],
     "veo": ["보다 (나)", "동사", "원형 ver의 불규칙 현재 1인칭 단수(yo). 'Te veo luego(이따 봐)'."],
     "ver": ["보다", "동사", "동사 원형. 'A ver(어디 보자/글쎄)'는 스페인 본토 필수 추임새!"],
+    "verano": ["여름", "명사", "남성 명사(el verano). 'en verano(여름에)'."],
     "verdad": ["진실 / 정말이지?", "명사", "여성 명사(la verdad). 문장 끝에 '¿verdad?(그렇지?)'로 공감을 구해요."],
     "verde": ["초록색 / 초록의", "형용사/명사", "남성·여성 단수 형태 같아요."],
     "vernos": ["서로 만나다", "동사+대명사", "동사원형 ver + nos. 'qué ganas de vernos(빨리 보고 싶다)'."],
@@ -4683,23 +6068,38 @@ body.theme-chat .listen-sub-row.is-speaking {
     "vez": ["번 / 차례", "명사", "여성 명사(la vez). 'otra vez(다시 한 번)', 'la próxima vez(다음에)'."],
     "viajar": ["여행하다", "동사", "동사 원형(-ar 규칙)."],
     "viaje": ["여행", "명사", "남성 명사(el viaje). '¡Buen viaje!(즐거운 여행 되세요!)'."],
+    "viajes": ["여행들 / 탑승 횟수", "명사", "el viaje의 복수형. 마드리드 교통카드 10회권은 'diez viajes'라고 해요!"],
+    "vida": ["삶 / 생활", "명사", "여성 명사(la vida). 'tu vida en Corea(한국에서의 네 생활)'."],
     "viene": ["오다 / 다음의", "동사", "원형 venir(e→ie)의 현재 3인칭 단수. 'la semana que viene(다음 주)' 필수 표현!"],
     "vienen": ["오다 (그들)", "동사", "원형 venir(e→ie)의 현재 3인칭 복수."],
+    "vienes": ["오다 (너)", "동사", "원형 venir(e→ie)의 현재 2인칭 단수(tú). '¿Vienes a cenar?(저녁 먹으러 올래?)'."],
+    "viento": ["바람", "명사", "남성 명사(el viento). 'hace mucho viento(바람이 많이 분다)'."],
     "viernes": ["금요일", "명사", "남성 명사(el viernes, 단·복수 동일)."],
     "visitar": ["방문하다", "동사", "동사 원형(-ar 규칙)."],
     "vistas": ["전망 / 풍경", "명사", "여성 명사 la vista의 복수형. '¡Qué vistas!(전망 정말 멋지다!)'."],
+    "viven": ["살다 (그들)", "동사", "원형 vivir의 현재 3인칭 복수(ellos). 'Mis padres viven...'."],
+    "vives": ["살다 (너)", "동사", "원형 vivir의 현재 2인칭 단수(tú)."],
+    "viviendo": ["사는 중", "동사(현재분사)", "원형 vivir의 현재분사. 'llevar tiempo viviendo(산 지 오래되다)'."],
+    "vivir": ["살다 / 거주하다", "동사", "동사 원형(-ir 규칙)."],
     "vivo": ["살다 (나)", "동사", "원형 vivir(살다)의 현재 1인칭 단수(yo). 'Vivo en Seúl(서울에 살아요)'."],
     "volando": ["날아가듯 / 쏜살같이", "동사(현재분사)", "원형 volar(날다)의 현재분사. 'el tiempo pasa volando(시간이 쏜살같이 간다)'."],
+    "volvamos": ["돌아오다 / 다시 ~하다 (접속법)", "동사", "원형 volver의 접속법 현재 1인칭 복수(nosotros). 'Espero que volvamos a vernos(다시 만나길 바라)'."],
     "volver": ["돌아가다 / 다시 하다", "동사", "동사 원형(o→ue). 'volver a + 동사원형(다시 ~하다)'."],
     "volveré": ["돌아올 것이다 / 다시 ~할 것이다", "동사(미래)", "원형 volver의 미래 1인칭 단수(yo). 'Volveré pronto(곧 다시 올게)'."],
     "voy": ["가다 (나)", "동사", "원형 ir의 불규칙 현재 1인칭 단수(yo). 'Voy a + 동사원형(나 ~할 거야)'."],
+    "voz": ["목소리", "명사", "여성 명사(la voz). 'noto tu voz rara(목소리가 좀 평소와 다르네)'."],
     "vuelta": ["한 바퀴 / 거스름돈 / 왕복", "명사", "여성 명사(la vuelta). 'dar una vuelta(가볍게 산책하다/둘러보다)'."],
     "vuelto": ["돌아온", "동사(과거분사)", "원형 volver의 불규칙 과거분사. 'he vuelto(돌아왔어)'."],
+    "vuelves": ["돌아가다 (너)", "동사", "원형 volver(o→ue)의 현재 2인칭 단수(tú)."],
+    "wifi": ["와이파이", "명사", "남성 명사(el wifi). 스페인 본토에서는 영어식이 아니라 '위피'라고 발음해요!"],
     "y": ["그리고 / ~와", "접속사", "단어·문장을 연결하는 가장 기본 접속사예요."],
     "ya": ["이미 / 벌써 / 이제", "부사", "'¡Ya voy!(지금 가요!)', 'Ya está(다 됐어)', '¡Toma ya!(아싸!)'."],
     "yo": ["나", "대명사", "1인칭 단수 주격 대명사. 스페인어는 동사 어미로 주어가 드러나 강조할 때 주로 써요."],
+    "yoga": ["요가", "명사", "남성 명사(el yoga). 'empezar con el yoga(요가를 시작하다)'."],
+    "zapatillas": ["운동화 / 실내화", "명사", "여성 명사 la zapatilla의 복수형. 스페인 본토에서 운동화는 'zapatillas'!"],
     "zona": ["구역 / 동네", "명사", "여성 명사(la zona). 'por esta zona(이 동네 근처에)'."],
     "zumo": ["주스", "명사", "남성 명사(el zumo). 스페인 본토 표현이에요(중남미는 jugo)!"],
+    "ágil": ["민첩한 / 빠른", "형용사", "남성·여성 형태가 같아요. 움직임이나 일 처리가 빠르고 능숙할 때 써요."],
     "última": ["마지막의 / 지난 (여성)", "형용사", "último의 여성 단수형. 'la última vez(지난번에)'."]
   };
 
@@ -6196,9 +7596,9 @@ body.theme-chat .listen-sub-row.is-speaking {
 
   function startGraduateReview() {
     stopAllMedia(true);
-    const queue = buildSrsQueue(7, [], { graduateMode: true });
+    const queue = buildSrsQueue(DAYS.length, [], { graduateMode: true });
     ui.loop = {
-      day: 7,
+      day: DAYS.length,
       graduateReview: true,
       compact: true,
       steps: [{ id: 'srs', label: '졸업 후 복습' }],
@@ -6467,7 +7867,7 @@ body.theme-chat .listen-sub-row.is-speaking {
       dayNum,
       dayTitle: isGradReview ? `졸업 후 실전 복습 (${prefMeta.label})` : dayTitle(dayObj),
       canDo: isGradReview
-        ? '7일 완주 후에도 매일 복습·오늘의 표현·미션으로 스페인어 감각을 꾸준히 유지하고 있어요!'
+        ? '14일 완주 후에도 매일 복습·오늘의 표현·미션으로 스페인어 감각을 꾸준히 유지하고 있어요!'
         : dayObj.canDo,
       compact,
       intimacyGain,
@@ -6482,7 +7882,7 @@ body.theme-chat .listen-sub-row.is-speaking {
       recallRight,
       srsDoneCount: ui.loop.srsDoneCount || 0,
       streetEs: !isGradReview && !compact && dayObj.street ? dayObj.street.es : '',
-      nextDayNum: (!isGradReview && dayNum < 7) ? dayNum + 1 : null
+      nextDayNum: (!isGradReview && dayNum < DAYS.length) ? dayNum + 1 : null
     };
     ui.loop = null;
     ui.view = 'complete';
@@ -6602,7 +8002,7 @@ body.theme-chat .listen-sub-row.is-speaking {
       ? '⚡ 빠른 시작 모드(4초+단어 비례 · 확인 후 건너뛰기)로 설정되었어요!'
       : '🌱 기본 모드(5초+단어 비례 · 차근차근)로 설정되었어요!', 'good');
     if (startDayDirectly) {
-      const nextDayNum = [1, 2, 3, 4, 5, 6, 7].find(n => !state.progress.completedDays.includes(n)) || 1;
+      const nextDayNum = getNextUncompletedDay(1);
       startDayLoop(nextDayNum, '');
       return;
     }
@@ -7035,10 +8435,10 @@ body.theme-chat .listen-sub-row.is-speaking {
       }
     } else if (ui.view === 'library') {
       mainTitle = '📚 표현 보관함';
-      subTitle = '7일 전체 표현';
+      subTitle = `${DAYS.length}일 전체 표현`;
     } else if (ui.view === 'record') {
       mainTitle = '🎯 Can-Do 기록';
-      subTitle = `완주 ${state.progress.completedDays.length}/7일`;
+      subTitle = `완주 ${state.progress.completedDays.length}/${DAYS.length}일`;
     } else if (ui.view === 'loop' && ui.loop) {
       if (ui.loop.graduateReview) {
         mainTitle = '🎓 졸업 후 실전 복습';
@@ -7051,7 +8451,7 @@ body.theme-chat .listen-sub-row.is-speaking {
       }
     } else if (ui.view === 'complete' && ui.completeInfo) {
       mainTitle = ui.completeInfo.isGradReview ? '🎓 졸업 후 복습 완료!' : `🎉 Day ${ui.completeInfo.dayNum} 완료!`;
-      subTitle = `완주 ${state.progress.completedDays.length}/7일`;
+      subTitle = `완주 ${state.progress.completedDays.length}/${DAYS.length}일`;
     }
 
     return `
@@ -7328,7 +8728,7 @@ body.theme-chat .listen-sub-row.is-speaking {
     if (pl.finished) {
       const res = computePlacementResult();
       const recFast = res.recommendedMode === 'fast';
-      const nextDayNum = [1, 2, 3, 4, 5, 6, 7].find(n => !state.progress.completedDays.includes(n)) || 1;
+      const nextDayNum = getNextUncompletedDay(1);
       return `
         <div class="page" style="padding-top:24px;">
           <div class="glass-strong card col center" style="gap:16px; padding:24px 18px;">
@@ -7503,7 +8903,7 @@ body.theme-chat .listen-sub-row.is-speaking {
     const evStatus = getIntimacyEventStatus();
     const unlockedBadges = state.progress.badges || [];
     const completed = state.progress.completedDays;
-    const nextDayNum = [1, 2, 3, 4, 5, 6, 7].find(n => !completed.includes(n)) || 7;
+    const nextDayNum = getNextUncompletedDay(DAYS.length);
     const active = state.progress.activeSession;
     const targetDay = DAYS.find(d => d.day === (active ? active.day : nextDayNum)) || DAYS[0];
     const compact = Boolean(state.profile.compactMode);
@@ -7576,7 +8976,7 @@ body.theme-chat .listen-sub-row.is-speaking {
                 ${graduated ? '<span class="pill badge-fast">🎓 졸업 후 모드</span>' : ''}
                 ${is60 ? '<span class="pill badge-fast">🔍 큰 글자 · 0.75x</span>' : ''}
               </div>
-              <div class="dim">${esc(AGE_META[state.profile.age].label)} · ${levelPrefMeta.short} · 🔥 ${state.progress.totalActiveDays}일 · ${completed.length}/7일</div>
+              <div class="dim">${esc(AGE_META[state.profile.age].label)} · ${levelPrefMeta.short} · 🔥 ${state.progress.totalActiveDays}일 · ${completed.length}/${DAYS.length}일</div>
             </div>
           </div>
         </div>
@@ -7621,11 +9021,11 @@ body.theme-chat .listen-sub-row.is-speaking {
           </div>
         </div>
 
-        <!-- 2. TODAY'S LOOP HERO CARD (OR GRADUATE MODE AFTER 7 DAYS) -->
+        <!-- 2. TODAY'S LOOP HERO CARD (OR GRADUATE MODE AFTER 14 DAYS) -->
         ${graduated ? `
           <div class="glass-strong card col grad-card" style="gap:12px;" data-section="graduate-mode">
             <div class="row-between wrap" style="gap:6px;">
-              <span class="pill badge-fast">🎓 졸업 후 모드 · 7일 코스 완주!</span>
+              <span class="pill badge-fast">🎓 졸업 후 모드 · ${DAYS.length}일 코스 완주!</span>
               <div class="row" style="gap:6px;">
                 ${dueSummary.dueCount > 0
                   ? `<span class="pill badge-friends">🔁 복습 대기 ${dueSummary.dueCount}개</span>`
@@ -7636,8 +9036,8 @@ body.theme-chat .listen-sub-row.is-speaking {
             <div class="row" style="gap:12px;">
               <div style="font-size:2.1rem;">🏆</div>
               <div class="grow">
-                <div class="title-lg">마드리드 생존 7일 졸업!</div>
-                <div class="muted">복습 · 오늘의 표현 · 미션 · ${info.label} 이벤트가 계속 돌아가요.</div>
+                <div class="title-lg">마드리드 A1 ${DAYS.length}일 졸업!</div>
+                <div class="muted">Day 1~14 완주 완료! 복습 · 오늘의 표현 · 미션 · ${info.label} 이벤트가 계속 돌아가요.</div>
               </div>
             </div>
 
@@ -7744,20 +9144,20 @@ body.theme-chat .listen-sub-row.is-speaking {
         </div>
 
         ${graduated ? `
-          <!-- GRADUATE MODE: ACTIVE INTIMACY EVENTS + NEXT STEP (A1 EXPANSION COURSE) -->
+          <!-- GRADUATE MODE: ACTIVE INTIMACY EVENTS + NEXT STEP (A2 NEXT COURSE) -->
           ${intimacyEventsCardHtml}
 
-          <div class="glass card col expansion-card" style="gap:11px; padding:15px 16px;" data-section="a1-expansion">
+          <div class="glass card col expansion-card" style="gap:11px; padding:15px 16px;" data-section="graduate-next-step">
             <div class="row-between wrap" style="gap:6px;">
-              <span class="pill badge-level-intermediate">🚀 다음 단계 안내 · A1 확장 코스</span>
-              <span class="pill">Day 8~14 예고</span>
+              <span class="pill badge-level-intermediate">🚀 다음 단계 안내 · A2 실전 코스</span>
+              <span class="pill">Day 15~21 예고</span>
             </div>
             <div>
-              <div class="title-md">A1 확장 코스: 마드리드 실전 2주차</div>
-              <div class="dim" style="margin-top:2px;">7일 생존 코스를 완주했어요! 다음 단계에서는 병원·숙소·기차·취미·약속 조율까지 확장해요.</div>
+              <div class="title-md">A2 실전 코스: 스페인어 중급 도약</div>
+              <div class="dim" style="margin-top:2px;">A1 14일 코스(생존 기초 + A1 확장)를 모두 완주했어요! 다음 단계에서는 과거 경험·문제 해결·의견 비교까지 확장해요.</div>
             </div>
             <div class="expansion-list">
-              ${A1_EXPANSION_PREVIEW.map(item => `
+              ${A2_NEXT_COURSE_PREVIEW.map(item => `
                 <div class="expansion-item">
                   <span style="font-size:1.15rem;">${item.icon}</span>
                   <div class="grow">
@@ -7768,7 +9168,7 @@ body.theme-chat .listen-sub-row.is-speaking {
               `).join('')}
             </div>
             <div class="tip-box">
-              💡 확장 코스가 열리기 전까지 위 <strong>학습 레벨 선택</strong>을 <strong>🌿 중급(A2)</strong> 또는 <strong>🔥 고급(B1)</strong>으로 바꿔 매일 복습과 오늘의 표현을 이어가 보세요!
+              💡 A2 실전 코스가 열리기 전까지 위 <strong>학습 레벨 선택</strong>을 <strong>🌿 중급(A2)</strong> 또는 <strong>🔥 고급(B1)</strong>으로 바꿔 매일 복습과 오늘의 표현을 이어가 보세요!
             </div>
           </div>
         ` : ''}
@@ -7776,7 +9176,7 @@ body.theme-chat .listen-sub-row.is-speaking {
         <!-- COLLAPSED SECONDARY SECTIONS (Course list, Stats, Modes, Badges/Events) -->
         <div class="glass card home-fold-card" data-fold="course">
           <button class="home-fold-btn" data-action="toggle-home-fold" data-fold="course" aria-expanded="${Boolean(folds.course)}">
-            <span>📅 7일 코스 전체 · 학습 옵션 (${completed.length}/7일 완주)</span>
+            <span>📅 ${DAYS.length}일 코스 전체 · 학습 옵션 (${completed.length}/${DAYS.length}일 완주)</span>
             <span class="home-fold-chev" aria-hidden="true">▼</span>
           </button>
           ${folds.course ? `
@@ -7792,7 +9192,7 @@ body.theme-chat .listen-sub-row.is-speaking {
                 </div>
                 <div class="stat-box">
                   <div class="dim">✅ 완주</div>
-                  <div class="stat-val">${completed.length}/7일</div>
+                  <div class="stat-val">${completed.length}/${DAYS.length}일</div>
                 </div>
               </div>
 
@@ -7817,7 +9217,33 @@ body.theme-chat .listen-sub-row.is-speaking {
                 <span class="dim">초급 ${a1Count} · 중급 ${a2Count} · 고급 ${b1Count}</span>
                 <span class="dim">밀린 날 벌칙 없음</span>
               </div>
-              ${DAYS.map(d => {
+              <div class="row-between" style="margin-top:4px; padding:0 2px;">
+                <span class="title-sm" style="color:var(--accent-2);">🌱 1주차 · 기초 생존 (Day 1~7)</span>
+                <span class="dim">${completed.filter(n => n <= 7).length}/7 완료</span>
+              </div>
+              ${DAYS.filter(d => d.day <= 7).map(d => {
+                const isDone = completed.includes(d.day);
+                const isRec = !graduated && d.day === nextDayNum;
+                const isActiveDay = active && active.day === d.day;
+                return `
+                  <button class="day-item ${isDone ? 'completed' : ''} ${isRec ? 'recommended' : ''}" data-action="start-day" data-day="${d.day}" data-resume="${isActiveDay ? active.stepId : ''}">
+                    <div class="day-num">${isDone ? '✓' : 'D' + d.day}</div>
+                    <div class="grow">
+                      <div class="row wrap" style="gap:6px;">
+                        <span class="title-sm">${dayIcon(d)} ${esc(dayTitle(d))}</span>
+                        ${isActiveDay ? '<span class="pill badge-friends" style="font-size:0.7rem;">진행 중</span>' : isRec && !isDone ? '<span class="pill" style="font-size:0.7rem;">오늘 추천</span>' : ''}
+                      </div>
+                      <div class="dim">${esc(d.subtitle)} · ${d.chunks.length}표현 + 스트리트·지역팁</div>
+                    </div>
+                    <span class="dim">›</span>
+                  </button>
+                `;
+              }).join('')}
+              <div class="row-between" style="margin-top:8px; padding:0 2px;">
+                <span class="title-sm" style="color:var(--accent-2);">🚀 2주차 · A1 확장 코스 (Day 8~14)</span>
+                <span class="dim">${completed.filter(n => n >= 8).length}/${DAYS.filter(d => d.day >= 8).length} 완료</span>
+              </div>
+              ${DAYS.filter(d => d.day >= 8).map(d => {
                 const isDone = completed.includes(d.day);
                 const isRec = !graduated && d.day === nextDayNum;
                 const isActiveDay = active && active.day === d.day;
@@ -7978,7 +9404,7 @@ body.theme-chat .listen-sub-row.is-speaking {
         <div class="row-between">
           <div>
             <h2 class="title-lg">표현 보관함</h2>
-            <div class="dim">A1 ${a1Count} + A2 ${a2Count}${b1Count ? ` + B1 ${b1Count}` : ''} + 스트리트 7 + 지역팁 7</div>
+            <div class="dim">A1 ${a1Count} + A2 ${a2Count}${b1Count ? ` + B1 ${b1Count}` : ''} + 스트리트 ${DAYS.length} + 지역팁 ${DAYS.length}</div>
           </div>
           ${renderSpeedButtons()}
         </div>
@@ -7991,7 +9417,7 @@ body.theme-chat .listen-sub-row.is-speaking {
         </div>
 
         <div class="filter-row">
-          <button class="filter-chip ${dayF === 'all' ? 'active' : ''}" data-action="lib-day" data-val="all" aria-pressed="${dayF === 'all'}">전체 7일</button>
+          <button class="filter-chip ${dayF === 'all' ? 'active' : ''}" data-action="lib-day" data-val="all" aria-pressed="${dayF === 'all'}">전체 ${DAYS.length}일</button>
           ${DAYS.map(d => `
             <button class="filter-chip ${String(dayF) === String(d.day) ? 'active' : ''}" data-action="lib-day" data-val="${d.day}" aria-pressed="${String(dayF) === String(d.day)}">Day ${d.day}</button>
           `).join('')}
@@ -8029,7 +9455,7 @@ body.theme-chat .listen-sub-row.is-speaking {
     const srsEntries = Object.values(state.srs);
     const mastered = srsEntries.filter(r => r.box >= 2 && !r.lastWrong).length;
     const needsReview = srsEntries.filter(r => r.lastWrong || (r.wrong > 0 && r.box === 0)).length;
-    const nextDayNum = [1, 2, 3, 4, 5, 6, 7].find(n => !state.progress.completedDays.includes(n)) || 1;
+    const nextDayNum = getNextUncompletedDay(1);
 
     return `
       <div class="page">
@@ -8150,7 +9576,7 @@ body.theme-chat .listen-sub-row.is-speaking {
         </div>
 
         <div class="glass card col" style="gap:10px;">
-          <div class="title-sm">A1 생존 7일 Can-Do 체크리스트</div>
+          <div class="title-sm">A1 ${DAYS.length}일 Can-Do 체크리스트</div>
           <div class="dim">퍼센트 대신 내가 실제로 스페인어로 할 수 있는 상황으로 확인해요.</div>
           <div class="divider"></div>
           ${DAYS.map(d => {
@@ -8168,7 +9594,7 @@ body.theme-chat .listen-sub-row.is-speaking {
         </div>
 
         <div class="glass card col" style="gap:10px;">
-          <div class="title-sm">🔥 수집한 스트리트 표현 (${state.progress.unlockedStreet.length}/7)</div>
+          <div class="title-sm">🔥 수집한 스트리트 표현 (${state.progress.unlockedStreet.length}/${DAYS.length})</div>
           <div class="dim">안전 등급 배지 안내: <span class="pill badge-safe">안전</span> <span class="pill badge-friends">친구끼리만</span> <span class="pill badge-listen-only">듣기만</span> (MVP에는 비속어 없음)</div>
           <div class="col" style="gap:8px; margin-top:4px;">
             ${DAYS.map(d => {
@@ -8813,15 +10239,19 @@ body.theme-chat .listen-sub-row.is-speaking {
     return `
       <div class="page" style="padding-top:24px;">
         <div class="glass-strong card col center" style="gap:15px; padding:22px 18px;">
-          <div style="font-size:3rem;">${c.isGradReview ? '🎓' : (c.dayNum === 7 && state.progress.completedDays.length >= 7 ? '🏆' : '🎉')}</div>
+          <div style="font-size:3rem;">${c.isGradReview ? '🎓' : (isGraduatedMode() ? '🏆' : '🎉')}</div>
           <h1 class="title-lg">${c.isGradReview ? `${esc(c.dayTitle)} 완료!` : `Day ${c.dayNum}. ${esc(c.dayTitle)} 완료!`}</h1>
           <p class="muted">${c.isGradReview ? '졸업 후에도 매일 감각을 유지하는 모습이 멋져요!' : c.compact ? '10분 축소 모드로 오늘 학습을 지켜냈어요!' : '전체 6단계 루프를 완주했어요! 입이 한결 가벼워졌죠?'}</p>
-          ${!c.isGradReview && state.progress.completedDays.length >= 7 ? `
+          ${!c.isGradReview && isGraduatedMode() ? `
             <div class="notice-box" style="width:100%; background:rgba(251,191,36,0.14); border-color:rgba(251,191,36,0.5); color:#fef3c7;">
-              🎓 <strong>7일 완주 달성! 졸업 후 모드가 열렸어요!</strong><br>
-              홈으로 돌아가면 복습 루프 · 오늘의 표현 · 미션 · 친밀도 이벤트와 다음 단계(A1 확장 코스) 안내를 이용할 수 있어요.
+              🎓 <strong>${DAYS.length}일 완주 달성! 졸업 후 모드가 열렸어요!</strong><br>
+              홈으로 돌아가면 복습 루프 · 오늘의 표현 · 미션 · 친밀도 이벤트와 다음 단계(A2 실전 코스) 안내를 이용할 수 있어요.
             </div>
-          ` : ''}
+          ` : (!c.isGradReview && c.dayNum === 7 ? `
+            <div class="tip-box" style="width:100%; text-align:left;">
+              🚀 <strong>1주차(Day 1~7) 기초 생존 완주!</strong> 이제 Day 8 호텔 체크인부터 A1 확장 코스(Day 8~14)가 이어져요!
+            </div>
+          ` : '')}
 
           <div class="stat-grid" style="width:100%;">
             <div class="stat-box">
@@ -9328,7 +10758,7 @@ body.theme-chat .listen-sub-row.is-speaking {
         ui.placement = null;
         state.profile.onboarded = true;
         saveState();
-        const nextDayNum = [1, 2, 3, 4, 5, 6, 7].find(n => !state.progress.completedDays.includes(n)) || 1;
+        const nextDayNum = getNextUncompletedDay(1);
         showToast(`배치 진단을 건너뛰고 바로 Day ${nextDayNum}을 시작해요! (설정에서 언제든 다시 진단 가능)`, 'good');
         startDayLoop(nextDayNum, '');
         break;
