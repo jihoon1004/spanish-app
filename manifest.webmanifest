@@ -1,0 +1,19 @@
+{
+  "name": "Hola! 스페인어 7일 회화",
+  "short_name": "Hola 스페인어",
+  "description": "매일 상대와 말하며 익히는 스페인 본토 회화 7일 MVP",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b0d14",
+  "theme_color": "#0b0d14",
+  "lang": "ko",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ff5f6d'/%3E%3Cstop offset='55%25' stop-color='%23ff8c42'/%3E%3Cstop offset='100%25' stop-color='%23ffc371'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='116' fill='%230b0d14'/%3E%3Crect x='24' y='24' width='464' height='464' rx='98' fill='url(%23g)'/%3E%3Cpath d='M126 164c0-32 26-58 58-58h144c32 0 58 26 58 58v122c0 32-26 58-58 58H216l-66 52c-9 7-22 1-22-11v-41c-1 0-2 0-2 0 0 0 0-180 0-180z' fill='%230b0d14' fill-opacity='0.88'/%3E%3Ctext x='256' y='248' text-anchor='middle' font-family='-apple-system,BlinkMacSystemFont,sans-serif' font-size='94' font-weight='800' fill='%23ffffff'%3E%C2%A1Hola!%3C/text%3E%3C/svg%3E",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
