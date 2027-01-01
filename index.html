@@ -589,6 +589,44 @@ body.theme-chat .choice-card.selected {
   line-height: 1.45;
 }
 
+/* Bonus speech-recognition status panel */
+.stt-panel {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--border-strong);
+  font-size: 0.86rem;
+  line-height: 1.45;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.stt-panel.is-listening { border-color: rgba(239, 68, 68, 0.6); background: rgba(239, 68, 68, 0.1); }
+.stt-panel.is-result { border-color: rgba(34, 197, 94, 0.5); background: rgba(34, 197, 94, 0.1); color: #bbf7d0; }
+.stt-panel.is-error, .stt-panel.is-unsupported { border-color: rgba(245, 158, 11, 0.45); background: rgba(245, 158, 11, 0.12); color: #fde68a; }
+.stt-panel .stt-head { display: flex; align-items: center; gap: 10px; font-weight: 700; color: #fff; }
+.stt-dot {
+  width: 12px; height: 12px; border-radius: 50%; flex: 0 0 auto;
+  background: #ef4444; animation: pulseRing 1.3s infinite;
+}
+.stt-wave { display: inline-flex; align-items: center; gap: 3px; height: 18px; margin-left: auto; }
+.stt-wave span {
+  display: block; width: 3px; height: 100%; border-radius: 2px; background: #fca5a5;
+  transform-origin: center; animation: waveBar 0.9s ease-in-out infinite;
+}
+.stt-wave span:nth-child(2) { animation-delay: 0.15s; }
+.stt-wave span:nth-child(3) { animation-delay: 0.3s; }
+.stt-wave span:nth-child(4) { animation-delay: 0.45s; }
+.stt-wave span:nth-child(5) { animation-delay: 0.6s; }
+.stt-live { min-height: 1.4em; color: #fff; font-size: 0.98rem; }
+.stt-live.is-empty { color: rgba(255, 255, 255, 0.55); font-style: italic; font-size: 0.86rem; }
+.stt-btn.listening { background: #ef4444; border-color: #fecaca; color: #fff; animation: pulseRing 1.3s infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .stt-dot, .stt-wave span, .stt-btn.listening { animation: none; }
+}
+
 .tip-box {
   padding: 12px 14px;
   border-radius: var(--radius-md);
@@ -1883,7 +1921,7 @@ body.theme-chat .listen-sub-row.is-speaking {
   'use strict';
 
   const STORAGE_KEY = 'hola_es_mvp_v1';
-  const APP_VERSION = '1.1.3';
+  const APP_VERSION = '1.1.5';
   const SW_UPDATED_FLAG_KEY = 'hola_es_sw_updated_v1';
   const SW_SEEN_VERSION_KEY = 'hola_es_seen_version_v1';
 
@@ -6933,7 +6971,10 @@ body.theme-chat .listen-sub-row.is-speaking {
     } catch (e) {
       if (!storageWarningShown) {
         storageWarningShown = true;
-        showToast('브라우저 저장소(개인정보 보호 모드 등) 제한으로 진도가 임시 저장돼요.', 'warn');
+        const full = e && (e.name === 'QuotaExceededError' || e.code === 22);
+        showToast(full
+          ? '저장 공간이 가득 차 진도를 저장하지 못했어요. ⚙️ 설정 › JSON 내보내기로 먼저 백업해 주세요.'
+          : '브라우저 저장소 제한(개인정보 보호 모드 등)으로 진도가 이 화면에만 임시 저장돼요. 창을 닫기 전에 ⚙️ 설정 › JSON 내보내기로 백업해 주세요.', 'warn', 6000);
       }
     }
   }
@@ -9647,22 +9688,53 @@ body.theme-chat .listen-sub-row.is-speaking {
           triggerStart();
           finish(true);
         };
-        u.onerror = () => finish(true);
+        u.onerror = (ev) => {
+          const code = (ev && ev.error) || '';
+          // 'interrupted'/'canceled' come from our own stop()/cancel(): not a failure.
+          if (code && code !== 'interrupted' && code !== 'canceled' && mySeq === this.speakSeq) {
+            this._reportSpeakError(code);
+            finish(false);
+            return;
+          }
+          finish(true);
+        };
         try {
           this._utteranceActive = true;
           window.speechSynthesis.speak(u);
         } catch (e) {
           this._utteranceActive = false;
+          this._reportSpeakError('speak-threw');
           finish(false);
         }
       });
     },
 
+    // Visible reason + next action when the engine refuses to speak (was silent before v1.1.5).
+    _lastErrorToastAt: 0,
+    _reportSpeakError(code) {
+      const now = Date.now();
+      if (now - this._lastErrorToastAt < 4000) return;
+      this._lastErrorToastAt = now;
+      let msg;
+      if (code === 'not-allowed') {
+        msg = '브라우저가 자동 음성 재생을 막았어요. 🔊 버튼을 직접 한 번 눌러 주세요.';
+      } else if (code === 'audio-busy' || code === 'audio-hardware') {
+        msg = '다른 앱이 오디오를 쓰고 있어 음성을 재생하지 못했어요. 통화·음악을 끄고 🔊를 다시 눌러 주세요.';
+      } else if (code === 'language-unavailable' || code === 'voice-unavailable') {
+        msg = '스페인어 음성을 불러오지 못했어요. ⚙️ 설정 › 음성 선택에서 다른 음성을 고르거나 자막으로 계속하세요.';
+      } else {
+        msg = `음성 재생에 실패했어요 (${code}). 무음 모드·볼륨을 확인하고 🔊를 다시 누르거나 자막으로 계속하세요.`;
+      }
+      showToast(msg, 'warn', 5200);
+    },
+    _noVoiceToastShown: false,
     syncSpeakingHighlight() {
       if (typeof document === 'undefined') return;
+      const active = Boolean((this.speaking || this.preparing) && this.speakingText);
       document.querySelectorAll('[data-action="speak-text"]').forEach(el => {
         const txt = formatText(el.dataset.text || '');
-        el.classList.toggle('is-speaking', Boolean(this.speaking && this.speakingText && txt === this.speakingText));
+        el.classList.toggle('is-speaking', active && txt === this.speakingText);
+        el.setAttribute('aria-busy', active && txt === this.speakingText ? 'true' : 'false');
       });
     },
 
@@ -9699,12 +9771,19 @@ body.theme-chat .listen-sub-row.is-speaking {
 
       const mySeq = ++this.speakSeq;
       this.preparing = true;
+      // Immediate feedback on the tapped 🔊 button while voices/warmup load.
+      this.speakingText = clean;
+      this.syncSpeakingHighlight();
 
       // 1. Finalize voice list after voiceschanged before first speech
       await this.ensureVoicesReady(700);
       if (mySeq !== this.speakSeq) return false;
 
       const voice = this.pickVoice();
+      if (!voice && this.voicesFinalized && !this._noVoiceToastShown) {
+        this._noVoiceToastShown = true;
+        showToast('기기에 스페인어 음성이 없어 기본 음성으로 읽어요(무음일 수 있음). 자막을 켜고, ⚙️ 설정에서 음성 설치 방법을 확인하세요.', 'warn', 5600);
+      }
 
       // 2. Stronger silent warmup (2 short silent utterances + 300ms wait) before playback
       const warmupFresh = this.warmedUp && this.lastWarmupAt > 0 && (Date.now() - this.lastWarmupAt) < this.WARMUP_STALE_MS;
@@ -9750,6 +9829,13 @@ body.theme-chat .listen-sub-row.is-speaking {
           }
         } : null;
         const ok = await this._speakUtterance(seg.text, voice, prosody, mySeq, onSegStart);
+        if (!ok && mySeq === this.speakSeq) {
+          // Engine error: clear the "speaking" highlight so the button doesn't look stuck.
+          this.preparing = false;
+          this.speaking = false;
+          this.speakingText = '';
+          this.syncSpeakingHighlight();
+        }
         if (!ok || mySeq !== this.speakSeq) return false;
         if (seg.pauseAfterMs > 0) {
           const pauseMs = Math.round(seg.pauseAfterMs / Math.max(0.75, baseRate));
@@ -9796,42 +9882,301 @@ body.theme-chat .listen-sub-row.is-speaking {
       b.forEach(w => { if (setA.has(w)) hit++; });
       return Math.round((hit / b.length) * 100);
     },
-    listenOnce(onResult, onEnd) {
-      if (!this.supported) return;
-      this.stop();
+    // ---- Visible status (one session at a time) ----
+    // phase: idle | starting | listening | result | error | timeout
+    session: 0,
+    view: { ctx: '', key: '', phase: 'idle', interim: '', final: '', title: '', message: '', showSafari: false },
+    _timers: {},
+    env() {
+      const ua = (typeof navigator !== 'undefined' && navigator.userAgent) || '';
+      const ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && typeof navigator !== 'undefined' && navigator.maxTouchPoints > 1);
+      let standalone = false;
       try {
-        const rec = new SpeechRecCtor();
-        rec.lang = 'es-ES';
-        rec.interimResults = false;
-        rec.maxAlternatives = 1;
-        this.active = rec;
-        let got = false;
-        rec.onresult = (ev) => {
-          got = true;
-          const transcript = ev.results && ev.results[0] && ev.results[0][0] ? ev.results[0][0].transcript : '';
-          onResult(transcript);
-        };
-        rec.onerror = () => {
-          this.active = null;
-          onEnd(got);
-        };
-        rec.onend = () => {
-          this.active = null;
-          onEnd(got);
-        };
-        rec.start();
-      } catch (e) {
-        this.active = null;
-        onEnd(false);
+        standalone = Boolean((typeof navigator !== 'undefined' && navigator.standalone) ||
+          (window.matchMedia && (window.matchMedia('(display-mode: standalone)').matches || window.matchMedia('(display-mode: fullscreen)').matches)));
+      } catch (e) {}
+      const inApp = /KAKAOTALK|NAVER\(inapp|Instagram|FBAN|FBAV|Line\/|DaumApps|everytimeApp/i.test(ua);
+      const secure = typeof window === 'undefined' || window.isSecureContext !== false;
+      return { ios, standalone, inApp, secure };
+    },
+    // Why recognition can't run here + what to do. Used when !supported and for start failures.
+    envAdvice(reasonIfNone) {
+      const e = this.env();
+      if (!e.secure) {
+        return { title: '보안 연결(HTTPS)이 아니어서 음성인식을 쓸 수 없어요', message: '브라우저는 https:// 주소에서만 음성인식을 허용해요. https 주소로 다시 열어 주세요.', showSafari: false };
+      }
+      if (e.ios && e.standalone) {
+        return { title: '홈 화면 앱 모드에서는 음성인식이 막혀 있어요', message: 'iPhone·iPad는 홈 화면에 추가한 앱(PWA)에서 음성인식을 허용하지 않거나 반응하지 않아요. 아래 "주소 복사"를 누른 뒤 Safari 주소창에 붙여 넣어 열면 사용할 수 있어요. 학습 기록은 Safari와 따로 저장될 수 있으니, 음성인식 체크만 Safari에서 해 보세요.', showSafari: true };
+      }
+      if (e.inApp) {
+        return { title: '앱 안 브라우저에서는 음성인식이 지원되지 않아요', message: '카카오톡·인스타그램 같은 앱 안에서 연 화면은 음성인식을 막아요. 오른쪽 위 메뉴의 "다른 브라우저로 열기"(iPhone은 Safari, Android는 Chrome)를 누르거나, 주소를 복사해 Safari/Chrome에서 열어 주세요.', showSafari: true };
+      }
+      if (e.standalone) {
+        return { title: '설치된 앱 모드에서는 음성인식이 동작하지 않을 수 있어요', message: '브라우저(Safari·Chrome)에서 이 주소를 직접 열면 사용할 수 있어요.', showSafari: true };
+      }
+      if (e.ios) {
+        return { title: '이 브라우저는 음성인식을 지원하지 않아요', message: 'iPhone·iPad에서는 iOS 14.5 이상 Safari에서 사용할 수 있어요. 주소를 복사해 Safari에서 열어 주세요.', showSafari: true };
+      }
+      return { title: '이 브라우저는 음성인식을 지원하지 않아요', message: reasonIfNone || 'Chrome·Edge(PC·Android) 또는 Safari(Mac·iPhone)에서 열면 사용할 수 있어요. Firefox는 음성인식을 지원하지 않아요.', showSafari: true };
+    },
+    errorAdvice(code) {
+      const e = this.env();
+      switch (code) {
+        case 'not-allowed':
+          if (e.ios && e.standalone) return this.envAdvice();
+          return { title: '마이크·음성인식 권한이 거부되었어요', message: e.ios
+            ? 'iPhone 설정 › Safari › 마이크, 그리고 설정 › 개인정보 보호 › 음성 인식에서 허용한 뒤 다시 눌러 주세요.'
+            : '주소창 왼쪽 자물쇠(사이트 설정)에서 마이크를 "허용"으로 바꾼 뒤 다시 눌러 주세요.', showSafari: false };
+        case 'service-not-allowed':
+          if (e.ios || e.standalone || e.inApp) return this.envAdvice();
+          return { title: '이 환경에서는 음성인식 서비스를 쓸 수 없어요', message: '브라우저 또는 기기 설정이 음성인식을 막고 있어요. 다른 브라우저(Chrome·Safari)에서 열어 주세요.', showSafari: true };
+        case 'audio-capture':
+          return { title: '마이크를 찾지 못했어요', message: '마이크가 연결돼 있는지, 통화·녹음 중인 다른 앱이 마이크를 쓰고 있지 않은지 확인한 뒤 다시 눌러 주세요.', showSafari: false };
+        case 'network':
+          return { title: '네트워크 오류로 인식하지 못했어요', message: '이 브라우저의 음성인식은 인터넷 연결이 필요해요. 연결을 확인한 뒤 다시 눌러 주세요.', showSafari: false };
+        case 'language-not-supported':
+          return { title: '스페인어(es-ES) 인식을 지원하지 않는 환경이에요', message: '기기나 브라우저가 스페인어 음성인식을 제공하지 않아요. 최신 Chrome 또는 Safari에서 다시 시도해 주세요.', showSafari: true };
+        case 'start-failed':
+          return (e.ios && e.standalone) || e.inApp ? this.envAdvice() : { title: '음성인식이 시작되지 않았어요', message: '브라우저가 응답하지 않았어요. 잠시 후 다시 누르거나, 페이지를 새로고침해 주세요.', showSafari: false };
+        default:
+          return { title: '음성인식 중 오류가 났어요', message: `다시 한 번 눌러 주세요. 계속되면 자가 체크로 진행해도 괜찮아요. (오류: ${code || '알 수 없음'})`, showSafari: false };
       }
     },
+    isListening(ctx) {
+      return (this.view.phase === 'starting' || this.view.phase === 'listening') && (!ctx || this.view.ctx === ctx);
+    },
+    viewFor(ctx, key) {
+      return this.view.ctx === ctx && this.view.key === key ? this.view : null;
+    },
+    reset(ctx) {
+      if (ctx && this.view.ctx !== ctx) return;
+      this.abort();
+      this.view = { ctx: '', key: '', phase: 'idle', interim: '', final: '', title: '', message: '', showSafari: false };
+    },
+    _clearTimers() {
+      Object.keys(this._timers).forEach(k => { clearTimeout(this._timers[k]); });
+      this._timers = {};
+    },
+    _setTimer(name, ms, fn) {
+      if (this._timers[name]) clearTimeout(this._timers[name]);
+      this._timers[name] = setTimeout(fn, ms);
+    },
+    _paintLive() {
+      const el = document.getElementById('stt-live');
+      if (!el) return;
+      const text = this.view.final || this.view.interim;
+      el.textContent = text || '아직 들리는 말이 없어요…';
+      el.classList.toggle('is-empty', !text);
+    },
+    // Start one listening session.
+    // opts: { ctx, key, onChange(view), onFinal(transcript) }
+    start(opts) {
+      const { ctx, key, onChange, onFinal } = opts;
+      this.abort();
+      const token = ++this.session;
+      const view = { ctx, key, phase: 'starting', interim: '', final: '', title: '', message: '', showSafari: false };
+      this.view = view;
+      const changed = () => { if (token === this.session && typeof onChange === 'function') onChange(this.view); };
+
+      if (!this.supported) {
+        Object.assign(view, { phase: 'error' }, this.envAdvice());
+        changed();
+        return;
+      }
+
+      let errorCode = '';
+      let ended = false;
+      const finish = () => {
+        if (ended || token !== this.session) return;
+        ended = true;
+        this._clearTimers();
+        this.active = null;
+        const text = (view.final || view.interim || '').trim();
+        if (text) {
+          view.phase = 'result';
+          view.final = text;
+          view.interim = '';
+          try { if (typeof onFinal === 'function') onFinal(text); } catch (e) { console.warn('[stt] onFinal failed', e); }
+        } else if (errorCode && errorCode !== 'no-speech' && errorCode !== 'aborted') {
+          Object.assign(view, { phase: 'error' }, this.errorAdvice(errorCode));
+        } else {
+          Object.assign(view, {
+            phase: 'timeout',
+            title: '말소리를 듣지 못했어요 (시간 초과)',
+            message: '버튼을 누르고 빨간 점이 깜빡일 때 바로 또박또박 말해 보세요. 주변이 시끄러우면 휴대폰을 입에 조금 더 가까이 대 주세요.',
+            showSafari: false
+          });
+        }
+        changed();
+      };
+
+      let rec;
+      try {
+        rec = new SpeechRecCtor();
+        rec.lang = 'es-ES';
+        rec.interimResults = true;
+        rec.continuous = false;
+        rec.maxAlternatives = 1;
+      } catch (e) {
+        errorCode = 'start-failed';
+        ended = true;
+        Object.assign(view, { phase: 'error' }, this.errorAdvice('start-failed'));
+        changed();
+        return;
+      }
+      this.active = rec;
+
+      rec.onstart = () => {
+        if (token !== this.session) return;
+        if (this._timers.start) { clearTimeout(this._timers.start); delete this._timers.start; }
+        view.phase = 'listening';
+        changed();
+        // Nothing heard for 8s -> stop; finish() reports timeout if still empty.
+        this._setTimer('silence', 8000, () => { if (token === this.session) this.stop(); });
+        // Hard cap so a stuck engine never listens forever.
+        this._setTimer('cap', 20000, () => { if (token === this.session) this.stop(); });
+      };
+      rec.onresult = (ev) => {
+        if (token !== this.session) return;
+        let finalText = '';
+        let interimText = '';
+        for (let i = 0; i < ev.results.length; i++) {
+          const r = ev.results[i];
+          const t = r && r[0] ? r[0].transcript : '';
+          if (r.isFinal) finalText += t; else interimText += t;
+        }
+        if (finalText) view.final = finalText.trim();
+        view.interim = interimText.trim();
+        if (view.phase === 'starting') { view.phase = 'listening'; changed(); }
+        this._paintLive();
+        if (view.final && !view.interim) {
+          // Got a final phrase: close shortly (some engines, e.g. iOS, don't end on their own).
+          this._setTimer('silence', 900, () => { if (token === this.session) this.stop(); });
+        } else {
+          // Still talking: wait for a 2.5s pause, then finalize with what we have.
+          this._setTimer('silence', 2500, () => { if (token === this.session) this.stop(); });
+        }
+      };
+      rec.onnomatch = () => { if (token === this.session && !errorCode) errorCode = 'no-speech'; };
+      rec.onerror = (ev) => {
+        if (token !== this.session) return;
+        errorCode = (ev && ev.error) || 'unknown';
+        console.warn('[stt] error:', errorCode, ev && ev.message);
+      };
+      rec.onend = () => finish();
+
+      // onstart never fired (typical of iOS home-screen PWA): report instead of hanging silently.
+      this._setTimer('start', 5000, () => {
+        if (token !== this.session || view.phase !== 'starting') return;
+        errorCode = 'start-failed';
+        try { rec.abort(); } catch (e) {}
+        finish();
+      });
+
+      try {
+        rec.start();
+      } catch (e) {
+        console.warn('[stt] start() threw', e);
+        errorCode = (e && e.name === 'NotAllowedError') ? 'not-allowed' : 'start-failed';
+        finish();
+        return;
+      }
+      changed();
+    },
+    // Graceful stop: the engine still delivers what it heard, then onend -> finish().
     stop() {
       if (this.active) {
-        try { this.active.stop(); } catch (e) {}
+        const rec = this.active;
+        try { rec.stop(); } catch (e) {}
+        // Safety: if the engine never fires onend after stop, force-finish.
+        const token = this.session;
+        this._setTimer('stopGuard', 1500, () => {
+          if (token === this.session && this.active === rec) {
+            try { rec.onend && rec.onend(); } catch (e) {}
+          }
+        });
+      }
+    },
+    // Hard cancel (navigation, new session): drop the session without reporting.
+    abort() {
+      this.session++;
+      this._clearTimers();
+      if (this.active) {
+        const rec = this.active;
+        rec.onresult = rec.onerror = rec.onend = rec.onstart = rec.onnomatch = null;
+        try { rec.abort(); } catch (e) { try { rec.stop(); } catch (e2) {} }
         this.active = null;
+      }
+      if (this.view.phase === 'starting' || this.view.phase === 'listening') {
+        this.view = { ctx: '', key: '', phase: 'idle', interim: '', final: '', title: '', message: '', showSafari: false };
       }
     }
   };
+
+  // Button + status panel for the bonus speech check.
+  // ctx: 'shadow' | 'recall'; key: item id; idleLabel: button text when idle.
+  function renderSttPanel(ctx, key, idleLabel, resultExtraHtml) {
+    const v = stt.viewFor(ctx, key);
+    const phase = v ? v.phase : 'idle';
+    const listening = phase === 'starting' || phase === 'listening';
+
+    if (!stt.supported) {
+      const adv = stt.envAdvice();
+      return `
+        <div class="stt-panel is-unsupported" role="status">
+          <div class="stt-head">🎙️ ${esc(adv.title)}</div>
+          <div>${esc(adv.message)}</div>
+          ${adv.showSafari ? `<button class="btn btn-glass btn-sm" style="align-self:flex-start;" data-action="stt-copy-url">🔗 주소 복사 (Safari에서 열기)</button>` : ''}
+          <div class="dim">음성인식은 보너스예요. 없어도 녹음·자가 체크로 똑같이 학습할 수 있어요.</div>
+        </div>
+      `;
+    }
+
+    const btn = `
+      <button class="btn btn-ghost btn-sm stt-btn ${listening ? 'listening' : ''}" style="margin:0 auto;" data-action="stt-toggle" data-ctx="${esc(ctx)}" aria-pressed="${listening ? 'true' : 'false'}">
+        ${listening ? '⏹ 그만 듣기' : (phase === 'idle' ? esc(idleLabel) : '🔄 다시 말하기')}
+      </button>
+    `;
+
+    let panel = '';
+    if (listening) {
+      const text = v.final || v.interim;
+      panel = `
+        <div class="stt-panel is-listening" role="status" aria-live="polite">
+          <div class="stt-head">
+            <span class="stt-dot" aria-hidden="true"></span>
+            ${phase === 'starting' ? '마이크 켜는 중… 잠시만요' : '듣고 있어요, 문장을 말해보세요'}
+            <span class="stt-wave" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span>
+          </div>
+          <div id="stt-live" class="stt-live ${text ? '' : 'is-empty'}">${text ? esc(text) : '아직 들리는 말이 없어요…'}</div>
+          <div class="dim">스페인어(es-ES)로 인식해요 · 다 말하면 잠깐 멈추거나 "그만 듣기"를 누르세요</div>
+        </div>
+      `;
+    } else if (phase === 'result') {
+      panel = `
+        <div class="stt-panel is-result" role="status" aria-live="polite">
+          <div class="stt-head">✅ 인식 결과</div>
+          <div class="stt-live">"${esc(v.final)}"</div>
+          ${resultExtraHtml || ''}
+        </div>
+      `;
+    } else if (phase === 'error' || phase === 'timeout') {
+      panel = `
+        <div class="stt-panel is-error" role="alert">
+          <div class="stt-head">${phase === 'timeout' ? '⏱️' : '⚠️'} ${esc(v.title)}</div>
+          <div>${esc(v.message)}</div>
+          ${v.showSafari ? `<button class="btn btn-glass btn-sm" style="align-self:flex-start;" data-action="stt-copy-url">🔗 주소 복사 (Safari에서 열기)</button>` : ''}
+        </div>
+      `;
+    } else {
+      const e = stt.env();
+      if ((e.ios && e.standalone) || e.inApp) {
+        panel = `<div class="dim">ℹ️ 홈 화면 앱·앱 안 브라우저에서는 음성인식이 막힐 수 있어요. 안 되면 안내가 표시돼요.</div>`;
+      }
+    }
+
+    return `<div class="col" style="gap:8px; width:100%;">${btn}${panel}</div>`;
+  }
 
   // =========================================================================
   // MEDIARECORDER FOR SHADOWING (fresh mic stream per take, released on stop)
@@ -10049,8 +10394,16 @@ body.theme-chat .listen-sub-row.is-speaking {
           this.chunks = [];
           if (this.blobUrl) {
             try { URL.revokeObjectURL(this.blobUrl); } catch (e) {}
+            this.blobUrl = null;
           }
           this._disposePlayer();
+          if (!blob.size) {
+            // Nothing captured (mic muted, stopped instantly, engine glitch): say so instead of
+            // showing a player that plays silence.
+            this.blob = null;
+            if (onDone) onDone(false);
+            return;
+          }
           this.blob = blob;
           this.blobUrl = URL.createObjectURL(blob);
           // Native controls element for this take; mounted on screen by render().
@@ -10103,8 +10456,10 @@ body.theme-chat .listen-sub-row.is-speaking {
           this.cleanupStream();
           this.recording = false;
           this.mediaRecorder = null;
+          return false;
         }
       }
+      return true;
     },
     cancel() {
       this.sessionSeq += 1;
@@ -10664,7 +11019,12 @@ body.theme-chat .listen-sub-row.is-speaking {
   }
 
   function persistActiveSession() {
-    if (ui.view === 'loop' && ui.loop && !ui.loop.graduateReview) {
+    if (ui.loop && ui.loop.graduateReview) {
+      // Graduate review is not resumable; never wipe a paused Day session because of it.
+      saveState();
+      return;
+    }
+    if (ui.view === 'loop' && ui.loop) {
       const step = ui.loop.steps[ui.loop.stepIndex];
       state.progress.activeSession = {
         day: ui.loop.day,
@@ -10711,6 +11071,8 @@ body.theme-chat .listen-sub-row.is-speaking {
         }
         return;
       }
+      // A level-up / episode modal covers the card: hold the countdown until it's closed.
+      if (ui.levelUpModal || ui.episodeModal) return;
       ui.loop.recallTimerVal -= 1;
       if (ui.loop.recallTimerVal <= 0) {
         ui.loop.recallTimerVal = 0;
@@ -10726,7 +11088,7 @@ body.theme-chat .listen-sub-row.is-speaking {
 
   function stopAllMedia(releaseStream) {
     tts.stop();
-    stt.stop();
+    stt.abort();
     recorder.cancel();
     recorder.stopPlayback();
     if (releaseStream) {
@@ -10800,6 +11162,12 @@ body.theme-chat .listen-sub-row.is-speaking {
   }
 
   function completeCurrentDay() {
+    if (!ui.loop) {
+      showToast('진행 중인 학습이 없어 완료 처리할 수 없어요. 홈에서 Day를 다시 시작해 주세요.', 'warn', 4200);
+      ui.view = 'home';
+      render();
+      return;
+    }
     stopAllMedia(true);
     const isGradReview = Boolean(ui.loop && ui.loop.graduateReview);
     const dayNum = ui.loop.day;
@@ -10837,7 +11205,7 @@ body.theme-chat .listen-sub-row.is-speaking {
 
     const intimacyGain = isGradReview ? 6 : (compact ? 6 : 10);
     p.intimacy += intimacyGain;
-    p.activeSession = null;
+    if (!isGradReview) p.activeSession = null;
 
     const recallKeys = Object.keys(ui.loop.recallResults || {});
     const recallRight = recallKeys.filter(k => ui.loop.recallResults[k]).length;
@@ -11046,6 +11414,8 @@ body.theme-chat .listen-sub-row.is-speaking {
         }
         return;
       }
+      // A level-up / episode modal covers the card: hold the countdown until it's closed.
+      if (ui.levelUpModal || ui.episodeModal) return;
       ui.loop.recallTimerVal -= 1;
       if (ui.loop.recallTimerVal <= 0) {
         ui.loop.recallTimerVal = 0;
@@ -11325,7 +11695,9 @@ body.theme-chat .listen-sub-row.is-speaking {
       showToast('🔁 이 표현은 오늘 복습 끝에 한 번 더 나올게요!', 'warn');
     } else {
       ui.loop.srsDoneCount += 1;
-      if (quality === 'good') {
+      if (quality === 'wrong') {
+        showToast('🔴 한 번 더 틀렸어요 · 내일 복습 목록에 남겨 둘게요', 'warn');
+      } else if (quality === 'good') {
         showToast(`✓ 완벽해요! +12 XP · ${getNextReviewLabelForChunk(entry.id)}에 다시 복습해요`, 'good');
       } else if (quality === 'ok') {
         showToast('👍 좋아요! +6 XP · 내일 한 번 더 가볍게 점검할게요', 'good');
@@ -11436,7 +11808,8 @@ body.theme-chat .listen-sub-row.is-speaking {
         ? '진단 완료'
         : `${(pl ? pl.stepIdx : 0) + 1} / ${totalQ} 문항`;
       if (pl && !pl.finished) {
-        rightHtml = `<button class="btn-link-sm" data-action="skip-placement">건너뛰기</button>`;
+        const cancelToHome = state.profile.onboarded && ui.placementReturnTo === 'home';
+        rightHtml = `<button class="btn-link-sm" data-action="skip-placement">${cancelToHome ? '진단 취소' : '건너뛰기'}</button>`;
       }
     } else if (ui.view === 'library') {
       mainTitle = '📚 표현 보관함';
@@ -11810,7 +12183,7 @@ body.theme-chat .listen-sub-row.is-speaking {
                 <div class="dim">${pl.playing ? '스페인어 문제 음성 재생 중...' : playsLeft > 0 ? `1x 고정 속도 · 최대 ${MAX_PLACEMENT_PLAYS}회 재생 가능 (남은 ${playsLeft}회)` : `재생 횟수(${MAX_PLACEMENT_PLAYS}회)를 모두 사용했어요`}</div>
               </div>
             </div>
-            ${(!ttsStatus.supported || (ttsStatus.voicesChecked && !ttsStatus.hasSpanishVoice)) ? `
+            ${(!ttsStatus.supported || (ttsStatus.voicesChecked && !ttsStatus.hasSpanishVoice) || (playsLeft <= 0 && !answered)) ? `
               <button class="btn btn-ghost btn-sm" style="width:100%;" data-action="placement-toggle-text" data-qid="${q.id}">
                 ${showTextFallback ? '문제 텍스트 숨기기' : '📝 소리가 안 들리면 텍스트로 문제 보기'}
               </button>
@@ -12510,12 +12883,25 @@ body.theme-chat .listen-sub-row.is-speaking {
     const mastered = srsEntries.filter(r => r.box >= 2 && !r.lastWrong).length;
     const needsReview = srsEntries.filter(r => r.lastWrong || (r.wrong > 0 && r.box === 0)).length;
     const nextDayNum = getNextUncompletedDay(1);
+    const activeRec = state.progress.activeSession;
+    const graduatedRec = isGraduatedMode();
+    // Record tab always ends with a clear next action (was only shown before Day 1).
+    const recordNextCta = state.progress.completedDays.length === 0 ? '' : activeRec ? `
+      <button class="btn btn-primary" data-action="start-day" data-day="${activeRec.day}" data-resume="${esc(activeRec.stepId)}">
+        ⏸️ Day ${activeRec.day} ${esc(formatResumeSummary(activeRec))}부터 이어하기 ▶
+      </button>
+    ` : graduatedRec ? `
+      <button class="btn btn-primary" data-action="start-graduate-review">🎓 오늘의 복습 루프 시작하기 ▶</button>
+    ` : `
+      <button class="btn btn-primary" data-action="start-day" data-day="${nextDayNum}" data-resume="">다음 학습: Day ${nextDayNum} 시작하기 ▶</button>
+    `;
 
     return `
       <div class="page">
         <div class="row-between">
           <h2 class="title-lg">할 수 있는 것 · 성장 기록</h2>
         </div>
+        ${recordNextCta}
 
         <div class="glass-strong card col" style="gap:12px;">
           <div class="row">
@@ -12943,6 +13329,7 @@ body.theme-chat .listen-sub-row.is-speaking {
             <div class="col" style="gap:8px; width:100%;">
               ${loop.shadowComparePhase ? `<div class="pill badge-fast" style="margin:0 auto;">${esc(loop.shadowComparePhase)}</div>` : ''}
               <div id="rec-player-slot" class="rec-player-slot"></div>
+              ${loop.shadowPlayerEmphasis && !playFailed ? `<div class="dim" role="status" style="text-align:center;">원음은 재생됐지만 브라우저가 내 녹음 자동 재생을 막았어요. 위 플레이어의 ▶를 직접 눌러 들어보세요.</div>` : ''}
               <div class="row" style="gap:8px;">
                 <button class="btn btn-glass" data-action="play-mine" data-rec-main="1">${recorder.playingMine ? '⏸ 내 녹음 정지' : '▶️ 내 녹음'}</button>
                 <button class="btn btn-accent-soft" data-action="compare-audio">🔄 원음→내 녹음 비교</button>
@@ -12963,14 +13350,10 @@ body.theme-chat .listen-sub-row.is-speaking {
           ` : ''}
         `}
 
-        ${stt.supported && !recorder.recording ? `
+        ${!recorder.recording ? `
           <div class="divider"></div>
-          <div class="col" style="gap:6px; width:100%;">
-            <button class="btn btn-ghost btn-sm" style="margin:0 auto;" data-action="shadow-stt">
-              ${loop.shadowSttListening ? '🎧 듣는 중... 스페인어로 말하세요' : '✨ 보너스 음성인식 체크'}
-            </button>
-            ${loop.shadowSttText ? `<div class="dim">인식됨: "${esc(loop.shadowSttText)}" (일치율 ${loop.shadowSttScore}%)</div>` : ''}
-          </div>
+          ${renderSttPanel('shadow', item.id, '✨ 보너스 음성인식 체크',
+            loop.shadowSttScore != null ? `<div>목표 문장과 일치율 <strong>${loop.shadowSttScore}%</strong>${loop.shadowSttScore >= 80 ? ' · 훌륭해요!' : loop.shadowSttScore >= 50 ? ' · 거의 다 왔어요' : ' · 원음을 다시 듣고 한 번 더 해 보세요'}</div>` : '')}
         ` : ''}
       </div>
     `;
@@ -13045,12 +13428,8 @@ body.theme-chat .listen-sub-row.is-speaking {
 
           ${fast ? `<div class="dim">💡 먼저 말하고 정답을 확인한 뒤에 "이미 잘 알아요, 건너뛰기"를 선택할 수 있어요.</div>` : ''}
 
-          ${stt.supported ? `
-            <button class="btn btn-ghost btn-sm" style="margin:0 auto;" data-action="recall-stt">
-              ${loop.recallSttListening ? '🎧 스페인어 듣는 중...' : '✨ 음성인식으로 말해보기 (보너스)'}
-            </button>
-            ${loop.recallSttText ? `<div class="dim">내 발화 인식: "${esc(loop.recallSttText)}"</div>` : ''}
-          ` : ''}
+          ${renderSttPanel('recall', item.id, '✨ 음성인식으로 말해보기 (보너스)',
+            `<div class="dim">정답을 열면 일치율을 보여드려요.</div>`)}
         ` : `
           <div class="divider"></div>
           <div class="col" style="gap:8px; width:100%;">
@@ -13159,7 +13538,7 @@ body.theme-chat .listen-sub-row.is-speaking {
           </div>
         </div>
       ` : `
-        <div class="tip-box">🎉 돌발 질문까지 롤플레이 대화를 멋지게 완주했어요! 아래 버튼으로 다음 단계로 이동하세요.</div>
+        <div class="tip-box">🎉 ${hasSurprise ? '돌발 질문까지 ' : ''}롤플레이 대화를 멋지게 완주했어요! 아래 버튼으로 다음 단계(${esc(loop.steps[loop.stepIndex + 1] ? loop.steps[loop.stepIndex + 1].label : '완료')})로 이동하세요.</div>
       `}
     `;
   }
@@ -13609,6 +13988,8 @@ body.theme-chat .listen-sub-row.is-speaking {
     app.innerHTML = renderTopBar() + html + renderBottomNav() + renderSettingsModal() + renderLevelUpModal() + renderEpisodeModal();
     // Re-insert the persistent native <audio controls> player in the same task.
     recorder.mountPlayer(Boolean(ui.loop && ui.loop.shadowPlayerEmphasis));
+    // innerHTML rebuild drops the 🔊 "now speaking" highlight: re-apply it.
+    tts.syncSpeakingHighlight();
 
     const voiceSel = document.getElementById('voice-select');
     if (voiceSel) {
@@ -13663,10 +14044,29 @@ body.theme-chat .listen-sub-row.is-speaking {
                 fr.onerror = () => reject(new Error('read failed'));
                 fr.readAsText(file);
               });
+          let preview;
+          try {
+            preview = sanitizeState(JSON.parse(text));
+          } catch (parseErr) {
+            const notJson = parseErr instanceof SyntaxError;
+            showToast(notJson
+              ? `"${file.name}"은(는) JSON 형식이 아니에요. 이 앱의 "JSON 내보내기"로 만든 파일을 골라 주세요.`
+              : `"${file.name}"에 학습 데이터(profile·progress·srs)가 없어요. 이 앱에서 내보낸 백업 파일인지 확인해 주세요.`, 'warn', 6000);
+            return;
+          }
+          const pv = preview.progress;
+          const ok = typeof window.confirm !== 'function' || window.confirm(
+            `백업 파일 내용: 완주 ${pv.completedDays.length}일 · ${pv.xp} XP · 누적 ${pv.totalActiveDays}일\n` +
+            `지금 기기의 진도(완주 ${state.progress.completedDays.length}일 · ${state.progress.xp || 0} XP)를 이 백업으로 덮어쓸까요?`
+          );
+          if (!ok) {
+            showToast('가져오기를 취소했어요. 지금 진도는 그대로예요.');
+            return;
+          }
           importStateFromJson(text);
-          showToast('학습 데이터를 JSON에서 복원했어요!');
+          showToast(`✅ 백업을 복원했어요 · 완주 ${state.progress.completedDays.length}일 · ${state.progress.xp || 0} XP`, 'good', 4200);
         } catch (err) {
-          showToast('올바른 백업 JSON 파일이 아니에요. 다시 확인해 주세요.');
+          showToast(`백업 파일을 읽지 못했어요 (${(err && err.message) || '알 수 없는 오류'}). 파일을 다시 선택해 주세요.`, 'warn', 6000);
         }
       };
     }
@@ -13675,7 +14075,27 @@ body.theme-chat .listen-sub-row.is-speaking {
   // =========================================================================
   // GLOBAL EVENT DELEGATION
   // =========================================================================
-  document.addEventListener('click', async (ev) => {
+  // Any exception inside a button handler used to fail silently (nothing happened on tap).
+  // Now the user always sees what failed and what to do next.
+  let lastActionErrorAt = 0;
+  function reportActionError(action, err) {
+    try { console.error('[action failed]', action, err); } catch (_) {}
+    const now = Date.now();
+    if (now - lastActionErrorAt < 1500) return;
+    lastActionErrorAt = now;
+    const detail = (err && err.message) ? String(err.message).slice(0, 60) : '알 수 없는 오류';
+    showToast(`이 버튼을 처리하지 못했어요 (${detail}). 진도는 저장돼 있어요 · 상단 🏠 홈을 누르거나 앱을 새로고침한 뒤 다시 시도해 주세요.`, 'warn', 7000);
+  }
+
+  document.addEventListener('click', (ev) => {
+    const target = ev.target && ev.target.closest ? ev.target.closest('[data-action]') : null;
+    if (!target) return;
+    const action = target.dataset.action;
+    // Called synchronously so gesture-bound APIs (speech recognition, audio play) still run inside the tap.
+    handleActionClick(ev).catch((err) => reportActionError(action, err));
+  });
+
+  async function handleActionClick(ev) {
     const btn = ev.target.closest('[data-action]');
     if (!btn) return;
     const action = btn.dataset.action;
@@ -13830,8 +14250,17 @@ body.theme-chat .listen-sub-row.is-speaking {
       case 'skip-placement': {
         stopAllMedia(true);
         ui.placement = null;
+        const wasOnboarded = Boolean(state.profile.onboarded);
         state.profile.onboarded = true;
         saveState();
+        if (wasOnboarded && ui.placementReturnTo === 'home') {
+          // Re-test opened from settings/home: cancel back to home instead of jumping into a Day.
+          ui.view = 'home';
+          showToast(`배치 진단을 취소했어요. 지금 모드(${isFastMode() ? '⚡ 빠른 시작' : '🌱 기본'})를 그대로 유지해요.`, 'good');
+          window.scrollTo({ top: 0 });
+          render();
+          break;
+        }
         const nextDayNum = getNextUncompletedDay(1);
         showToast(`배치 진단을 건너뛰고 바로 Day ${nextDayNum}을 시작해요! (설정에서 언제든 다시 진단 가능)`, 'good');
         startDayLoop(nextDayNum, '');
@@ -13999,19 +14428,38 @@ body.theme-chat .listen-sub-row.is-speaking {
         state.profile.hapticEnabled = state.profile.hapticEnabled === false;
         saveState();
         if (state.profile.hapticEnabled) haptic.tap();
-        showToast(state.profile.hapticEnabled ? '📳 햅틱 진동 ON' : '햅틱 진동 OFF');
+        const canVibrate = typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function';
+        if (state.profile.hapticEnabled && !canVibrate) {
+          showToast('📳 햅틱 ON으로 저장했지만, 이 기기·브라우저(iPhone Safari 등)는 웹 진동을 지원하지 않아 진동이 울리지 않아요.', 'warn', 5200);
+        } else {
+          showToast(state.profile.hapticEnabled ? '📳 햅틱 진동 ON' : '햅틱 진동 OFF');
+        }
         render();
         break;
       }
       case 'test-sound': {
+        if (state.profile.soundEnabled === false) {
+          showToast('효과음이 꺼져 있어 재생하지 않았어요. 위 "효과음" 스위치를 켠 뒤 다시 눌러 주세요.', 'warn', 4200);
+          break;
+        }
+        if (!(window.AudioContext || window.webkitAudioContext)) {
+          showToast('이 브라우저는 WebAudio 효과음을 지원하지 않아요. 학습에는 영향이 없어요.', 'warn', 4200);
+          break;
+        }
         soundFx.playLevelUp();
         haptic.levelUp();
-        showToast('🔔 레벨업 효과음(WebAudio)을 재생했어요!', 'good');
+        showToast('🔔 레벨업 효과음을 재생했어요. 안 들리면 무음 모드·볼륨을 확인해 주세요.', 'good', 3600);
         break;
       }
       case 'test-voice': {
+        if (!tts.supported) {
+          showToast('이 브라우저는 음성 합성(TTS)을 지원하지 않아요. Chrome·Safari 최신 버전에서 열어 주세요.', 'warn', 4200);
+          break;
+        }
         const p = partner();
         const enc = p.encantado.charAt(0).toUpperCase() + p.encantado.slice(1);
+        const vName = tts.getStatus().selectedVoiceName;
+        showToast(`🔊 ${vName ? `"${vName}" 음성으로 ` : ''}테스트 문장을 재생해요. 안 들리면 무음 모드·볼륨을 확인해 주세요.`, 'good', 3600);
         tts.speak(`¡Hola! ¿Qué tal? ${enc} de hablar contigo.`);
         break;
       }
@@ -14047,34 +14495,44 @@ body.theme-chat .listen-sub-row.is-speaking {
           const blob = new Blob([json], { type: 'application/json' });
           const url = URL.createObjectURL(blob);
           const a = document.createElement('a');
+          const fileName = `hola-es-backup-${getTodayKey()}.json`;
           a.href = url;
-          a.download = `hola-es-backup-${getTodayKey()}.json`;
+          a.download = fileName;
           document.body.appendChild(a);
           a.click();
           a.remove();
           setTimeout(() => { try { URL.revokeObjectURL(url); } catch (e) {} }, 1000);
-          showToast('학습 데이터를 JSON 파일로 내보냈어요.');
+          showToast(`📤 "${fileName}" 내보내기를 요청했어요. 다운로드 폴더(iPhone은 파일 앱 › 다운로드)에서 확인하세요. 파일이 안 보이면 Safari에서 열어 다시 시도해 주세요.`, 'good', 6000);
         } catch (e) {
-          showToast('내보내기 중 오류가 발생했어요.');
+          showToast(`내보내기에 실패했어요 (${(e && e.message) || '알 수 없는 오류'}). Safari·Chrome 브라우저에서 열어 다시 시도해 주세요.`, 'warn', 6000);
         }
         break;
       }
       case 'import-data': {
         const inp = document.getElementById('import-json-input');
-        if (inp) inp.click();
+        if (inp) {
+          inp.click();
+        } else {
+          showToast('파일 선택 창을 열지 못했어요. 설정을 닫았다가 다시 열어 주세요.', 'warn');
+        }
         break;
       }
       case 'check-update': {
         if (!('serviceWorker' in navigator) || !swRegistration) {
-          showToast(`현재 버전 v${APP_VERSION} · 이 환경에서는 자동 업데이트 확인을 지원하지 않아요.`);
+          showToast(`현재 버전 v${APP_VERSION} · 이 환경(파일로 직접 열기·비보안 주소 등)에서는 자동 업데이트를 확인할 수 없어요. https 주소로 열면 자동 확인돼요.`, 'warn', 5200);
           break;
         }
         if (typeof navigator.onLine === 'boolean' && !navigator.onLine) {
           showToast('오프라인 상태예요. 온라인에 연결되면 자동으로 새 버전을 확인해요.', 'warn');
           break;
         }
+        showToast('🔄 새 버전 확인 중…', '', 8000);
         checkForAppUpdate(true).then((hasUpdate) => {
-          if (!hasUpdate) {
+          if (hasUpdate === null) {
+            showToast('업데이트 서버에 연결하지 못했어요. 인터넷 연결을 확인하고 잠시 후 다시 눌러 주세요.', 'warn', 4800);
+          } else if (hasUpdate) {
+            showToast('✨ 새 버전을 찾았어요! 잠시 후 자동으로 새로고침돼요. (진도는 그대로 유지)', 'good', 6000);
+          } else {
             showToast(`최신 버전(v${APP_VERSION})을 사용 중이에요.`, 'good');
           }
         });
@@ -14117,6 +14575,16 @@ body.theme-chat .listen-sub-row.is-speaking {
           render();
           break;
         }
+        if (ui.view === 'loop' && ui.loop && ui.loop.graduateReview) {
+          const doneCards = ui.loop.srsDoneCount || 0;
+          stopAllMedia(true);
+          ui.loop = null;
+          ui.view = 'home';
+          showToast(`졸업 복습을 중단했어요. 채점한 ${doneCards}장의 복습 기록은 저장됐고, 홈에서 언제든 새로 시작할 수 있어요.`, 'good', 4200);
+          window.scrollTo({ top: 0 });
+          render();
+          break;
+        }
         if (ui.view === 'loop' && ui.loop) {
           const savedDay = ui.loop.day;
           const savedStep = ui.loop.steps[ui.loop.stepIndex] ? ui.loop.steps[ui.loop.stepIndex].label : '';
@@ -14153,7 +14621,16 @@ body.theme-chat .listen-sub-row.is-speaking {
       case 'start-day': {
         const dayNum = parseInt(btn.dataset.day, 10) || 1;
         const resume = btn.dataset.resume || '';
+        const prevActive = state.progress.activeSession;
+        const wasCompleted = state.progress.completedDays.includes(dayNum);
         startDayLoop(dayNum, resume);
+        if (!resume && prevActive && prevActive.day !== dayNum) {
+          showToast(`Day ${prevActive.day}에서 멈춘 위치는 Day ${dayNum} 시작으로 바뀌었어요. (완료 기록·XP는 그대로)`, 'warn', 4800);
+        } else if (!resume && prevActive && prevActive.day === dayNum) {
+          showToast(`Day ${dayNum}을 처음부터 다시 시작해요. (완료 기록·XP는 그대로)`, 'good');
+        } else if (!resume && wasCompleted) {
+          showToast(`이미 완료한 Day ${dayNum}을 복습해요. 완료 기록은 그대로 유지돼요.`, 'good');
+        }
         break;
       }
       case 'next-step': {
@@ -14237,6 +14714,10 @@ body.theme-chat .listen-sub-row.is-speaking {
         const idx = parseInt(btn.dataset.idx, 10);
         const dayObj = DAYS.find(d => d.day === ui.loop.day);
         const quiz = getListeningQuiz(dayObj);
+        if (ui.loop.listenCorrect) {
+          showToast('이미 정답을 맞혔어요 · 아래 "다음 단계로" 버튼을 눌러 주세요', 'good');
+          break;
+        }
         ui.loop.listenChoice = idx;
         if (quiz.options[idx] && quiz.options[idx].correct) {
           ui.loop.listenCorrect = true;
@@ -14264,6 +14745,7 @@ body.theme-chat .listen-sub-row.is-speaking {
           soundFx.playWrong();
           haptic.wrong();
           ui.loop.reaction = getPartnerReaction('wrong');
+          showToast('✗ 아쉬워요 · 음성을 다시 듣거나 자막을 켜고 다른 답을 골라 보세요', 'warn');
           setTimeout(() => {
             if (ui.loop) {
               ui.loop.listenShake = false;
@@ -14283,22 +14765,32 @@ body.theme-chat .listen-sub-row.is-speaking {
       }
       case 'toggle-record': {
         if (!ui.loop) return;
+        // Two mic consumers at once fail on iOS: cancel any bonus speech check first.
+        if (stt.isListening()) stt.abort();
         if (recorder.recording) {
-          recorder.stop();
+          if (!recorder.stop()) {
+            showToast('녹음을 정상적으로 끝내지 못했어요. 🎙️를 눌러 다시 녹음하거나 자가 체크로 넘어가세요.', 'warn', 5000);
+          }
           render();
         } else {
           ui.loop.shadowPlayFailed = false; ui.loop.shadowPlayerEmphasis = false;
-          const ok = await recorder.start(() => {
+          const ok = await recorder.start((captured) => {
+            if (captured === false) {
+              showToast('녹음된 소리가 없어요. 마이크가 음소거·다른 앱 사용 중인지 확인하고 🎙️를 다시 눌러 녹음하거나, "녹음 없이 따라 말했어요"로 넘어가세요.', 'warn', 6000);
+              render();
+              return;
+            }
             if (ui.loop) {
               const dayObj = DAYS.find(d => d.day === ui.loop.day);
               const ch = dayObj.chunks[ui.loop.shadowIdx];
               ui.loop.shadowDone[ch.id] = true;
               persistActiveSession();
             }
+            showToast('✓ 녹음 완료 · "원음→내 녹음 비교"로 들어보세요', 'good');
             render();
           });
-          if (!ok) {
-            showToast('마이크를 사용할 수 없어 자가 채점 모드로 전환했어요.', 'warn');
+          if (!ok && recorder.unavailable) {
+            showToast('마이크를 사용할 수 없어 자가 채점 모드로 전환했어요. 아래 안내에서 이유를 확인하세요.', 'warn', 4200);
           }
           render();
         }
@@ -14347,7 +14839,13 @@ body.theme-chat .listen-sub-row.is-speaking {
         render();
         await tts.speak(item.es);
         await new Promise(r => setTimeout(r, 350));
-        if (!isCurrent() || !recorder.blobUrl) return;
+        if (isCurrent() && !recorder.blobUrl) {
+          ui.loop.shadowComparePhase = '';
+          showToast('비교할 내 녹음이 없어요. 🎙️를 눌러 먼저 녹음해 주세요.', 'warn');
+          render();
+          return;
+        }
+        if (!isCurrent()) return;
         const player = recorder.playerEl;
         const result = await recorder.playElement();
         if (!isCurrent()) break;
@@ -14456,25 +14954,68 @@ body.theme-chat .listen-sub-row.is-speaking {
         }
         break;
       }
-      case 'shadow-stt': {
-        if (!ui.loop || !stt.supported) return;
-        const dayObj = DAYS.find(d => d.day === ui.loop.day);
-        const item = resolveChunk(dayObj.chunks[ui.loop.shadowIdx]);
-        ui.loop.shadowSttListening = true;
-        render();
-        stt.listenOnce(
-          (transcript) => {
-            if (!ui.loop) return;
-            ui.loop.shadowSttText = transcript;
-            ui.loop.shadowSttScore = stt.similarity(transcript, item.es);
-            ui.loop.shadowDone[item.id] = true;
-          },
-          () => {
-            if (!ui.loop) return;
-            ui.loop.shadowSttListening = false;
-            render();
+      case 'stt-copy-url': {
+        const url = window.location.href.split('#')[0];
+        const done = () => showToast('주소를 복사했어요. Safari를 열고 주소창에 붙여 넣어 주세요.', 'good', 4000);
+        const fail = () => showToast(`주소: ${url} — 길게 눌러 복사해 Safari에서 열어 주세요.`, 'warn', 7000);
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(done, fail);
+          } else {
+            fail();
           }
-        );
+        } catch (e) { fail(); }
+        break;
+      }
+      case 'stt-toggle':
+      case 'shadow-stt':
+      case 'recall-stt': {
+        if (!ui.loop) return;
+        const ctx = btn.dataset.ctx || (action === 'recall-stt' ? 'recall' : 'shadow');
+        if (stt.isListening(ctx)) {
+          stt.stop();
+          break;
+        }
+        let item = null;
+        if (ctx === 'shadow') {
+          const dayObj = DAYS.find(d => d.day === ui.loop.day);
+          item = dayObj ? resolveChunk(dayObj.chunks[ui.loop.shadowIdx]) : null;
+        } else {
+          if (ui.loop.recallRevealed) return;
+          item = resolveChunk(ui.loop.recallItems[ui.loop.recallIdx]);
+        }
+        if (!item) return;
+        // Don't let the app's own TTS/playback be heard as the learner's voice.
+        tts.stop();
+        recorder.stopPlayback();
+        if (ctx === 'shadow') { ui.loop.shadowSttText = ''; ui.loop.shadowSttScore = null; }
+        else { ui.loop.recallSttText = ''; }
+        const loopRef = ui.loop;
+        // start() must run synchronously inside this tap (Safari requirement).
+        stt.start({
+          ctx,
+          key: item.id,
+          onChange: (view) => {
+            if (ui.loop !== loopRef) return;
+            const on = view.phase === 'starting' || view.phase === 'listening';
+            if (ctx === 'shadow') ui.loop.shadowSttListening = on; else ui.loop.recallSttListening = on;
+            render();
+          },
+          onFinal: (transcript) => {
+            if (ui.loop !== loopRef) return;
+            if (ctx === 'shadow') {
+              const cur = resolveChunk(DAYS.find(d => d.day === ui.loop.day).chunks[ui.loop.shadowIdx]);
+              if (!cur || cur.id !== item.id) return;
+              ui.loop.shadowSttText = transcript;
+              ui.loop.shadowSttScore = stt.similarity(transcript, item.es);
+              ui.loop.shadowDone[item.id] = true;
+            } else {
+              const cur = resolveChunk(ui.loop.recallItems[ui.loop.recallIdx]);
+              if (!cur || cur.id !== item.id) return;
+              ui.loop.recallSttText = transcript;
+            }
+          }
+        });
         break;
       }
 
@@ -14497,23 +15038,6 @@ body.theme-chat .listen-sub-row.is-speaking {
       }
       case 'recall-skip-known': {
         skipKnownInRecall();
-        break;
-      }
-      case 'recall-stt': {
-        if (!ui.loop || !stt.supported) return;
-        ui.loop.recallSttListening = true;
-        render();
-        stt.listenOnce(
-          (transcript) => {
-            if (!ui.loop) return;
-            ui.loop.recallSttText = transcript;
-          },
-          () => {
-            if (!ui.loop) return;
-            ui.loop.recallSttListening = false;
-            render();
-          }
-        );
         break;
       }
 
@@ -14593,7 +15117,7 @@ body.theme-chat .listen-sub-row.is-speaking {
         break;
       }
     }
-  });
+  }
 
   // Keyboard Escape closes open modals; Enter/Space toggles focused vocab word
   document.addEventListener('keydown', (ev) => {
@@ -14672,7 +15196,8 @@ body.theme-chat .listen-sub-row.is-speaking {
         }
         return Boolean(swRegistration.installing);
       })
-      .catch(() => false);
+      // null = check failed (network/server), distinct from false = already latest.
+      .catch(() => null);
   }
 
   function initServiceWorker() {
@@ -14745,6 +15270,13 @@ body.theme-chat .listen-sub-row.is-speaking {
       checkForAppUpdate(false);
     });
   }
+
+  // Errors outside button taps (timers, media callbacks) also get a visible next step.
+  window.addEventListener('error', (ev) => {
+    const msg = (ev && ev.message) || '';
+    if (!appReady || !msg || msg === 'Script error.' || /ResizeObserver/i.test(msg)) return;
+    reportActionError('runtime', ev.error || { message: msg });
+  });
 
   // Initial render
   appReady = true;
